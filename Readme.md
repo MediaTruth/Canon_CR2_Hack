@@ -1,0 +1,224 @@
+# Canon EOS 5D Mark II: Firmware Execution, EDMAC Hijacking & Post-Sensor `.CR2` Injection
+
+**Security Researcher & Public Forensics Technical Briefing**  
+*Complete Official Firmware Lineage (1.0.7–2.1.2), ARMv5TE Cache-Locking Execution, EDMAC Register Mechanics, and Pixel-Physics Forensics*
+
+---
+
+## 1. Executive Threat Model: Breaking the Hardware Chain of Custody
+
+In digital media authentication, journalism, and evidentiary forensics, Canon's native RAW format (`.CR2`) was historically treated as a hardware-attested digital negative. Investigators relied on the assumption that because Canon's DIGIC 4 ASIC and DryOS operating system were proprietary, any `.CR2` file containing valid SOF3 lossless JPEG Huffman tables, matching embedded JPEG previews, and authentic MakerNotes (serial number, internal sensor temperature, shutter count) had to originate from photons striking the camera's physical CMOS sensor.
+
+Open-source reverse engineering of the **Canon EOS 5D Mark II** (announced September 17, 2008; released November 2008; 21.1 MP full-frame CMOS sensor, single DIGIC 4 processor) dismantled that assumption. By mapping Canon's firmware update decryption (`.fir`), NVRAM boot flags, ARMv5TE instruction-cache locking, and Engine DMA Controller (EDMAC) registers, researchers demonstrated full arbitrary code execution in SDRAM. While Magic Lantern developed these hooks for legitimate cinema RAW video and Dual ISO capture, the exact same execution primitives allow a malicious actor to intercept the capture pipeline *after* sensor readout—overwriting the physical SDRAM buffer with a fabricated Bayer mosaic so Canon's own hardware chips package it into a structurally authentic `.CR2` file.
+
+> **Security Researcher Summary: Why File-Level Verification Fails**  
+> The DIGIC 4 Image Signal Processor (ISP) has no cryptographic or hardware attestation linking the CMOS sensor's LVDS output to the SDRAM buffer read by `JPCORE`. Once custom firmware hooks DryOS capture tasks or EDMAC completion interrupts, any 14-bit array written into that SDRAM buffer undergoes genuine hardware black-level clamping (`ObInteg`), lossless JPEG compression (`JPCORE`), and MakerNote tagging—producing an "original" `.CR2` without real optical capture.
+
+---
+
+## 2. Canon EOS 5D Mark II Official Firmware Lineage & Target Baseline
+
+Understanding the attack surface requires tracking Canon's official firmware releases for the EOS 5D Mark II. Crucially, **Firmware 1.1.0** (released June 2, 2009) was the very first Canon 5D Mark II firmware hacked to execute unsigned code—after Trammell Hudson decrypted 1.0.7/1.1.0 updates (using `dissect_fw3` and `fir_tool.py`) and demonstrated live RAM execution and string-patching (`-hud`) in May–July 2009. Every subsequent Canon release through **2.1.2** remained exploitable via the same BootROM/NVRAM bootflag and ARMv5TE cache-locking architecture.
+
+| Firmware Ver. | Release Date | Changes & Reverse-Engineering Significance |
+| :--- | :--- | :--- |
+| **1.0.6** *(Factory)* | Nov 2008 | Initial shipping firmware on launch units (21.1 MP CMOS, DIGIC 4). |
+| **1.0.7** | Jan 7, 2009 | Fixed "black dot" phenomenon right of point light sources and vertical banding noise in sRAW; first `.fir` updater decrypted with `dissect_fw3` to map DryOS entry points. |
+| **1.1.0** *(FIRST HACKED)* | Jun 2, 2009 | **FIRST COMPROMISED 5D MARK II FIRMWARE:** Decrypted and repackaged via `fir_tool.py` by Trammell Hudson (May–July 2009) to achieve arbitrary RAM execution, ROM version-string patching (`-hud`), DryOS task injection, and early Magic Lantern 0.1.x builds. |
+| **1.2.4** | Dec 17, 2009 | Added WFT-E4 II wireless transmitter support and fixed Bulb noise; Magic Lantern ported over via updated `ROM0` symbol tables. |
+| **2.0.3 / 2.0.4** | Mar 16–19, 2010 | Added 24p (23.976 fps) cinema frame rate and manual audio levels (2.0.4 replaced 2.0.3 after 3 days); hacked for Magic Lantern unified builds. |
+| **2.0.8 / 2.0.9** | Oct 2010 – May 2011 | Operational bug fixes (2.0.8) and UDMA CompactFlash card write-speed optimizations (2.0.9); targeted by interim Magic Lantern releases. |
+| **2.1.1** | Nov 14, 2011 | Fixed continuous shooting / AEB lockup after one frame and Dutch menu text; ported to Magic Lantern. |
+| **2.1.2** *(Final Target)* | Feb 29, 2012 | Final official Canon firmware (UDMA 7 CF card optimization). Standardized `ROM0` base (`0xFF810000`) used by 2013 RAW/EDMAC exploits and Dual ISO. |
+
+---
+
+## 3. Execution Chain, Cache Locking & Low-Level Memory Map
+
+For a security researcher, the most critical aspect of the 5D Mark II platform is how unsigned ARMv5TE code achieves persistent execution without modifying internal Flash ROM, leaving zero forensic artifacts on the camera body once the CompactFlash card is removed:
+
+1. **Encrypted `.FIR` Loader & Bootflag Persistence:** Canon's official firmware updater menu executes signed/encrypted `.fir` binaries in SDRAM (loaded at `0x00800000`). Running a one-time setup binary (such as `ML-SETUP.FIR`) calls Canon's internal DryOS properties to set the NVRAM `BOOTDISK` flag and writes `EOS_DEVELOP` (offset `0x40`) and `BOOTDISK` (offset `0x44`) ASCII signatures into the CF card's FAT16/FAT32 boot sector.
+2. **Cold-Boot Hijack via BootROM (`FROMUTIL`):** On every subsequent power-on, the immutable BootROM at `0xFFFF0000` checks NVRAM. Finding the bootflag active, it reads `AUTOEXEC.BIN` from the CF card root directory directly into SDRAM at `0x00800000` and branches to it before DryOS initializes camera subsystems.
+3. **ARMv5TE (ARM946E-S) Cache-Locking Hooks (No Full MMU):** Because the DIGIC 4's ARM946E-S core lacks a full virtual-memory MMU and executes Canon's OS directly from read-only Flash ROM (`0xFF810000`), attackers cannot simply overwrite ROM instructions. Instead, bootstrap code uses ARM CP15 coprocessor instructions (`mcr p15, 0, ...`) to lock modified instruction lines inside the CPU's instruction cache (I-Cache) and configure protection region registers (`c5`/`c6 = 0x03333333` for full user/system R/W). When DryOS calls a hooked function address in ROM, the CPU hits the locked cache line and branches into attacker code in SDRAM.
+4. **DryOS Task Hijacking & Inter-Processor IPC (MPU):** Once resident in SDRAM (above the DryOS BSS segment), the payload hooks `task_create` / task scheduling and spawns custom DryOS threads alongside Canon's native tasks (such as `CaptureTask`, `DevelopTask`, and `sound_dev_task`), while communicating with the secondary power/shutter microcontroller (MPU) over serial SIO registers.
+
+### Figure 1: Cold-Boot Execution Chain & DIGIC 4 Physical Address Space
+
+```mermaid
+flowchart TB
+    subgraph ColdBoot ["1. Cold-Boot Execution Chain (Zero Flash ROM Modification)"]
+        direction LR
+        A["Power On<br/>BootROM (FROMUTIL)<br/>0xFFFF0000"] -->|"Checks NVRAM BOOTDISK flag<br/>& CF Sector 0 Signatures"| B["Load AUTOEXEC.BIN<br/>from CF Root into SDRAM<br/>0x00800000"]
+        B -->|"ARM946E-S CP15<br/>mcr p15, 0, ..."| C["Lock Patched Branch Lines<br/>in CPU I-Cache & Set<br/>MPU Regions (0x03333333)"]
+        C -->|"DryOS Calls Hooked<br/>ROM0 Address"| D["I-Cache Hit Redirects<br/>Execution to Payload<br/>in Volatile SDRAM"]
+    end
+
+    subgraph MemMap ["2. DIGIC 4 Physical Memory & MMIO Architecture"]
+        direction TB
+        M1["0xFFFF0000 — BootROM (Immutable FROMUTIL)"]
+        M2["0xFF810000 — ROM0 (Canon Firmware 2.1.2 / DryOS — Read-Only)"]
+        M3["0xC0F37014 / 0xC0E00000 — RAW_TYPE & JPCORE (Lossless JPEG Engine)"]
+        M4["0xC0F0A000 — ObInteg (Optical Black Integrator)"]
+        M5["0xC0F04000–0xC0F04F00 — EDMAC Channel Bank (0xC0F04008 = RAW_PHOTO)"]
+        M6["0xC0400000 — LVDS Sensor Interface (14-bit CMOS Input)"]
+        M7["0xC0000000 — FlashIF Control Registers"]
+        M8["0x00800000 — SDRAM Payload Base (AUTOEXEC.BIN + Raw Frame Buffer)"]
+    end
+
+    ColdBoot --> MemMap
+```
+
+---
+
+## 4. EDMAC Internals & Hardware Register Mechanics (5D Mark II)
+
+The 21.1 MP CMOS sensor outputs ~40 MB of 14-bit raw data per exposure over high-speed LVDS serial lanes (base `0xC0400000`). Because the ARMv5TE core cannot sustain multi-hundred-MB/s polling, Canon's DIGIC 4 ASIC uses an Engine DMA Controller (EDMAC) with dedicated hardware read/write channels to stream frames directly into physical SDRAM.
+
+| Physical Address | Hardware Block | Security & Pipeline Function |
+| :--- | :--- | :--- |
+| `0xFFFF0000` / `0xFF810000` | **BootROM & ROM0 (DryOS)** | Immutable bootloader (`FROMUTIL`) and main Canon Firmware 2.1.2 executable image. |
+| `0x00800000` | **SDRAM Payload Base** | Load address for `.fir` updaters and `AUTOEXEC.BIN`; `.mo` modules reside above DryOS BSS. |
+| `0xC0000000` | **FlashIF Control** | Flash ROM write-protect control registers (`+0x000` ROM1, `+0x004` BootROM, `+0x010` Key). |
+| `0xC0400000` | **LVDS Sensor Interface** | High-speed differential receiver ingesting 14-bit pixel packets from CMOS sensor ADCs. |
+| `0xC0F04000` – `0xC0F04F00` | **EDMAC Channel Bank** | DMA engines transferring raw frames to SDRAM. Channel `0xC0F04008` = `RAW_PHOTO_EDMAC`. |
+| `0xC0F04xxx` (`+0x08` / `+0x10`) | **EDMAC Addr & Size Regs** | Holds target physical SDRAM destination pointer (relative to `0x00000000`) and transfer byte/row dimensions. |
+| `0xC0F0A000` | **ObInteg (OB Integrator)** | Reads masked `OB_left` and `OB_top` borders (`+0x20` to `+0x54` result regs) to compute black-level clamp (~1024 ADU). |
+| `0xC0F37014` / `0xC0E00000` | **RAW_TYPE & JPCORE** | Hardware RAW formatter and lossless JPEG encoder (SOF3 / LJ92) generating the `.CR2` bitstream. |
+
+---
+
+## 5. Attacker Execution Workflow: Post-Sensor SDRAM Buffer Injection
+
+To inject a synthetic scene into a genuine Canon 5D Mark II `.CR2` container, an attacker executes a deterministic two-stage workflow combining offline sensor-boundary synthesis with an in-camera EDMAC race-window overwrite:
+
+### Stage A: Offline Payload Synthesis (Matching Uncropped Silicon Geometry)
+1. **Uncropped Sensor Frame Dimensions:** While the 5D Mark II outputs a `5616 x 3744` active image, the raw SDRAM readout buffer is wider and taller (`~5792 x 3804` pixels) to accommodate light-shielded Optical Black borders along the left edge (`OB_left`) and top edge (`OB_top`). The attacker formats the target image into a single-plane 14-bit RGGB Bayer array matching this exact uncropped stride.
+2. **Donor Calibration Grafting:** To prevent `ObInteg` (`0xC0F0A000`) or forensic reviewers from flagging zeroed dark borders, the attacker extracts calibration vectors from a legitimate "donor" `.CR2` taken on the same camera:
+   - Copying donor `OB_left` row clamping offsets and `OB_top` column fixed-pattern noise (FPN) into the borders and active area.
+   - Matching $G_2 - G_1$ green-channel black-level offsets (~1024 ADU floor).
+   - Applying the 8-column parallel ADC gain/offset signature.
+
+### Stage B: In-Camera Execution & Cache Coherency Management
+3. **Triggering Capture & Catching the EDMAC Completion IRQ:** With the lens cap on (or facing any neutral backdrop), the attacker triggers a shutter release. The CMOS sensor clocks out over LVDS (`0xC0400000`), and `RAW_PHOTO_EDMAC` (`0xC0F04008`) writes the frame into SDRAM. The attacker's DryOS hook intercepts the EDMAC completion interrupt handler right before Canon's RAW-to-CR2 compression task invokes `JPCORE` (`0xC0E00000`).
+4. **Pointer Dereference, SDRAM Overwrite & D-Cache Flush:** The payload reads the physical destination address directly from the EDMAC channel register, reads the staged fake raw binary (`FAKE_RAW.BIN`) from the CF card into SDRAM (or triggers a reverse EDMAC memory-to-memory transfer), and executes an ARM CP15 Data Cache clean/drain operation so physical SDRAM holds the overwritten bytes before `JPCORE`'s DMA engine reads them.
+5. **Hardware-Signed `.CR2` Packaging:** Control returns to Canon's firmware. `JPCORE` compresses the injected SDRAM buffer using Canon's genuine hardware SOF3 / LJ92 lossless JPEG tables, generates matching embedded full-size and thumbnail previews, appends authentic MakerNotes (real camera serial number, shutter count, internal temperature, timestamp), and writes `IMG_XXXX.CR2` to the CF card.
+
+### Figure 2: EDMAC Race-Window Interception & Uncropped Sensor Buffer Layout
+
+```mermaid
+flowchart LR
+    subgraph Pipeline ["(A) Post-Sensor EDMAC SDRAM Interception Pipeline"]
+        direction TB
+        S1["1. Dummy Shutter Release<br/>CMOS Sensor -> LVDS (0xC0400000)"] --> S2["2. RAW_PHOTO_EDMAC (0xC0F04008)<br/>Streams Real Frame to SDRAM"]
+        S2 --> S3["3. EDMAC Completion IRQ Hooked<br/>Execution Paused Before JPCORE"]
+        S3 --> S4["4. Overwrite Physical SDRAM Buffer<br/>with FAKE_RAW.BIN from CF Card"]
+        S4 --> S5["5. ARM CP15 D-Cache Clean/Drain<br/>Ensure Physical RAM Coherency"]
+        S5 --> S6["6. Resume DryOS: ObInteg (0xC0F0A000)<br/>& JPCORE (0xC0E00000) Package .CR2"]
+    end
+
+    subgraph Geometry ["(B) Uncropped 5D Mark II SDRAM Buffer (~5792 × 3804 px)"]
+        direction TB
+        G1["Top Optical Black Border (OB_top: Rows 0–50)<br/>Masked Silicon — Column Fixed-Pattern Noise (FPN)"]
+        G2["Left Optical Black (OB_left: Cols 0–167)<br/>Row Clamping (~1024 ADU)  |  Active 14-Bit RGGB Bayer Area (5616 × 3744 px)<br/>PRNU (1 + K) + Poisson Shot Noise + Hot Pixels + 8-Col ADC Offsets"]
+        G1 --- G2
+    end
+```
+
+> **Critical Operational Security Note for Investigators**  
+> Because `AUTOEXEC.BIN` and any malicious `.mo` modules execute strictly from volatile SDRAM—and no persistent changes are made to `ROM0` (`0xFF810000`) beyond the standard NVRAM bootflag—simply removing or formatting the CompactFlash card leaves the Canon 5D Mark II in a factory-clean state. Physical inspection of the camera body after the fact will reveal zero evidence of firmware interception.
+
+---
+
+## 6. Forensic Detection: Defeating Hardware-Packaged Fakes
+
+Because the DIGIC 4 ASIC genuinely packaged the file, container-level checks (ExifTool structure, Huffman tables, MakerNote integrity, embedded JPEG preview matching) pass 100%. Security researchers turn to pixel-level physical invariants—however, as detailed below, an adversary can harvest real sensor data from legitimate "Donor" `.CR2` captures (same camera body, lens, ISO, and temperature) to graft authentic hardware signatures into a synthetic payload and bypass each detection method:
+
+| Forensic Method | Real 5D Mark II Capture | Unmasked Injected `.CR2` | Adversarial Bypass Technique (How Detection Is Defeated) |
+| :--- | :--- | :--- | :--- |
+| **1. PRNU Spatial Correlation** | Unique multiplicative silicon sensitivity pattern (Photo-Response Non-Uniformity) present across every real exposure from that sensor. | Absent in raw injected frames—fails 2D normalized cross-correlation (NCC) against flat-field reference frames from that camera. | **Donor PRNU Residual Extraction & Grafting:** Attacker extracts the master PRNU fingerprint $K$ from 20–50 real "donor" flat-field `.CR2` frames taken on the target 5D Mark II and multiplies the synthetic Bayer array by $(1 + K)$ prior to SDRAM injection, forcing positive PCE/NCC correlation. |
+| **2. Photon Transfer Curve (PTC)** | Shot noise variance scales strictly and linearly with mean signal brightness (Poisson photon arrival statistics) across all 4 Bayer planes. | Synthesized, re-mosaiced, or AI-generated buffers show flat, clipped, or non-linear noise variance across brightness bins. | **Donor-Calibrated Poisson Noise & Residual Grafting:** Attacker measures exact conversion gain ($\text{e}^-/\text{ADU}$) and read-noise variance from donor captures at the target ISO—or transplants intensity-matched high-frequency noise patches from donor frames—so noise variance scales realistically with pixel brightness $I$. |
+| **3. Dark-Current & Hot Pixel Map** | Fixed $(X, Y)$ coordinates of thermally leaky ("hot") and dead photosites appear consistently across exposures at matching ISO/shutter/temp. | Missing from clean injected payloads—exposing the absence of physical silicon defects. | **Donor Dark-Frame Defect & OB Transplantation:** Attacker captures a real "donor" dark frame (lens cap on) at identical ISO, shutter speed, and CMOS temperature, then copies exact hot/dead pixel coordinates plus donor `OB_left` row clamping and `OB_top` column FPN directly into the payload. |
+| **4. Optical & Bayer Cross-Talk** | Real lenses induce continuous point-spread functions (PSF), lateral chromatic aberration, and natural inter-channel Bayer leakage. | Re-mosaiced RGB images display unnatural Nyquist frequency cutoffs, missing lens vignetting, and artificial demosaic periodicity. | **Donor Lens Flat-Field & Sensor Channel Coupling:** Attacker extracts radial vignetting/falloff ($\cos^4\theta$) and chromatic response from a donor white-wall capture with the target lens, then couples donor $G_2 - G_1$ green-channel offsets and 8-column parallel ADC gain steps before subsampling into the 14-bit RGGB mosaic. |
+
+> **Bottom-Line Security Reality: Full-Stack Sensor Spoofing**  
+> When an adversary harvests real physical signatures from legitimate "Donor" `.CR2` captures on the target Canon EOS 5D Mark II (grafting donor PRNU residuals, donor-calibrated Poisson shot noise, donor dark-frame hot pixels, donor Optical Black / 8-column ADC offsets, and donor lens vignetting) and injects the resulting buffer via EDMAC SDRAM hijacking, both container forensics and standard pixel-level sensor checks can be defeated. High-stakes authentication can no longer rely on a single RAW file in isolation—it requires cryptographic provenance at capture time (such as C2PA hardware-signed sensors) or external physical corroboration.
+
+---
+
+## 7. Step-by-Step Technical Walkthrough: Programs, ROMs & Memory Changes
+
+An attacker combines a **custom-compiled Magic Lantern `AUTOEXEC.BIN` payload** (built from the open-source Magic Lantern C/ARM codebase) with **off-camera Python/C scripts** (using libraries like `numpy`, `rawpy`, and `scipy`) to prepare the raw sensor array.
+
+### 7.1 Target Camera & ROM Baseline
+* **Camera Body:** Canon EOS 5D Mark II (DIGIC 4 ASIC, ARMv5TE / ARM946E-S CPU, 21.1 MP full-frame CMOS sensor).
+* **Official Canon ROM Target:** Canon Firmware **2.1.2** (`5D200212.FIR`, released Feb 2012) — or any earlier release starting from Firmware **1.1.0** (June 2009).
+* **`ROM0` Base Address:** `0xFF810000` (read-only internal Flash ROM where Canon's DryOS operating system lives). **Nothing in `0xFF810000` is permanently overwritten.**
+
+### 7.2 Off-Camera Preparation (Computer / Python Scripts)
+Before touching the camera, the attacker builds a binary file (`FAKE_RAW.BIN`) on a PC that mimics the exact uncropped electrical readout of the 5D Mark II sensor:
+1. **Re-Mosaic to 14-Bit Bayer:** Convert a fake/edited RGB image into a single grayscale 14-bit RGGB mosaic ($0\text{–}16,383\text{ ADU}$) matching the 5D Mark II's active area (`5616 × 3744` pixels).
+2. **Pad Masked Borders (OB):** Expand the array to the full uncropped sensor readout dimensions (`~5792 × 3804` pixels) to include the light-shielded left (`OB_left`) and top (`OB_top`) optical black calibration borders.
+3. **Graft Donor Sensor Physics:** Harvest a real "donor" `.CR2` (and dark/flat-field frames) from the same 5D Mark II body and copy into `FAKE_RAW.BIN`:
+   * Donor `OB_left` row clamping offsets and `OB_top` column fixed-pattern noise.
+   * Green-channel floor difference ($G_2 - G_1$, centered around the `~1024 ADU` black floor).
+   * Donor PRNU sensor fingerprint $(1 + K)$, signal-scaled Poisson shot noise, and fixed hot/dead pixel coordinates.
+4. **Stage on CF Card:** Save `FAKE_RAW.BIN` onto the root of a CompactFlash card.
+
+### 7.3 Getting Custom Code Execution on the Camera (`AUTOEXEC.BIN`)
+1. **Compile Custom `AUTOEXEC.BIN`:** Using the open-source Magic Lantern build environment (`arm-none-eabi-gcc`), compile a custom `AUTOEXEC.BIN` binary that hooks the still-photo capture pipeline.
+2. **Enable CF Bootflag (`ML-SETUP.FIR`):** Run an encrypted `.fir` installer via Canon's menu (`Menu -> Firmware Ver. -> Update`). This flips one bit in NVRAM (`BOOTDISK` flag) and writes the ASCII strings `EOS_DEVELOP` (at offset `0x40`) and `BOOTDISK` (at offset `0x44`) into the CF card's FAT16/FAT32 boot sector.
+3. **Cold-Boot Load into RAM (`0x00800000`):** Every time the camera turns on, Canon's immutable BootROM (`FROMUTIL` at `0xFFFF0000`) checks the NVRAM flag, loads `AUTOEXEC.BIN` from the CF card into physical SDRAM at **`0x00800000`**, and executes it before DryOS starts.
+4. **ARMv5TE Instruction-Cache Locking:** Because `ROM0` (`0xFF810000`) is read-only and the ARM946E-S lacks a full MMU, `AUTOEXEC.BIN` uses CP15 coprocessor instructions (`mcr p15, 0, ...`) to lock patched branch instructions inside the CPU's instruction cache (I-Cache) and sets memory protection registers (`c5`/`c6 = 0x03333333`). Whenever DryOS calls the hooked capture address in ROM, the CPU executes the locked cache line and jumps to the attacker's code in SDRAM.
+
+### 7.4 The In-Camera Swap (What Changes in Memory During a Shot)
+1. **Trigger Dummy Shot:** The attacker puts the lens cap on and presses the shutter button.
+2. **Intercept `RAW_PHOTO_EDMAC` (`0xC0F04008`):** The CMOS sensor clocks out real dark pixels over LVDS (`0xC0400000`), and the Engine DMA Controller channel **`0xC0F04008`** writes them into a physical SDRAM buffer. When EDMAC fires its "transfer complete" interrupt, the attacker's DryOS hook pauses execution right before Canon's compression task starts.
+3. **Overwrite SDRAM Buffer & Flush D-Cache:**
+   * The hook reads the target SDRAM destination address directly from the `0xC0F04008` EDMAC register.
+   * It loads `FAKE_RAW.BIN` from the CF card directly over that physical SDRAM address, erasing the real sensor data.
+   * It executes an ARM CP15 **Data Cache clean/drain** so physical SDRAM—not stale CPU cache—holds the fake pixels.
+4. **Genuine Hardware `.CR2` Packaging (`JPCORE`):** The hook releases execution back to Canon's firmware. Canon's hardware chips read the overwritten SDRAM buffer and build the `.CR2` automatically:
+   * **`ObInteg` (`0xC0F0A000`):** Reads the injected `OB_left`/`OB_top` borders and clamps black levels.
+   * **`JPCORE` (`0xC0E00000`):** Compresses the fake pixels using Canon's real hardware lossless JPEG engine (SOF3 / LJ92).
+   * **Firmware Metadata Writer:** Generates matching full-size and thumbnail JPEG previews, attaches real MakerNotes (camera serial number, shutter count, CMOS temperature, lens ID), and saves `IMG_XXXX.CR2` to the CF card.
+
+### 7.5 Cleanup (Zero Forensic Trace on Camera)
+* The attacker removes or formats the CompactFlash card. Because `AUTOEXEC.BIN` ran purely in volatile SDRAM and `ROM0` (`0xFF810000`) was never altered, inspecting the 5D Mark II afterward shows **100% factory stock firmware**.
+
+---
+
+## 8. Research & Verification Toolchain
+
+To execute and demonstrate the full end-to-end Canon EOS 5D Mark II raw pipeline exploit—from firmware unpacking and `AUTOEXEC.BIN` compilation to off-camera sensor-domain payload synthesis and verification—four categories of tools and libraries are required:
+
+### 8.1 ARM Cross-Compilation & Firmware Build Environment (Linux / macOS / WSL2)
+* **ARM Bare-Metal Cross-Compiler (`arm-none-eabi-gcc`):** Specifically GCC 5.4.1 (`gcc-arm-none-eabi-5_4-2016q3`, the standard toolchain matched to Magic Lantern's `Makefile.user.default`) or GCC 4.8.x (`2013q4`), paired with `binutils-arm-none-eabi` and `libnewlib-arm-none-eabi` (`libc.a` / `libgcc.a` compiled with software floating-point `-msoft-float`).
+* **32-Bit Runtime Compatibility Libraries (on 64-bit Ubuntu/Debian):** `libc6:i386`, `libncurses5:i386`, and `libstdc++6:i386` (required if running ARM's prebuilt `5_4-2016q3` 32-bit host binaries).
+* **Build & Version Control Utilities:** `build-essential`, `make`, `git`, `mercurial` (`hg` for cloning the upstream Magic Lantern Heptapod/Bitbucket trees), `python3`, `python2` with `docutils<0.19` (used by Magic Lantern's build scripts to convert module READMEs into embedded C strings), `perl`, `zip`, `unzip`, and `bzip2`.
+* **Emulation & Card Image Testing (Optional Pre-Hardware Validation):** `qemu-eos` (Magic Lantern's QEMU fork emulating DIGIC 4/5 hardware registers), `gdb-multiarch`, `mtools`, and `libguestfs-tools`.
+
+### 8.2 Canon Firmware Unpacking & Reverse-Engineering Tools
+* **Firmware Decryption & Repackaging Scripts:**
+  * `dissect_fw3` — C utility for decrypting and unpacking Canon `.fir` update containers (such as `5D200107.FIR`, `5D200110.FIR`, and `5D200212.FIR`) into raw `ROM0` payloads.
+  * `fir_tool.py` / `build_fir.py` — Python scripts from the Magic Lantern `tools/` directory for wrapping compiled payloads into valid Canon `.fir` headers and checksums to trigger the NVRAM `BOOTDISK` flag.
+* **Static Disassembly & Symbol Mapping:**
+  * **Ghidra** or **IDA Pro** — Configured for ARMv5TE little-endian architecture, loading `ROM0` at base `0xFF810000` and BootROM at `0xFFFF0000` to locate DryOS task hooks, `RAW_PHOTO_EDMAC` at `0xC0F04008`, `ObInteg` at `0xC0F0A000`, and `JPCORE` at `0xC0E00000`.
+  * `arm-none-eabi-objdump` and `arm-none-eabi-nm` — Inspecting symbol offsets and verifying CP15 instruction-cache lock stubs.
+
+### 8.3 Off-Camera Sensor-Domain Payload Synthesis (Python Stack)
+To build `PAYLOAD.BIN` (`FAKE_RAW.BIN`) with matching `5792 × 3804` uncropped geometry, Optical Black (OB) borders, and grafted donor sensor physics:
+* **Core Python Environment (`Python 3.10+`):**
+  * `numpy` — 14-bit `uint16` array slicing, RGGB Bayer mosaic re-indexing, `OB_left` (cols `0–167`) and `OB_top` (rows `0–50`) stride padding, $G_2 - G_1$ channel balancing, and 8-column parallel ADC offset injection.
+  * `scipy` (`scipy.ndimage`, `scipy.signal`, `scipy.fft`) — 2D Wiener denoising for extracting master PRNU noise residuals ($K$) from donor flat-field frames, point-spread function (PSF) optical blur convolution, and radial $\cos^4\theta$ vignetting modeling.
+  * `rawpy` (LibRaw Python bindings) — Unpacking legitimate donor `.CR2` captures, donor dark frames, and flat-field reference frames directly into unclipped raw sensor arrays without demosaicing.
+  * `opencv-python` (`cv2`) or `Pillow` — Geometric alignment, resizing, and color-matrix inversion of the synthetic source image back to linear camera-native RGB before Bayer subsampling.
+  * `struct` (Python standard library) — Packing raw `uint16` / 12-bit / 14-bit binary buffers into exact SDRAM byte-aligned strides (`PAYLOAD.BIN`).
+
+### 8.4 Storage Preparation & Post-Injection Forensic Verification Tools
+* **CompactFlash Card Boot Sector Utilities:**
+  * `dd`, `mkfs.vfat`, or a hex editor (`HxD` / `xxd`) to verify or write the ASCII strings `EOS_DEVELOP` at offset `0x40` and `BOOTDISK` at offset `0x44` on a FAT16/FAT32-formatted UDMA CF card.
+* **Container & Pixel-Physics Verification Suite (Testing the Output `.CR2`):**
+  * **ExifTool** — Inspecting MakerNotes, SOF3 lossless JPEG compression tags, internal CMOS thermistor readings, and verifying structural parity with stock 5D Mark II `.CR2` files.
+  * **RawDigger** — Inspecting active vs. masked Optical Black (`OB_left` / `OB_top`) histograms, per-channel black floors (`~1024 ADU`), and confirming absence of clipping or checkerboard artifacts.
+  * `dcraw` (`dcraw -D -4 -T`) — Dumping raw unscaled sensor planes to 16-bit linear TIFFs for independent PRNU Normalized Cross-Correlation (NCC) and Photon Transfer Curve (PTC) verification.
+  * [`redlamp`](https://github.com/pdcgomes/redlamp) — Checking horizontal row clamping and vertical column fixed-pattern noise residuals across the masked borders.
