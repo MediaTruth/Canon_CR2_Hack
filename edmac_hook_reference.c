@@ -10,10 +10,6 @@
  *   ARM946E-S D-Cache clean/drain sequence required before JPCORE (0xC0E00000)
  *   reads physical SDRAM.
  *
- *   This file contains NO synthetic payload generator, NO CF-card overwrite
- *   routine, and NO turnkey .CR2 forgery code. It exists solely to anchor
- *   the proven hardware primitives documented in Readme.md and
- *   CAPABILITY_MATRIX.md.
  *
  * Upstream Magic Lantern references (2009-2013):
  *   - src/boot-hack.c        (AUTOEXEC.BIN load at 0x00800000 & DryOS hook)
