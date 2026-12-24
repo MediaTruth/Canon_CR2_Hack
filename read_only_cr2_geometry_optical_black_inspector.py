@@ -1,4 +1,4 @@
-"""Read-only inspector for Canon EOS 5D Mark II (.CR2) raw sensor geometry.
+"""Read-only inspector for Canon EOS 5D Mark II, 5D Mark III and related DIGIC models (.CR2) raw sensor geometry.
 
 Prints uncropped vs. active sensor dimensions and estimates Optical Black (OB)
 border black-level statistics without modifying any file or hardware.
