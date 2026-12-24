@@ -1,4 +1,4 @@
-# Canon EOS 5D Mark II: Firmware Execution, EDMAC Hijacking & Post-Sensor `.CR2` Injection
+# Canon EOS 5D Mark II, Mark III: Firmware Execution, EDMAC Hijacking & Post-Sensor `.CR2` Injection
 
 > **Classification: Proven Hardware Capability — Not a Theoretical Vulnerability**
 >
@@ -24,14 +24,14 @@
 
 In digital media authentication, journalism, and evidentiary forensics, Canon's native RAW format (`.CR2`) was historically treated as a hardware-attested digital negative. Investigators relied on the assumption that because Canon's DIGIC 4 ASIC and DryOS operating system were proprietary, any `.CR2` file containing valid SOF3 lossless JPEG Huffman tables, matching embedded JPEG previews, and authentic MakerNotes (serial number, internal sensor temperature, shutter count) had to originate from photons striking the camera's physical CMOS sensor.
 
-Open-source reverse engineering of the **Canon EOS 5D Mark II** (announced September 17, 2008; released November 2008; 21.1 MP full-frame CMOS sensor, single DIGIC 4 processor) dismantled that assumption. By mapping Canon's firmware update decryption (`.fir`), NVRAM boot flags, ARMv5TE instruction-cache locking, and Engine DMA Controller (EDMAC) registers, researchers demonstrated full arbitrary code execution in SDRAM. While Magic Lantern developed these hooks for legitimate cinema RAW video and Dual ISO capture, the exact same execution primitives intercept the capture pipeline *after* sensor readout—overwriting the physical SDRAM buffer with a fabricated Bayer mosaic so Canon's own hardware chips package it into a structurally authentic `.CR2` file.
+Open-source reverse engineering of the **Canon EOS 5D Mark II, (Also applicable to Mark III) ** (announced September 17, 2008; released November 2008; 21.1 MP full-frame CMOS sensor, single DIGIC 4 processor) dismantled that assumption. By mapping Canon's firmware update decryption (`.fir`), NVRAM boot flags, ARMv5TE instruction-cache locking, and Engine DMA Controller (EDMAC) registers, researchers demonstrated full arbitrary code execution in SDRAM. While Magic Lantern developed these hooks for legitimate cinema RAW video and Dual ISO capture, the exact same execution primitives intercept the capture pipeline *after* sensor readout—overwriting the physical SDRAM buffer with a fabricated Bayer mosaic so Canon's own hardware chips package it into a structurally authentic `.CR2` file.
 
 > **Security Researcher Summary: Why File-Level Verification Fails**  
 > The DIGIC 4 Image Signal Processor (ISP) has no cryptographic or hardware attestation linking the CMOS sensor's LVDS output to the SDRAM buffer read by `JPCORE`. Once custom firmware hooks DryOS capture tasks or EDMAC completion interrupts, any properly formatted 14-bit array written into that SDRAM buffer undergoes genuine hardware black-level clamping (`ObInteg`), lossless JPEG compression (`JPCORE`), and MakerNote tagging—producing an "original" `.CR2` without real optical capture.
 
 ---
 
-## 2. Canon EOS 5D Mark II Official Firmware Lineage & Target Baseline
+## 2. Canon EOS 5D Mark II ( By extension Mark III and relsated models) Official Firmware Lineage & Target Baseline
 
 Understanding the attack surface requires tracking Canon's official firmware releases for the EOS 5D Mark II. Crucially, **Firmware 1.1.0** (released June 2, 2009) was the very first Canon 5D Mark II firmware hacked to execute unsigned code—after Trammell Hudson decrypted 1.0.7/1.1.0 updates (using `dissect_fw3` and `fir_tool.py`) and demonstrated live RAM execution and string-patching (`-hud`) in May–July 2009. Every subsequent Canon release through **2.1.2** remains exploitable via the same BootROM/NVRAM bootflag and ARMv5TE cache-locking architecture.
 
