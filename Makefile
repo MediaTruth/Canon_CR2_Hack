@@ -1,20 +1,26 @@
-# Makefile for Canon EOS 5D Mark II (DIGIC 4 / ARM946E-S), 5D Mark III reference object
+# Makefile for Canon EOS 5D Mark II (DIGIC 4 / ARM946E-S)
 CC      = arm-none-eabi-gcc
+OBJCOPY = arm-none-eabi-objcopy
 OBJDUMP = arm-none-eabi-objdump
 CFLAGS  = -mcpu=arm946e-s -msoft-float -O2 -Wall -Wextra -c
 
-TARGET  = edmac_hook_reference.o
 SRC     = edmac_hook_reference.c
+OBJ     = edmac_hook_reference.o
+BIN     = AUTOEXEC.BIN
 
-all: $(TARGET)
+all: $(OBJ)
 
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
+$(OBJ): $(SRC)
+	$(CC) $(CFLAGS) -o $(OBJ) $(SRC)
 
-disasm: $(TARGET)
-	$(OBJDUMP) -d $(TARGET)
+# Emit a raw flat binary from the compiled object
+bin: $(OBJ)
+	$(OBJCOPY) -O binary $(OBJ) $(BIN)
+
+disasm: $(OBJ)
+	$(OBJDUMP) -d $(OBJ)
 
 clean:
-	rm -f $(TARGET)
+	rm -f $(OBJ) $(BIN)
 
-.PHONY: all disasm clean
+.PHONY: all bin disasm clean
