@@ -1,0 +1,23 @@
+name: Build ARM946E-S Reference
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ARM bare-metal toolchain
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi
+
+      - name: Compile edmac_hook_reference.c for ARM946E-S
+        run: make
+
+      - name: Verify CP15 D-Cache coherency instructions in object file
+        run: make disasm
