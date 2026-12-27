@@ -1,4 +1,4 @@
-# Empirical Evidence & Verification Anchors (Canon EOS 5D Mark II, FW 2.1.2)
+# Empirical Evidence & Verification Anchors (Canon EOS 5D Mark II)
 
 This file provides concrete, reproducible anchors tying the hardware chain-of-custody break documented in `Readme.md` directly to shipped, open-source ARMv5TE code and compiled machine instructions.
 
