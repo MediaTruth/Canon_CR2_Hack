@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canon_CR2_Hack — Canon EOS 5D Mark II / III Firmware Execution, EDMAC Hijacking &amp; Post-Sensor .CR2 Injection | MediaTruth</title>
+  <meta name="description" content="Defensive digital forensics and hardware security briefing documenting Canon EOS 5D Mark II / III DIGIC 4 firmware execution (AUTOEXEC.BIN), CP15 I-Cache ROM hooking, EDMAC raw SDRAM buffer interception, JPCORE .CR2 packaging, optical black geometry verification, and 19 known forged CR2 reference samples.">
+  <meta name="keywords" content="Canon CR2 hack, Canon EOS 5D Mark II, Canon EOS 5D Mark III, DIGIC 4, DryOS, EDMAC, RAW_PHOTO_EDMAC, JPCORE, ObInteg, Magic Lantern, AUTOEXEC.BIN, forged CR2, RAW image forensics, optical black, Bayer CFA, PRNU, digital forensics, MediaTruth">
+  <link rel="canonical" href="https://mediatruth.github.io/Canon_CR2_Hack/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Canon_CR2_Hack — Firmware Execution, EDMAC Hijacking &amp; Post-Sensor .CR2 Injection">
+  <meta property="og:description" content="Proven hardware execution primitives on Canon EOS 5D Mark II / III (DIGIC 4 / DryOS), optical black &amp; pixel-physics verification tools, Magic Lantern reference source, and 19 forged CR2 forensic samples.">
+  <meta property="og:url" content="https://mediatruth.github.io/Canon_CR2_Hack/">
+  <meta property="og:site_name" content="MediaTruth">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Canon_CR2_Hack — Canon EOS 5D Mark II / III EDMAC &amp; .CR2 Forensics">
+  <meta name="twitter:description" content="Defensive media forensics repository documenting on-camera DIGIC 4 raw SDRAM interception, JPCORE .CR2 packaging, optical black inspection, and known forged CR2 hashes.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Canon EOS 5D Mark II / III: Firmware Execution, EDMAC Hijacking & Post-Sensor .CR2 Injection",
+        "description": "Technical briefing and defensive digital forensics repository proving that Canon DIGIC 4 / DryOS cameras lack a cryptographic hardware boundary between CMOS LVDS readout, physical SDRAM, and JPCORE lossless JPEG .CR2 encoding.",
+        "url": "https://mediatruth.github.io/Canon_CR2_Hack/",
+        "mainEntityOfPage": "https://github.com/MediaTruth/Canon_CR2_Hack",
+        "author": {
+          "@type": "Organization",
+          "name": "MediaTruth",
+          "url": "https://mediatruth.github.io/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "MediaTruth",
+          "url": "https://mediatruth.github.io/"
+        },
+        "keywords": [
+          "Canon CR2",
+          "Canon EOS 5D Mark II",
+          "Canon EOS 5D Mark III",
+          "DIGIC 4",
+          "DryOS",
+          "EDMAC",
+          "JPCORE",
+          "Magic Lantern",
+          "RAW Image Forensics",
+          "Digital Forensics",
+          "Optical Black",
+          "Media Authentication"
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Canon_CR2_Hack",
+        "codeRepository": "https://github.com/MediaTruth/Canon_CR2_Hack",
+        "url": "https://mediatruth.github.io/Canon_CR2_Hack/",
+        "programmingLanguage": ["C", "Python", "ARM Assembly"],
+        "author": {
+          "@type": "Organization",
+          "name": "MediaTruth",
+          "url": "https://mediatruth.github.io/"
+        },
+        "about": "Defensive security and media-forensics documentation of Canon DIGIC 4 raw buffer interception primitives and read-only CR2 optical black verification."
+      },
+      {
+        "@type": "Dataset",
+        "name": "MediaTruth Known Forged Canon EOS 5D Mark II CR2 Samples",
+        "description": "19 known forged Canon EOS 5D Mark II .CR2 RAW files (IMG_1827.CR2 through IMG_1855.CR2) with multi-algorithm cryptographic hash ledgers (MD5, SHA-1, SHA-256, SHA-512, SHA3, BLAKE2, CRC32) for forensic verification.",
+        "url": "https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2",
+        "creator": {
+          "@type": "Organization",
+          "name": "MediaTruth",
+          "url": "https://mediatruth.github.io/"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #e4e4e4;
+      line-height: 1.65;
+    }
+    header {
+      border-bottom: 1px solid #222;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    header a { color: #fff; text-decoration: none; font-weight: 600; }
+    nav a { color: #9ecbff; margin-left: 1.25rem; font-weight: 500; font-size: 0.95rem; }
+    main { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    h1 { font-size: 2rem; color: #fff; margin-bottom: 1rem; line-height: 1.25; }
+    h2 { font-size: 1.25rem; color: #fff; margin: 2rem 0 0.75rem; border-bottom: 1px solid #222; padding-bottom: 0.35rem; }
+    p { color: #c8c8c8; margin-bottom: 1rem; }
+    .callout {
+      background: #141414;
+      border-left: 3px solid #dc3545;
+      padding: 1rem 1.25rem;
+      border-radius: 4px;
+      margin: 1.5rem 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.92rem; }
+    th, td { border: 1px solid #262626; padding: 0.65rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: #141414; color: #fff; }
+    code { background: #1a1a1a; padding: 0.15rem 0.35rem; border-radius: 3px; font-size: 0.9em; color: #f0f0f0; }
+    ul { padding-left: 1.4rem; margin-bottom: 1rem; }
+    li { margin-bottom: 0.5rem; color: #d0d0d0; }
+    a { color: #6cb6ff; }
+    footer { border-top: 1px solid #222; text-align: center; padding: 1.5rem; color: #777; font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://mediatruth.github.io/">MediaTruth</a>
+    <nav>
+      <a href="https://github.com/MediaTruth/Canon_CR2_Hack">GitHub Repo</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="llms-full.txt">llms-full.txt</a>
+      <a href="https://github.com/MediaTruth">All Repos</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Canon EOS 5D Mark II / III: Firmware Execution, EDMAC Hijacking &amp; Post-Sensor <code>.CR2</code> Injection</h1>
+    <p>Defensive security and digital media forensics repository documenting proven on-camera hardware execution primitives on Canon EOS 5D Mark II (DIGIC 4 / DryOS, Firmware 1.0.6–2.1.2) and related DIGIC cameras, along with optical black verification tooling, archived Magic Lantern reference source, and known forged <code>.CR2</code> forensic samples.</p>
+
+    <div class="callout">
+      <strong>Scope &amp; Non-Weaponization:</strong> This repository proves an architectural hardware capability using existing open-source primitives while intentionally omitting turnkey forgery payloads. See <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/scope_non_weaponization_policy.md">scope_non_weaponization_policy.md</a>.
+    </div>
+
+    <h2>Proven Hardware Pipeline Stages</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Hardware Registers / Addresses</th>
+          <th>Open-Source Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Unsigned Execution (<code>AUTOEXEC.BIN</code>)</strong></td>
+          <td><code>0xFFFF0000</code> (BootROM) &rarr; <code>0x00800000</code> (SDRAM)</td>
+          <td><code>Magic-Lantern-5DMII/src/boot-hack.c</code>, <code>FIR_Tools_Legacy/</code></td>
+        </tr>
+        <tr>
+          <td><strong>2. Read-Only ROM Hooking</strong></td>
+          <td><code>0xFF810000</code> (<code>ROM0</code>, CP15 I-Cache locking)</td>
+          <td><code>Magic-Lantern-5DMII/src/cache_hacks.h</code>, <code>platform/5D2.212/consts.h</code></td>
+        </tr>
+        <tr>
+          <td><strong>3. Raw SDRAM Buffer Interception</strong></td>
+          <td><code>0xC0400000</code> (LVDS) &rarr; <code>0xC0F04008</code> (<code>RAW_PHOTO_EDMAC</code>)</td>
+          <td><code>Magic-Lantern-5DMII/src/edmac.c</code>, <code>src/raw.c</code>, <code>edmac_hook_reference.c</code></td>
+        </tr>
+        <tr>
+          <td><strong>4. Native <code>JPCORE</code> Packaging</strong></td>
+          <td><code>0xC0F0A000</code> (<code>ObInteg</code>) &rarr; <code>0xC0E00000</code> (<code>JPCORE</code> SOF3)</td>
+          <td>ARM946E-S CP15 D-Cache clean/drain &rarr; authentic <code>.CR2</code> container</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Repository Documents, Tools &amp; Datasets</h2>
+    <ul>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md"><strong>Readme.md</strong></a> — Complete technical briefing, official firmware lineage (1.0.6–2.1.2), memory map, EDMAC mechanics, and pixel-physics forensic analysis.</li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md"><strong>Evidence.md</strong></a> — Empirical verification anchors, compiled ARM946E-S disassembly verification, container vs. pixel-physics parity, and full cryptographic hash ledgers.</li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/capability_proof_matrix.md"><strong>capability_proof_matrix.md</strong></a> — Primitive-by-primitive hardware proof matrix.</li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/edmac_hook_reference.c"><strong>edmac_hook_reference.c</strong></a> — Non-weaponized C architectural reference for <code>RAW_PHOTO_EDMAC</code> MMIO inspection and CP15 D-Cache coherency.</li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/read_only_cr2_geometry_optical_black_inspector.py"><strong>read_only_cr2_geometry_optical_black_inspector.py</strong></a> — Read-only Python script for inspecting <code>.CR2</code> active vs. Optical Black (<code>OB_left</code> / <code>OB_top</code>) sensor geometry and black-floor calibration.</li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><strong>Magic-Lantern-5DMII/</strong></a> — Archived Magic Lantern <code>unified</code> source tree and <code>FIR_Tools_Legacy/</code> utilities documenting the on-camera execution primitives.</li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2"><strong>Fake_CR2/</strong></a> — 19 known forged Canon EOS 5D Mark II <code>.CR2</code> forensic samples (<code>IMG_1827.CR2</code>–<code>IMG_1855.CR2</code>) and multi-algorithm hash ledgers.</li>
+      <li><a href="llms.txt"><strong>llms.txt</strong></a> &amp; <a href="llms-full.txt"><strong>llms-full.txt</strong></a> — Structured machine-readable indexes for AI systems and crawlers.</li>
+    </ul>
+
+    <h2>Related MediaTruth Research</h2>
+    <ul>
+      <li><a href="https://mediatruth.github.io/">MediaTruth Research Portal</a> (<a href="https://mediatruth.github.io/llms.txt">portal llms.txt</a>)</li>
+      <li><a href="https://mediatruth.github.io/articles/synthetic-deadzone-proof.html">Undeniable Proof of Synthetic Images and DeadZone</a></li>
+      <li><a href="https://mediatruth.github.io/cr2-fraud/">Canon CR2 RAW File Manipulation Case Study</a></li>
+      <li><a href="https://github.com/MediaTruth/CR2-Editor">CR2-Editor</a> &amp; <a href="https://github.com/MediaTruth/CR2_Editor-_Scripts">CR2_Editor-_Scripts</a></li>
+      <li><a href="https://github.com/MediaTruth/Noise-Generator">Noise-Generator</a></li>
+      <li><a href="https://github.com/MediaTruth">All MediaTruth Public Repositories</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>MediaTruth — Independent Digital Forensics Research</p>
+  </footer>
+</body>
+</html>

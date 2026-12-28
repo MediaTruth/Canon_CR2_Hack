@@ -1,0 +1,30 @@
+# Canon_CR2_Hack — Canon EOS 5D Mark II / III Firmware Execution, EDMAC Hijacking & Post-Sensor .CR2 Injection
+
+> Defensive security and digital media forensics repository by MediaTruth documenting proven on-camera execution primitives on Canon EOS 5D Mark II (DIGIC 4 / DryOS) and related DIGIC cameras, plus pixel-physics verification tools, archived Magic Lantern reference source, and known forged `.CR2` forensic samples.
+
+## Web & Consolidated Machine-Readable Indexes
+- [GitHub Pages Technical Portal](https://mediatruth.github.io/Canon_CR2_Hack/): Crawler-friendly HTML summary with Schema.org JSON-LD metadata.
+- [Full Consolidated Reference (`llms-full.txt`)](https://mediatruth.github.io/Canon_CR2_Hack/llms-full.txt) ([repo copy](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/llms-full.txt)): Single-file consolidated text of the repository's core documentation.
+- [Sitemap (`sitemap.xml`)](https://mediatruth.github.io/Canon_CR2_Hack/sitemap.xml)
+
+## Core Documentation
+- [Readme.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md): Complete technical briefing covering firmware lineage (1.0.6–2.1.2), `AUTOEXEC.BIN` execution (`0x00800000`), ARMv5TE CP15 I-Cache locking over `ROM0` (`0xFF810000`), `RAW_PHOTO_EDMAC` (`0xC0F04008`), `ObInteg` (`0xC0F0A000`), `JPCORE` (`0xC0E00000`), and pixel-physics forensics.
+- [Evidence.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md): Empirical verification anchors, ARM946E-S disassembly verification, container vs. pixel-physics parity, and cryptographic hashes of known forged `.CR2` samples.
+- [capability_proof_matrix.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/capability_proof_matrix.md): Pipeline stage proof matrix mapping proven hardware capabilities to open-source Magic Lantern files.
+- [scope_non_weaponization_policy.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/scope_non_weaponization_policy.md): Scope boundary separating defensive forensic documentation from non-publication of turnkey forgery payloads.
+
+## Reference Code & Forensic Tools
+- [edmac_hook_reference.c](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/edmac_hook_reference.c): Non-weaponized architectural reference for `RAW_PHOTO_EDMAC` MMIO inspection and ARM946E-S CP15 D-Cache clean/drain before `JPCORE` read.
+- [read_only_cr2_geometry_optical_black_inspector.py](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/read_only_cr2_geometry_optical_black_inspector.py): Read-only Python script inspecting `.CR2` active vs. Optical Black (`OB_left` / `OB_top`) sensor geometry and black-floor calibration.
+- [Magic-Lantern-5DMII/](https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII) ([README](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Magic-Lantern-5DMII/README.md)): Archived Magic Lantern `unified` branch source tree (`src/boot-hack.c`, `src/cache_hacks.h`, `src/edmac.c`, `src/raw.c`, `platform/5D2.212/consts.h`) and legacy `.FIR` utilities (`FIR_Tools_Legacy/`).
+
+## Forensic Reference Samples & Hashes
+- [Fake_CR2/](https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2) ([README](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Fake_CR2/README.md)): 19 known forged Canon EOS 5D Mark II `.CR2` reference samples (`IMG_1827.CR2`–`IMG_1855.CR2`) and cryptographic hash ledgers (`Hashes_Of_Known_CR2_Fakes.csv`, `Hashes_of_Known_CR2_Fakes.txt`).
+
+## Related MediaTruth Research & Repositories
+- [MediaTruth Research Portal](https://mediatruth.github.io/) ([llms.txt](https://mediatruth.github.io/llms.txt))
+- [CR2-Editor](https://github.com/MediaTruth/CR2-Editor)
+- [CR2_Editor-_Scripts](https://github.com/MediaTruth/CR2_Editor-_Scripts)
+- [Noise-Generator](https://github.com/MediaTruth/Noise-Generator)
+- [CR2-Files](https://github.com/MediaTruth/CR2-Files)
+- [All MediaTruth Repositories](https://github.com/MediaTruth)
