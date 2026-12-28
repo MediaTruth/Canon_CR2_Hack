@@ -11,9 +11,11 @@
 
 ---
 
-## Empirical Forged `.CR2` Artifacts Included for Independent Verification
+## Empirical Forged `.CR2` Artifacts & Complete Source Code Included for Independent Verification
 
-This repository does **not** merely argue a theoretical hardware capability—it includes **completed forged Canon EOS 5D Mark II `.CR2` files** directly in this repository alongside companion open-source `.CR2` sensor-replacement code and published empirical forensic validations:
+This repository does **not** merely argue a theoretical hardware capability—it includes the **complete archived Magic Lantern 5D Mark II source code (1,911 files)** and **19 completed forged Canon EOS 5D Mark II `.CR2` files** directly inside this repository, alongside complete open-source `.CR2` sensor-replacement source code and published empirical forensic validations:
+
+* **Complete Magic Lantern 5D Mark II Source Code ([`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/), 1,911 files):** The entire `unified` branch source tree (`src/boot-hack.c`, `src/cache_hacks.h`, `src/edmac.c`, `src/raw.c`, `modules/dual_iso/dual_iso.c`, `platform/5D2.212/consts.h`, full build Makefiles) plus legacy `.FIR` firmware unpacking utilities (`FIR_Tools_Legacy/`) are archived directly in this repository for direct code inspection and verification.
 
 * **19 Archived Forged `.CR2` Samples ([`Fake_CR2/`](Fake_CR2/)):** Full-resolution Canon EOS 5D Mark II `.CR2` files (`IMG_1827.CR2`–`IMG_1834.CR2`, `IMG_1837.CR2`, `IMG_1839.CR2`, `IMG_1840.CR2`–`IMG_1845.CR2`, `IMG_1853.CR2`–`IMG_1855.CR2`, ~22.8–24.7 MB each) are stored directly in [`Fake_CR2/`](Fake_CR2/) with complete multi-algorithm cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512, SHA3, BLAKE2, CRC32) in [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv).
 * **Independent Verification Commands:** Reviewers can download any sample from `Fake_CR2/` and inspect container metadata, 14-bit raw histograms, and Optical Black borders directly using `ExifTool`, `RawDigger`, `dcraw -D -4 -T`, and [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py).

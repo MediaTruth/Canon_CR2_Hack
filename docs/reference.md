@@ -44,9 +44,11 @@
 
 ---
 
-## Empirical Forged `.CR2` Artifacts Included for Independent Verification
+## Empirical Forged `.CR2` Artifacts & Complete Source Code Included for Independent Verification
 
-This repository does **not** merely argue a theoretical hardware capability—it includes **completed forged Canon EOS 5D Mark II `.CR2` files** directly in this repository alongside companion open-source `.CR2` sensor-replacement code and published empirical forensic validations:
+This repository does **not** merely argue a theoretical hardware capability—it includes the **complete archived Magic Lantern 5D Mark II source code (1,911 files)** and **19 completed forged Canon EOS 5D Mark II `.CR2` files** directly inside this repository, alongside complete open-source `.CR2` sensor-replacement source code and published empirical forensic validations:
+
+* **Complete Magic Lantern 5D Mark II Source Code ([`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/), 1,911 files):** The entire `unified` branch source tree (`src/boot-hack.c`, `src/cache_hacks.h`, `src/edmac.c`, `src/raw.c`, `modules/dual_iso/dual_iso.c`, `platform/5D2.212/consts.h`, full build Makefiles) plus legacy `.FIR` firmware unpacking utilities (`FIR_Tools_Legacy/`) are archived directly in this repository for direct code inspection and verification.
 
 * **19 Archived Forged `.CR2` Samples ([`Fake_CR2/`](Fake_CR2/)):** Full-resolution Canon EOS 5D Mark II `.CR2` files (`IMG_1827.CR2`–`IMG_1834.CR2`, `IMG_1837.CR2`, `IMG_1839.CR2`, `IMG_1840.CR2`–`IMG_1845.CR2`, `IMG_1853.CR2`–`IMG_1855.CR2`, ~22.8–24.7 MB each) are stored directly in [`Fake_CR2/`](Fake_CR2/) with complete multi-algorithm cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512, SHA3, BLAKE2, CRC32) in [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv).
 * **Independent Verification Commands:** Reviewers can download any sample from `Fake_CR2/` and inspect container metadata, 14-bit raw histograms, and Optical Black borders directly using `ExifTool`, `RawDigger`, `dcraw -D -4 -T`, and [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py).
@@ -336,6 +338,7 @@ Omitting a push-button on-camera `AUTOEXEC.BIN` forgery binary does **not** mean
 
 | Verification Artifact | Location | What It Independently Demonstrates |
 | :--- | :--- | :--- |
+| **Complete Magic Lantern Source Tree (1,911 Files)** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`unified` branch + `FIR_Tools_Legacy/`) | Complete, inspectable C/ARM assembly source code for every on-camera execution primitive (`boot-hack.c`, `cache_hacks.h`, `edmac.c`, `raw.c`, `dual_iso.c`, `platform/5D2.212/consts.h`, `dissect_fw.c`, `decrypt-block.c`) archived directly in this repository. |
 | **19 Archived Forged `.CR2` Samples** | [`Fake_CR2/`](Fake_CR2/) (`IMG_1827.CR2`–`IMG_1855.CR2`) + [`Evidence.md`](Evidence.md) hashes | Actual full-resolution forged Canon EOS 5D Mark II `.CR2` files available for direct download and independent verification via `ExifTool`, `RawDigger`, `dcraw`, and [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py). |
 | **Open-Source `.CR2` Container Sensor Replacement** | [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor) | Working end-to-end Python/PVRG pipeline replacing IFD#3 14-bit lossless JPEG sensor data inside valid Canon EOS 5D Mark II `.CR2` containers while preserving container structure and metadata. |
 | **Published 14-Bit Forensic Validation** | [cr2-fraud](https://mediatruth.github.io/cr2-fraud/) & [synthetic-deadzone-proof](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html) | Empirical 14-bit histogram and dead-zone forensic analyses comparing authentic captures against synthetic and re-inserted `.CR2` files. |
@@ -355,6 +358,7 @@ This repository is a **defensive security and media-forensics briefing**.
 * In security engineering, omitting a weaponized push-button tool is a **responsible publication boundary**—not evidence that the hardware capability is speculative or "theoretical."
 
 ## What *Is* Included for Independent Forensic Verification
+* **Complete Magic Lantern 5D Mark II Source Code (1,911 Files):** The entire Magic Lantern `unified` source tree and `FIR_Tools_Legacy/` firmware utilities are archived directly in [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) for independent code review.
 * **19 Completed Forged `.CR2` Samples:** Full-resolution forged Canon EOS 5D Mark II `.CR2` files (`IMG_1827.CR2`–`IMG_1855.CR2`) are archived directly in [`Fake_CR2/`](Fake_CR2/) together with multi-algorithm cryptographic hashes in [`Evidence.md`](Evidence.md) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv) so any reviewer can verify them independently.
 * **Companion `.CR2` Container Re-Insertion Code & Published Forensics:** End-to-end off-camera `.CR2` sensor-strip replacement is published in [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor), with empirical 14-bit forensic proofs published at [mediatruth.github.io/cr2-fraud/](https://mediatruth.github.io/cr2-fraud/) and [mediatruth.github.io/articles/synthetic-deadzone-proof.html](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html).
 * **Read-Only Verification Script:** [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py) enables direct inspection of active vs. Optical Black (`OB_left` / `OB_top`) geometry on any `.CR2` file.
