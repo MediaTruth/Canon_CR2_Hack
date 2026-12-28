@@ -32,7 +32,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 ## 3. Target Firmware Baseline
 
-* **Official Firmware Package:** `5D200212.FIR` (Canon EOS 5D Mark II v2.1.2, released Feb 29, 2012)
+* **Official Firmware Package:** `5D200212.FIR` (Canon EOS 5D Mark II v2.1.2, released Feb 29, 2012 and prior versions)
 
 * **ROM0 Load Base:** `0xFF810000` (unmodified on disk; all hooks execute in volatile SDRAM)
 
