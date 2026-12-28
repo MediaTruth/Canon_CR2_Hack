@@ -34,6 +34,10 @@ Open-source reverse engineering of the **Canon EOS 5D Mark II, (Also applicable 
 > **Security Researcher Summary: Why File-Level Verification Fails**  
 > The DIGIC 4 Image Signal Processor (ISP) has no cryptographic or hardware attestation linking the CMOS sensor's LVDS output to the SDRAM buffer read by `JPCORE`. Once custom firmware hooks DryOS capture tasks or EDMAC completion interrupts, any properly formatted 14-bit array written into that SDRAM buffer undergoes genuine hardware black-level clamping (`ObInteg`), lossless JPEG compression (`JPCORE`), and MakerNote tagging—producing an "original" `.CR2` without real optical capture.
 
+> **Public-Awareness Overview — VFX/Photobashing Composites, Circular Narratives & AI Deception (See [Section 9](#9-social-engineering-layer-narrative-laundering-circular-authority--self-referential-prnu-loops)):**  
+> Photorealistic composites built through **VFX compositing and photobashing**—blending real photographic plates, stock backgrounds, and synthetic layers—are routine in visual effects production. Fraud occurs when such VFX/photobashed images are repackaged into `.CR2` containers and paired with **narrative laundering** (retrofitting the image to real flights, locations, and eyewitness posts harvested from public forums such as Reddit or Flickr), **circular authority** (citing the unverified uploader as ground truth while they stop responding), and **circular PRNU testing** against unauthenticated reference images. Both AI verification systems and casual reviewers routinely fall for these circular provenance loops unless authentication is anchored in independent raw pixel-physics forensics.
+
+
 ---
 
 ## 2. Canon EOS 5D Mark II ( By extension Mark III and related models) Official Firmware Lineage & Target Baseline
@@ -250,7 +254,7 @@ Technical `.CR2` fabrication is increasingly paired with narrative-level decepti
 
 ### 9.1 Narrative Laundering (Retrofitting Fabricated Images to Real Stories)
 * Adversaries harvest real, independently verifiable accounts from public forums and photo-sharing platforms (such as Reddit or Flickr)—including actual flights, locations, timestamps, weather conditions, and genuine user experiences.
-* The fabricated image is then synthesized or edited *after the fact* to match those real-world details.
+* The fabricated image—often produced using standard **VFX compositing and photobashing** techniques (blending real photographic plates, stock skies/environments, and synthetic elements)—is then crafted *after the fact* to match those real-world details.
 * When AI systems or reviewers cross-check the surrounding narrative (the flight record, location, or third-party eyewitness post), the background facts verify as real. Automated models and casual reviewers then conflate **contextual story consistency** with **image authenticity**, failing to recognize that the image was built to fit an existing story rather than captured during the event.
 
 ### 9.2 Circular Authority & Strategic Non-Response ("The Photographer Said So")
