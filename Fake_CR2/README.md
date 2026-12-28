@@ -2,6 +2,10 @@
 
 This directory contains 19 known forged Canon EOS 5D Mark II `.CR2` RAW reference samples (`IMG_1827.CR2`–`IMG_1834.CR2`, `IMG_1837.CR2`, `IMG_1839.CR2`, `IMG_1840.CR2`–`IMG_1845.CR2`, `IMG_1853.CR2`–`IMG_1855.CR2`) archived for defensive digital media forensics and reproducibility testing.
 
+## Documented Provenance
+
+The 19 `.CR2` files in this directory are documented as **in-camera fabricated Canon EOS 5D Mark II `.CR2` outputs created via Magic Lantern / EDMAC SDRAM raw-buffer injection** (natively encoded by DIGIC 4 `JPCORE` and packaged by DryOS), distinct from off-camera `.CR2` container sensor replacement demonstrated separately in [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor). Because a pre-compiled operational `AUTOEXEC.BIN` binary is intentionally withheld under [`../scope_non_weaponization_policy.md`](../scope_non_weaponization_policy.md), reviewers can independently verify these samples directly using `ExifTool`, `RawDigger`, `dcraw -D -4 -T`, and [`../read_only_cr2_geometry_optical_black_inspector.py`](../read_only_cr2_geometry_optical_black_inspector.py).
+
 ## Files in This Directory
 
 - **Cryptographic Hash Ledgers:**
