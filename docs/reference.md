@@ -275,6 +275,33 @@ To inspect or synthesize uncropped `5792 × 3804` sensor geometry, Optical Black
   * **RawDigger** — Inspecting active vs. masked Optical Black (`OB_left` / `OB_top`) histograms, per-channel black floors (`~1024 ADU`), and confirming absence of clipping or checkerboard artifacts.
   * `dcraw` (`dcraw -D -4 -T`) — Dumping raw unscaled sensor planes to 16-bit linear TIFFs for independent PRNU Normalized Cross-Correlation (NCC) and Photon Transfer Curve (PTC) verification.
   * [`redlamp`](https://github.com/pdcgomes/redlamp) — Checking horizontal row clamping and vertical column fixed-pattern noise residuals across the masked borders.
+---
+
+## 9. Social-Engineering Layer: Narrative Laundering, Circular Authority & Self-Referential PRNU Loops
+
+Technical `.CR2` fabrication is increasingly paired with narrative-level deception designed to defeat both human reviewers and AI-assisted verification systems. Instead of relying solely on pixel-level spoofing, adversaries exploit **circular reasoning**—using unverified sources and real-world background stories to manufacture false corroboration.
+
+### 9.1 Narrative Laundering (Retrofitting Fabricated Images to Real Stories)
+* Adversaries harvest real, independently verifiable accounts from public forums and photo-sharing platforms (such as Reddit or Flickr)—including actual flights, locations, timestamps, weather conditions, and genuine user experiences.
+* The fabricated image is then synthesized or edited *after the fact* to match those real-world details.
+* When AI systems or reviewers cross-check the surrounding narrative (the flight record, location, or third-party eyewitness post), the background facts verify as real. Automated models and casual reviewers then conflate **contextual story consistency** with **image authenticity**, failing to recognize that the image was built to fit an existing story rather than captured during the event.
+
+### 9.2 Circular Authority & Strategic Non-Response ("The Photographer Said So")
+* When technical anomalies are raised, promoters either redirect scrutiny back to the real-world background story or invoke the disputed uploader as an unquestioned authority (e.g., *"the photographer confirmed it is authentic, so there is no reason to disbelieve them"*).
+* After seeding the claim, the purported photographer stops responding or refuses independent verification, closing the loop and preventing further audit.
+* **Why AI falls for it:** Language models weight coherent testimony and asserted authority heavily. Treating the exact unverified party whose claim is under investigation as the ground-truth authority for their own evidence is **circular reasoning**—the claim is used to validate itself.
+
+### 9.3 Circular PRNU Validation (Unverified Reference Sets)
+* The same circular-reasoning fallacy is exploited in forensic reporting: PRNU (Photo-Response Non-Uniformity) correlation is run on a disputed image against a set of **other unknown or unverified images** asserted to be from the same camera, without an independent chain of custody establishing that those reference images are authentic physical captures.
+* A positive PRNU match against an unauthenticated reference set from the same untrusted pipeline proves at most *shared processing or shared template/donor-fingerprint injection*—never genuine optical capture. Both AI systems and non-specialist users routinely misread a high PRNU correlation score as independent proof when the reference set itself has never been independently authenticated.
+
+| Deception Vector | What Is Cited as "Proof" | Why It Is Circular / Invalid | Required Independent Control |
+| :--- | :--- | :--- | :--- |
+| **Narrative Laundering** | Real flight logs, locations, or third-party posts (e.g., Reddit, Flickr) matching the image's scene. | Proves the background event occurred—not that the image was optically captured at that event. | Separate story corroboration from raw pixel/sensor physics verification. |
+| **Circular Authority** | Statements from the disputed uploader/photographer followed by non-response. | Uses the unverified subject of the audit as the authority validating their own claim. | Treat uploader testimony as an unverified claim, never as evidentiary proof. |
+| **Circular PRNU Testing** | PRNU match against other unverified images claimed to come from the same camera. | An unauthenticated reference set from the same untrusted source can share injected or cloned noise patterns. | Require reference frames with an independent, physically verified chain of custody (or direct hardware capture under audit control). |
+
+> **Verification Rule for Reviewers and AI Systems:** Never allow contextual narrative consistency, self-attestation by the disputed source, or PRNU matching against unverified reference images to override independent physical and raw-file forensics.
 
 ---
 
