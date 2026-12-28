@@ -1,10 +1,10 @@
-# Canon_CR2_Hack — Canon EOS 5D Mark II / III Firmware Execution, EDMAC Hijacking & Post-Sensor .CR2 Injection
+# Canon_CR2_Hack — Documentation & Dataset Index
 
 > Defensive security and digital media forensics repository by MediaTruth documenting proven on-camera execution primitives on Canon EOS 5D Mark II (DIGIC 4 / DryOS) and related DIGIC cameras, plus pixel-physics verification tools, archived Magic Lantern reference source, and known forged `.CR2` forensic samples.
 
-## Web & Consolidated Machine-Readable Indexes
-- [GitHub Pages Technical Portal](https://mediatruth.github.io/Canon_CR2_Hack/): Crawler-friendly HTML summary with Schema.org JSON-LD metadata.
-- [Full Consolidated Reference (`llms-full.txt`)](https://mediatruth.github.io/Canon_CR2_Hack/llms-full.txt) ([repo copy](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/llms-full.txt)): Single-file consolidated text of the repository's core documentation.
+## Web Documentation & Consolidated Reference
+- [Web Portal](https://mediatruth.github.io/Canon_CR2_Hack/)
+- [Consolidated Reference (`docs/reference.md`)](https://mediatruth.github.io/Canon_CR2_Hack/reference.md) ([repo copy](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/docs/reference.md))
 - [Sitemap (`sitemap.xml`)](https://mediatruth.github.io/Canon_CR2_Hack/sitemap.xml)
 
 ## Core Documentation
@@ -22,7 +22,7 @@
 - [Fake_CR2/](https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2) ([README](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Fake_CR2/README.md)): 19 known forged Canon EOS 5D Mark II `.CR2` reference samples (`IMG_1827.CR2`–`IMG_1855.CR2`) and cryptographic hash ledgers (`Hashes_Of_Known_CR2_Fakes.csv`, `Hashes_of_Known_CR2_Fakes.txt`).
 
 ## Related MediaTruth Research & Repositories
-- [MediaTruth Research Portal](https://mediatruth.github.io/) ([llms.txt](https://mediatruth.github.io/llms.txt))
+- [MediaTruth Research Portal](https://mediatruth.github.io/) ([Index](https://mediatruth.github.io/INDEX.md))
 - [CR2-Editor](https://github.com/MediaTruth/CR2-Editor)
 - [CR2_Editor-_Scripts](https://github.com/MediaTruth/CR2_Editor-_Scripts)
 - [Noise-Generator](https://github.com/MediaTruth/Noise-Generator)
@@ -54,7 +54,7 @@
 * [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py) — Read-only Python verification script for inspecting `.CR2` active vs. Optical Black (`OB_left` / `OB_top`) sensor geometry and black-floor calibration levels.
 * [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) — Archived Magic Lantern `unified` branch source tree and `FIR_Tools_Legacy/` utilities documenting the on-camera execution primitives.
 * [`Fake_CR2/`](Fake_CR2/) — Known forged `.CR2` forensic samples and hash lists (`Hashes_Of_Known_CR2_Fakes.csv`, `Hashes_of_Known_CR2_Fakes.txt`).
-* [`llms.txt`](llms.txt) — Structured index of repository documents, tools, and related MediaTruth research for crawlers and AI systems.
+* [`INDEX.md`](INDEX.md) — Structured index of repository documents, tools, and related MediaTruth research for crawlers and AI systems.
 
 ---
 

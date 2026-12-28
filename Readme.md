@@ -21,7 +21,7 @@
 * [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py) — Read-only Python verification script for inspecting `.CR2` active vs. Optical Black (`OB_left` / `OB_top`) sensor geometry and black-floor calibration levels.
 * [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) — Archived Magic Lantern `unified` branch source tree and `FIR_Tools_Legacy/` utilities documenting the on-camera execution primitives.
 * [`Fake_CR2/`](Fake_CR2/) — Known forged `.CR2` forensic samples and hash lists (`Hashes_Of_Known_CR2_Fakes.csv`, `Hashes_of_Known_CR2_Fakes.txt`).
-* [`llms.txt`](llms.txt) — Structured index of repository documents, tools, and related MediaTruth research for crawlers and AI systems.
+* [`INDEX.md`](INDEX.md) — Structured index of repository documents, tools, and related MediaTruth research (consolidated reference in [`docs/reference.md`](docs/reference.md)).
 
 ---
 
