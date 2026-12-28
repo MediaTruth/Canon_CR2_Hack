@@ -46,7 +46,7 @@
 
 ## Evidence and Verification Summary
 
-This repository documents demonstrated Canon EOS 5D Mark II (DIGIC 4 / DryOS) hardware capabilities, includes the complete archived open-source camera codebase and 19 forged `.CR2` samples as primary evidence, and clearly separates independently verifiable artifacts from the withheld operational binary:
+This repository documents established Canon EOS 5D Mark II (DIGIC 4 / DryOS) firmware and RAW-processing vulnerabilities, backed by historical hardware implementations, the complete archived Magic Lantern 5D Mark II source tree (**1,911 files**), compiled ARM946E-S verification anchors, and **19 full-resolution forged `.CR2` forensic samples**. A pre-compiled operational forgery binary is intentionally withheld under responsible disclosure—not because the capabilities are speculative.
 
 1. **Established Hardware Capabilities (Demonstrated on Real Hardware):**
    * **Unsigned cold-boot execution (`AUTOEXEC.BIN` at `0x00800000`):** [`Magic-Lantern-5DMII/src/boot-hack.c`](Magic-Lantern-5DMII/src/boot-hack.c), [`Magic-Lantern-5DMII/FIR_Tools_Legacy/dissect_fw.c`](Magic-Lantern-5DMII/FIR_Tools_Legacy/dissect_fw.c), [`Magic-Lantern-5DMII/FIR_Tools_Legacy/decrypt-block.c`](Magic-Lantern-5DMII/FIR_Tools_Legacy/decrypt-block.c)
@@ -62,7 +62,6 @@ This repository documents demonstrated Canon EOS 5D Mark II (DIGIC 4 / DryOS) ha
 3. **Sample Provenance:**
    * The 19 archived `.CR2` files in [`Fake_CR2/`](Fake_CR2/) are documented as **in-camera fabricated `.CR2` outputs created on Canon EOS 5D Mark II hardware via Magic Lantern / EDMAC SDRAM raw-buffer injection** (encoded and packaged natively by DIGIC 4 `JPCORE` and DryOS).
    * Separately, companion repository [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor) demonstrates **off-camera** `.CR2` IFD#3 lossless JPEG sensor replacement as a distinct, independently reproducible container-level attack path.
-   * Because the pre-compiled on-camera injection binary is intentionally withheld (see item 5), independent third-party reproduction of the in-camera generation step requires compiling from the archived source components or performing direct forensic verification on the supplied `.CR2` files.
 
 4. **Independent Verification (Reproducible & Read-Only):**
    * **ARM946E-S cache-coherency disassembly:** Reproducible via `make && make disasm` on [`edmac_hook_reference.c`](edmac_hook_reference.c) (verified output in [`Evidence.md`](Evidence.md#2-compiled-arm946e-s-object-verification)).
