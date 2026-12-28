@@ -31,7 +31,7 @@ Open-source reverse engineering of the **Canon EOS 5D Mark II, (Also applicable 
 
 ---
 
-## 2. Canon EOS 5D Mark II ( By extension Mark III and relsated models) Official Firmware Lineage & Target Baseline
+## 2. Canon EOS 5D Mark II ( By extension Mark III and related models) Official Firmware Lineage & Target Baseline
 
 Understanding the attack surface requires tracking Canon's official firmware releases for the EOS 5D Mark II. Crucially, **Firmware 1.1.0** (released June 2, 2009) was the very first Canon 5D Mark II firmware hacked to execute unsigned code—after Trammell Hudson decrypted 1.0.7/1.1.0 updates (using `dissect_fw3` and `fir_tool.py`) and demonstrated live RAM execution and string-patching (`-hud`) in May–July 2009. Every subsequent Canon release through **2.1.2** remains exploitable via the same BootROM/NVRAM bootflag and ARMv5TE cache-locking architecture.
 
