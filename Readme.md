@@ -14,9 +14,14 @@
 ## Repository Structure
 
 * [`Readme.md`](Readme.md) — Complete technical briefing, memory map, EDMAC mechanics, and forensic analysis.
-* [`CAPABILITY_MATRIX.md`](CAPABILITY_MATRIX.md) — Primitive-by-primitive proof matrix mapping each stage to existing open-source Magic Lantern source files (`src/boot-hack.c`, `src/cache_hacks.h`, `src/edmac.c`, `src/raw.c`).
-* [`DISCLAIMER_SCOPE.md`](DISCLAIMER_SCOPE.md) — Explicit scope boundary separating proven hardware capability from intentional non-publication of weaponized forgery payloads.
-* [`scripts/inspect_cr2_geometry.py`](scripts/inspect_cr2_geometry.py) — Read-only Python verification script for inspecting `.CR2` active vs. Optical Black (`OB_left` / `OB_top`) sensor geometry and black-floor calibration levels.
+* [`Evidence.md`](Evidence.md) — Forensic evidence documentation and analysis.
+* [`capability_proof_matrix.md`](capability_proof_matrix.md) — Primitive-by-primitive proof matrix mapping each stage to existing open-source Magic Lantern source files (`src/boot-hack.c`, `src/cache_hacks.h`, `src/edmac.c`, `src/raw.c`).
+* [`scope_non_weaponization_policy.md`](scope_non_weaponization_policy.md) — Explicit scope boundary separating proven hardware capability from intentional non-publication of weaponized forgery payloads.
+* [`edmac_hook_reference.c`](edmac_hook_reference.c) — Non-weaponized architectural reference for `RAW_PHOTO_EDMAC` MMIO registers and ARM946E-S CP15 D-Cache clean/drain.
+* [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py) — Read-only Python verification script for inspecting `.CR2` active vs. Optical Black (`OB_left` / `OB_top`) sensor geometry and black-floor calibration levels.
+* [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) — Archived Magic Lantern `unified` branch source tree and `FIR_Tools_Legacy/` utilities documenting the on-camera execution primitives.
+* [`Fake_CR2/`](Fake_CR2/) — Known forged `.CR2` forensic samples and hash lists (`Hashes_Of_Known_CR2_Fakes.csv`, `Hashes_of_Known_CR2_Fakes.txt`).
+* [`llms.txt`](llms.txt) — Structured index of repository documents, tools, and related MediaTruth research for crawlers and AI systems.
 
 ---
 
