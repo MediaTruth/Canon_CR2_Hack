@@ -44,6 +44,17 @@
 
 ---
 
+## Empirical Forged `.CR2` Artifacts Included for Independent Verification
+
+This repository does **not** merely argue a theoretical hardware capability—it includes **completed forged Canon EOS 5D Mark II `.CR2` files** directly in this repository alongside companion open-source `.CR2` sensor-replacement code and published empirical forensic validations:
+
+* **19 Archived Forged `.CR2` Samples ([`Fake_CR2/`](Fake_CR2/)):** Full-resolution Canon EOS 5D Mark II `.CR2` files (`IMG_1827.CR2`–`IMG_1834.CR2`, `IMG_1837.CR2`, `IMG_1839.CR2`, `IMG_1840.CR2`–`IMG_1845.CR2`, `IMG_1853.CR2`–`IMG_1855.CR2`, ~22.8–24.7 MB each) are stored directly in [`Fake_CR2/`](Fake_CR2/) with complete multi-algorithm cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512, SHA3, BLAKE2, CRC32) in [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv).
+* **Independent Verification Commands:** Reviewers can download any sample from `Fake_CR2/` and inspect container metadata, 14-bit raw histograms, and Optical Black borders directly using `ExifTool`, `RawDigger`, `dcraw -D -4 -T`, and [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py).
+* **Reproducible Off-Camera `.CR2` Sensor-Replacement Proof ([`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor)):** Companion open-source code demonstrates end-to-end replacement of the 14-bit lossless JPEG Bayer sensor strip inside valid Canon EOS 5D Mark II `.CR2` containers (preserving structure and metadata), with empirical 14-bit histogram and dead-zone forensic analyses published at [Canon CR2 RAW File Manipulation](https://mediatruth.github.io/cr2-fraud/) and [Synthetic Images & Dead-Zone Proof](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html).
+* **Why a Turnkey On-Camera Injector Is Omitted:** Omitting a push-button `AUTOEXEC.BIN` forgery binary is strictly a non-weaponization boundary ([`scope_non_weaponization_policy.md`](scope_non_weaponization_policy.md))—not an absence of produced or forensically verifiable forged `.CR2` files.
+
+---
+
 ## Repository Structure
 
 * [`Readme.md`](Readme.md) — Complete technical briefing, memory map, EDMAC mechanics, and forensic analysis.
@@ -319,6 +330,15 @@ This matrix separates **proven hardware capabilities** (working in open-source c
 | **2. Read-Only ROM Hooking (CP15 I-Cache Locking)** | **Proven on Hardware (2009–present)** | Magic Lantern `src/cache_hacks.h` / `platform/5D2.212/consts.h` (`ROM0` at `0xFF810000`) | None. Redirects DryOS task execution to volatile SDRAM with zero Flash ROM edits. |
 | **3. Raw SDRAM Buffer Access (`EDMAC`)** | **Proven on Hardware (2013–present)** | Magic Lantern `src/edmac.c`, `src/raw.c` (`RAW_PHOTO_EDMAC` at `0xC0F04008`) | None. Magic Lantern already reads and modifies raw buffers in SDRAM (Dual ISO, RAW video, Silent Pictures) before encoding. |
 | **4. External Buffer Overwrite & `JPCORE` Packaging** | **Proven Primitive (No Public Turnkey App)** | DIGIC 4 hardware pipeline: `ObInteg` (`0xC0F0A000`) → `JPCORE` (`0xC0E00000`) | Private payload only: task-level sync + exact 14-bit bit-packed `FAKE_RAW.BIN` write + CP15 D-Cache drain. **No new exploit required.** |
+## Empirical Forged `.CR2` Artifacts & Companion Validation
+
+Omitting a push-button on-camera `AUTOEXEC.BIN` forgery binary does **not** mean `.CR2` forgery is unverified or purely theoretical:
+
+| Verification Artifact | Location | What It Independently Demonstrates |
+| :--- | :--- | :--- |
+| **19 Archived Forged `.CR2` Samples** | [`Fake_CR2/`](Fake_CR2/) (`IMG_1827.CR2`–`IMG_1855.CR2`) + [`Evidence.md`](Evidence.md) hashes | Actual full-resolution forged Canon EOS 5D Mark II `.CR2` files available for direct download and independent verification via `ExifTool`, `RawDigger`, `dcraw`, and [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py). |
+| **Open-Source `.CR2` Container Sensor Replacement** | [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor) | Working end-to-end Python/PVRG pipeline replacing IFD#3 14-bit lossless JPEG sensor data inside valid Canon EOS 5D Mark II `.CR2` containers while preserving container structure and metadata. |
+| **Published 14-Bit Forensic Validation** | [cr2-fraud](https://mediatruth.github.io/cr2-fraud/) & [synthetic-deadzone-proof](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html) | Empirical 14-bit histogram and dead-zone forensic analyses comparing authentic captures against synthetic and re-inserted `.CR2` files. |
 
 ---
 
@@ -333,6 +353,11 @@ This repository is a **defensive security and media-forensics briefing**.
 ## Intentional Non-Goal
 * This repository **intentionally omits** a turnkey `AUTOEXEC.BIN` injector or automated `.CR2` forgery script.
 * In security engineering, omitting a weaponized push-button tool is a **responsible publication boundary**—not evidence that the hardware capability is speculative or "theoretical."
+
+## What *Is* Included for Independent Forensic Verification
+* **19 Completed Forged `.CR2` Samples:** Full-resolution forged Canon EOS 5D Mark II `.CR2` files (`IMG_1827.CR2`–`IMG_1855.CR2`) are archived directly in [`Fake_CR2/`](Fake_CR2/) together with multi-algorithm cryptographic hashes in [`Evidence.md`](Evidence.md) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv) so any reviewer can verify them independently.
+* **Companion `.CR2` Container Re-Insertion Code & Published Forensics:** End-to-end off-camera `.CR2` sensor-strip replacement is published in [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor), with empirical 14-bit forensic proofs published at [mediatruth.github.io/cr2-fraud/](https://mediatruth.github.io/cr2-fraud/) and [mediatruth.github.io/articles/synthetic-deadzone-proof.html](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html).
+* **Read-Only Verification Script:** [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py) enables direct inspection of active vs. Optical Black (`OB_left` / `OB_top`) geometry on any `.CR2` file.
 
 ---
 

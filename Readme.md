@@ -11,6 +11,17 @@
 
 ---
 
+## Empirical Forged `.CR2` Artifacts Included for Independent Verification
+
+This repository does **not** merely argue a theoretical hardware capability—it includes **completed forged Canon EOS 5D Mark II `.CR2` files** directly in this repository alongside companion open-source `.CR2` sensor-replacement code and published empirical forensic validations:
+
+* **19 Archived Forged `.CR2` Samples ([`Fake_CR2/`](Fake_CR2/)):** Full-resolution Canon EOS 5D Mark II `.CR2` files (`IMG_1827.CR2`–`IMG_1834.CR2`, `IMG_1837.CR2`, `IMG_1839.CR2`, `IMG_1840.CR2`–`IMG_1845.CR2`, `IMG_1853.CR2`–`IMG_1855.CR2`, ~22.8–24.7 MB each) are stored directly in [`Fake_CR2/`](Fake_CR2/) with complete multi-algorithm cryptographic hashes (MD5, SHA-1, SHA-256, SHA-512, SHA3, BLAKE2, CRC32) in [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv).
+* **Independent Verification Commands:** Reviewers can download any sample from `Fake_CR2/` and inspect container metadata, 14-bit raw histograms, and Optical Black borders directly using `ExifTool`, `RawDigger`, `dcraw -D -4 -T`, and [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py).
+* **Reproducible Off-Camera `.CR2` Sensor-Replacement Proof ([`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor)):** Companion open-source code demonstrates end-to-end replacement of the 14-bit lossless JPEG Bayer sensor strip inside valid Canon EOS 5D Mark II `.CR2` containers (preserving structure and metadata), with empirical 14-bit histogram and dead-zone forensic analyses published at [Canon CR2 RAW File Manipulation](https://mediatruth.github.io/cr2-fraud/) and [Synthetic Images & Dead-Zone Proof](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html).
+* **Why a Turnkey On-Camera Injector Is Omitted:** Omitting a push-button `AUTOEXEC.BIN` forgery binary is strictly a non-weaponization boundary ([`scope_non_weaponization_policy.md`](scope_non_weaponization_policy.md))—not an absence of produced or forensically verifiable forged `.CR2` files.
+
+---
+
 ## Repository Structure
 
 * [`Readme.md`](Readme.md) — Complete technical briefing, memory map, EDMAC mechanics, and forensic analysis.

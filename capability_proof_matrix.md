@@ -8,3 +8,13 @@ This matrix separates **proven hardware capabilities** (working in open-source c
 | **2. Read-Only ROM Hooking (CP15 I-Cache Locking)** | **Proven on Hardware (2009–present)** | Magic Lantern `src/cache_hacks.h` / `platform/5D2.212/consts.h` (`ROM0` at `0xFF810000`) | None. Redirects DryOS task execution to volatile SDRAM with zero Flash ROM edits. |
 | **3. Raw SDRAM Buffer Access (`EDMAC`)** | **Proven on Hardware (2013–present)** | Magic Lantern `src/edmac.c`, `src/raw.c` (`RAW_PHOTO_EDMAC` at `0xC0F04008`) | None. Magic Lantern already reads and modifies raw buffers in SDRAM (Dual ISO, RAW video, Silent Pictures) before encoding. |
 | **4. External Buffer Overwrite & `JPCORE` Packaging** | **Proven Primitive (No Public Turnkey App)** | DIGIC 4 hardware pipeline: `ObInteg` (`0xC0F0A000`) → `JPCORE` (`0xC0E00000`) | Private payload only: task-level sync + exact 14-bit bit-packed `FAKE_RAW.BIN` write + CP15 D-Cache drain. **No new exploit required.** |
+
+## Empirical Forged `.CR2` Artifacts & Companion Validation
+
+Omitting a push-button on-camera `AUTOEXEC.BIN` forgery binary does **not** mean `.CR2` forgery is unverified or purely theoretical:
+
+| Verification Artifact | Location | What It Independently Demonstrates |
+| :--- | :--- | :--- |
+| **19 Archived Forged `.CR2` Samples** | [`Fake_CR2/`](Fake_CR2/) (`IMG_1827.CR2`–`IMG_1855.CR2`) + [`Evidence.md`](Evidence.md) hashes | Actual full-resolution forged Canon EOS 5D Mark II `.CR2` files available for direct download and independent verification via `ExifTool`, `RawDigger`, `dcraw`, and [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py). |
+| **Open-Source `.CR2` Container Sensor Replacement** | [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor) | Working end-to-end Python/PVRG pipeline replacing IFD#3 14-bit lossless JPEG sensor data inside valid Canon EOS 5D Mark II `.CR2` containers while preserving container structure and metadata. |
+| **Published 14-Bit Forensic Validation** | [cr2-fraud](https://mediatruth.github.io/cr2-fraud/) & [synthetic-deadzone-proof](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html) | Empirical 14-bit histogram and dead-zone forensic analyses comparing authentic captures against synthetic and re-inserted `.CR2` files. |
