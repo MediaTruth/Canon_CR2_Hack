@@ -1,4 +1,4 @@
-# Capability Proof Matrix: Canon EOS 5D Mark II (DIGIC 4 / Firmware 2.1.2), Canon EOS 5D Mark III & Related DIGIC Cameras
+# Capability Proof Matrix: Canon EOS 5D Mark II (DIGIC 4 / Firmware 2.1.2 & Prior versions), Canon EOS 5D Mark III & Related DIGIC Cameras
 
 This matrix separates **proven hardware capabilities** (working in open-source code on real Canon EOS 5D Mark II, III hardware since 2009 from **payload packaging** (which requires no new vulnerability).
 
