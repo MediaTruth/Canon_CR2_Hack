@@ -61,7 +61,8 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 ### Original External Distribution Archive (`RAWS aerial skies japan.zip`) & Chain-of-Custody Lock
 
-* **Canonical URL:** https://drive.google.com/file/d/1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb/view
+* **Canonical URL:** https://drive.google.com/file/d/1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb/view <img width="1587" height="877" alt="image" src="https://github.com/user-attachments/assets/8d5ce056-9382-4f00-9993-f8ee9fff6f9a" />
+
 * **Drive File ID:** `1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb`
 * **HTTP `Content-Disposition` Filename:** `RAWS aerial skies japan.zip`
 * **Content Type:** `application/octet-stream` (compressed `.zip` archive; `Accept-Ranges: bytes`)
