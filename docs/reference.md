@@ -101,6 +101,31 @@ Every reader, journalist, and reviewer examining this work should weigh the **as
 - **Publicly archived here:** Hardware architecture documentation, immutable SHA-256 chain-of-custody records, and non-weaponized technical context.
 - **Reserved for vetted review:** Full forensic dossiers and reproducible detection harnesses are kept restricted to prevent adversarial patching and are available for controlled verification by independent forensic laboratories, investigative journalists, and institutional auditors.
 
+
+---
+
+## Why Forensics Is Needed—and Why Downplaying Forged RAW Images Is Harmful
+
+Image manipulation and anti-forensic activity are far higher today than the public realizes, directly eroding the evidentiary ground society still trusts. Canon `.CR2` RAW files have long been treated as uneditable digital negatives. When **forged `.CR2` images** are downplayed or dismissed instead of examined forensically, the harm falls directly on real people, institutions, and public trust.
+
+### The Human Cost: When a Forged RAW Is Not Challenged
+
+Imagine someone violently assaults a victim. Next, the perpetrator turns to someone who produces **forged `.CR2` RAW files**—placing the suspect in a different location with a matching date, timestamp, and structurally valid camera container—and submits those forged RAWs to a court as an alibi.
+
+When reviewers, platforms, or automated systems downplay the reality of forged RAWs and accept the container at face value, the burden falls on the harmed person to disprove a file everyone assumes is untouched. A single forged RAW that goes unchallenged can walk a guilty perpetrator free and deny a victim justice.
+
+### Why Catching Forged Images Matters Across Society
+
+The exact same harm repeats wherever society depends on visual proof:
+
+* **Violent Crime & Framing:** Forged RAWs can manufacture false alibis for guilty offenders—or be planted as "original camera evidence" to frame innocent people.
+* **Political & Civic Deception:** Forged "unmodified RAW" photographs, often paired with real-world background stories, can mislead voters, smear public figures, or trigger public crises before verification catches up.
+* **Harassment, Blackmail & Defamation:** Forged "original camera RAWs" can be weaponized to fabricate compromising scenes, extort private citizens, destroy careers and families, or silence journalists and whistleblowers.
+* **Public Safety, Regulatory & Insurance Fraud:** Falsified accident scenes, safety inspections, crisis documentation, and legal claims exploit every institution that still treats a `.CR2` container as optical truth.
+
+### The Harm of Downplaying Forgeries
+
+Downplaying **forged images**—or meeting forensic warnings with reflexive doubt while trusting well-packaged containers—does not stay neutral. It gives manipulators cover to run elaborate deceptions at scale while dismantling society's shared standard of truth. Independent forensic work that detects and proves forged media is essential to public safety and social trust, and must be given the seriousness and value it deserves.
 ---
 
 ## Repository Structure
@@ -418,8 +443,6 @@ This repository is a **defensive security and media-forensics briefing**.
 
 # Empirical Evidence & Verification Anchors (Canon EOS 5D Mark II)
 
-This file provides concrete, reproducible anchors tying the hardware chain-of-custody break documented in `Readme.md` directly to shipped, open-source ARMv5TE code and compiled machine instructions.
-
 ## 1. Upstream Magic Lantern Source Anchors (2009–2013)
 
 Every primitive required for post-sensor SDRAM interception already exists in public Magic Lantern code for the Canon EOS 5D Mark II (`5D2.212`, `ROM0` base `0xFF810000`):
@@ -465,13 +488,22 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 | **Container & Huffman** | `ExifTool` / `SOF3` | Valid LJ92 lossless JPEG tables | **Passes** — encoded by real `JPCORE` (`0xC0E00000`) | 
 | **MakerNotes & Thermistor** | `ExifTool` | Real serial, shutter count, CMOS temp | **Passes** — populated by real DryOS firmware | 
 | **Embedded JPEG Preview** | `ExifTool` | Matches raw frame | **Passes** — rendered from SDRAM buffer by DIGIC 4 | 
-| **Optical Black Borders** | `RawDigger` (`OB_left`/`OB_top`) | \~1024 ADU floor + row/col FPN | **Passes** when donor OB borders are preserved |
+| **Optical Black Borders** | `RawDigger` (`OB_left`/`OB_top`) | \~1024 ADU floor + row/col FPN | **Passes** when donor OB borders are preserved | 
 
 ## 5. Cryptographic Hashes of Known Fake `.CR2` Files
 
+* **Total Files:** `19` unique `.CR2` files archived in `Fake_CR2/` (`IMG_1827.CR2` – `IMG_1855.CR2`)
+
+* **Generated (UTC):** `2026-12-24T18:24:35Z`
+
+* **Companion Dataset:** `Hashes_Of_Known_CR2_Fakes.csv` (full multi-algorithm table)
+
+* **Standard Checksum Manifest:** `Fake_CR2/SHA256SUMS` (`cd Fake_CR2 && sha256sum -c SHA256SUMS`)
+
 ### Original External Distribution Archive (`RAWS aerial skies japan.zip`) & Chain-of-Custody Lock
 
-* **Canonical URL:** https://drive.google.com/file/d/1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb/view
+* **Canonical URL:** https://drive.google.com/file/d/1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb/view <img width="1587" height="877" alt="image" src="https://github.com/user-attachments/assets/8d5ce056-9382-4f00-9993-f8ee9fff6f9a" />
+
 * **Drive File ID:** `1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb`
 * **HTTP `Content-Disposition` Filename:** `RAWS aerial skies japan.zip`
 * **Content Type:** `application/octet-stream` (compressed `.zip` archive; `Accept-Ranges: bytes`)

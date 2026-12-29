@@ -2,6 +2,31 @@
 
 This file provides concrete, reproducible anchors tying the hardware chain-of-custody break documented in `Readme.md` directly to shipped, open-source ARMv5TE code and compiled machine instructions.
 
+## Why Forensics Is Needed—and Why Downplaying Forged RAW Images Is Harmful
+
+Image manipulation and anti-forensic activity are far higher today than the public realizes, directly eroding the evidentiary ground society still trusts. Canon `.CR2` RAW files have long been treated as uneditable digital negatives. When **forged `.CR2` images** are downplayed or dismissed instead of examined forensically, the harm falls directly on real people, institutions, and public trust.
+
+### The Human Cost: When a Forged RAW Is Not Challenged
+
+Imagine someone violently assaults a victim. Next, the perpetrator turns to someone who produces **forged `.CR2` RAW files**—placing the suspect in a different location with a matching date, timestamp, and structurally valid camera container—and submits those forged RAWs to a court as an alibi.
+
+When reviewers, platforms, or automated systems downplay the reality of forged RAWs and accept the container at face value, the burden falls on the harmed person to disprove a file everyone assumes is untouched. A single forged RAW that goes unchallenged can walk a guilty perpetrator free and deny a victim justice.
+
+### Why Catching Forged Images Matters Across Society
+
+The exact same harm repeats wherever society depends on visual proof:
+
+* **Violent Crime & Framing:** Forged RAWs can manufacture false alibis for guilty offenders—or be planted as "original camera evidence" to frame innocent people.
+* **Political & Civic Deception:** Forged "unmodified RAW" photographs, often paired with real-world background stories, can mislead voters, smear public figures, or trigger public crises before verification catches up.
+* **Harassment, Blackmail & Defamation:** Forged "original camera RAWs" can be weaponized to fabricate compromising scenes, extort private citizens, destroy careers and families, or silence journalists and whistleblowers.
+* **Public Safety, Regulatory & Insurance Fraud:** Falsified accident scenes, safety inspections, crisis documentation, and legal claims exploit every institution that still treats a `.CR2` container as optical truth.
+
+### The Harm of Downplaying Forgeries
+
+Downplaying **forged images**—or meeting forensic warnings with reflexive doubt while trusting well-packaged containers—does not stay neutral. It gives manipulators cover to run elaborate deceptions at scale while dismantling society's shared standard of truth. Independent forensic work that detects and proves forged media is essential to public safety and social trust, and must be given the seriousness and value it deserves.
+
+---
+
 ## 1. Upstream Magic Lantern Source Anchors (2009–2013)
 
 Every primitive required for post-sensor SDRAM interception already exists in public Magic Lantern code for the Canon EOS 5D Mark II (`5D2.212`, `ROM0` base `0xFF810000`):
