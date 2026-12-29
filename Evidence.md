@@ -8,8 +8,8 @@ Every primitive required for post-sensor SDRAM interception already exists in pu
 
 | Pipeline Primitive | Upstream Source File | Demonstrated Capability on Real Hardware | 
 | ----- | ----- | ----- | 
-| **Cold-boot unsigned execution** | `src/boot-hack.c` | Loads `AUTOEXEC.BIN` from CF root into SDRAM (`0x00800000`) via `FROMUTIL` (`0xFFFF0000`) and NVRAM `BOOTDISK` flag | 
-| **ROM0 I-Cache locking hooks** | `src/cache_hacks.h` | Locks patched ARMv5TE branch lines in CP15 I-Cache over read-only Flash ROM (`0xFF810000`) | 
+| **Cold-boot unsigned execution** | `Magic-Lantern-5DMII/src/boot-hack.c` (`RELOCADDR`, `RESTARTSTART`, `ml_reserved_mem`, line 815) | Loads and relocates `AUTOEXEC.BIN` from CF root into reserved SDRAM (`0x00800000`) via `FROMUTIL` (`0xFFFF0000`) and NVRAM `BOOTDISK` flag | 
+| **ROM0 I-Cache locking hooks** | `Magic-Lantern-5DMII/src/cache_hacks.h` (`icache_lock()`, `dcache_lock()`, `dcache_unlock()`, lines 314–459) | Locks patched ARMv5TE branch lines in CP15 I-Cache over read-only Flash ROM (`0xFF810000`) | 
 | **Raw EDMAC register access** | `src/edmac.c` | Reads/writes DIGIC 4 EDMAC channel registers (`0xC0F04000`–`0xC0F04F00`, including `RAW_PHOTO_EDMAC` at `0xC0F04008`) | 
 | **Direct raw buffer modification** | `src/raw.c` & `modules/dual_iso/dual_iso.c` | Modifies 14-bit raw sensor buffers in SDRAM prior to file output | 
 | **Firmware 2.1.2 address map** | `platform/5D2.212/consts.h` | Standardized hardware register and task offsets for Canon FW `2.1.2` (`5D200212.FIR`) | 
@@ -51,7 +51,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 ## 5. Cryptographic Hashes of Known Fake `.CR2` Files
 
-* **Total Files:** `20` (`IMG_1827.CR2` – `IMG_1855.CR2`, including `IMG_1839 copy.CR2` which is byte-identical to `IMG_1839.CR2`)
+* **Total Files:** `19` unique `.CR2` files archived in `Fake_CR2/` (`IMG_1827.CR2` – `IMG_1855.CR2`; `20` ledger entries below include the historical byte-identical duplicate `IMG_1839 copy.CR2` matching `IMG_1839.CR2`)
 
 * **Generated (UTC):** `2026-12-24T18:24:35Z`
 

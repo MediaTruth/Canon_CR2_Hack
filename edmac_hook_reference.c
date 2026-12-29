@@ -75,14 +75,10 @@ static inline void arm946_dcache_clean_and_drain(void) {
 #if defined(__arm__)
     /* Clean entire D-cache (test/clean loop) and drain write buffer via CP15 */
     __asm__ __volatile__(
-        "1: mrc p15, 0, r15, c7, c10, 3
-" /* Test and clean D-cache line */
-        "   bne 1b
-"
-        "   mov r0, #0
-"
-        "   mcr p15, 0, r0, c7, c10, 4
-"  /* Drain write buffer */
+        "1: mrc p15, 0, r15, c7, c10, 3\n" /* Test and clean D-cache line */
+        "   bne 1b\n"
+        "   mov r0, #0\n"
+        "   mcr p15, 0, r0, c7, c10, 4\n"  /* Drain write buffer */
         :
         :
         : "r0", "cc", "memory"
