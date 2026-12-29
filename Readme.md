@@ -24,6 +24,7 @@ This repository documents established Canon EOS 5D Mark II (DIGIC 4 / DryOS) fir
 2. **Forged `.CR2` Samples Included (`Fake_CR2/`):**
    * **19 full-resolution Canon EOS 5D Mark II `.CR2` files** (`IMG_1827.CR2`–`IMG_1834.CR2`, `IMG_1837.CR2`, `IMG_1839.CR2`, `IMG_1840.CR2`–`IMG_1845.CR2`, `IMG_1853.CR2`–`IMG_1855.CR2`; 22.8–24.7 MB each) are archived in [`Fake_CR2/`](Fake_CR2/).
    * Complete multi-algorithm cryptographic hashes (MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, BLAKE2, CRC32) are published in [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv).
+   * **Original external distribution reference:** Archived from `https://drive.google.com/file/d/1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb/view` (`RAWS aerial skies japan.zip`, compressed archive, `418 MB`, Drive created/last modified `Dec 8, 2023`, observed unchanged `Dec 29, 2026`), locked against silent revision or removal via [`Fake_CR2/SHA256SUMS`](Fake_CR2/SHA256SUMS) and [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files).
    * These samples demonstrate structurally valid Canon `.CR2` containers carrying non-authentic image payloads that pass standard container, Huffman, and EXIF/MakerNote parsers while remaining open to pixel-level forensic inspection.
 
 3. **Sample Provenance (Mechanism Not Attributed Per File Publicly):**

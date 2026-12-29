@@ -57,6 +57,16 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **Companion Dataset:** `Hashes_Of_Known_CR2_Fakes.csv` (full multi-algorithm table)
 
+* **Standard Checksum Manifest:** `Fake_CR2/SHA256SUMS` (`cd Fake_CR2 && sha256sum -c SHA256SUMS`)
+
+* **Original External Distribution Archive (Chain-of-Custody Reference):**
+  * **URL:** https://drive.google.com/file/d/1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb/view
+  * **Drive File ID:** `1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb`
+  * **Archive Filename:** `RAWS aerial skies japan.zip`
+  * **File Type / Reported Size:** Compressed archive (`.zip`), `418 MB`
+  * **Drive Created / Last Modified:** `Dec 8, 2023` (metadata observed unchanged on `Dec 29, 2026`)
+  * **Preservation Note:** The `19` `.CR2` files archived in `Fake_CR2/`, `Fake_CR2/SHA256SUMS`, and the multi-algorithm hashes below lock the exact byte state as originally obtained, allowing immediate detection if the externally hosted archive is later modified, replaced via Drive versioning, or removed.
+
 ### Summary Table (MD5 / SHA-1 / SHA-256 / CRC32)
 
 | \# | Filename | Size (Bytes) | Modified (UTC) | MD5 | SHA-1 | SHA-256 | CRC32 | 

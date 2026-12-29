@@ -8,9 +8,24 @@ The 19 `.CR2` files in this directory (`IMG_1827.CR2`–`IMG_1855.CR2`) are docu
 
 **Public attribution boundary:** This repository does **not** publicly assign a single creation mechanism (in-camera DIGIC 4 / EDMAC injection vs. off-camera `.CR2` container manipulation) to each individual file. On-camera hardware primitives are documented in this repository, while off-camera container manipulation is documented separately in [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor). Per-file forensic dossiers are reserved for controlled verification by vetted forensic laboratories, investigative journalists, and institutional auditors.
 
+## Original External Distribution Reference (Chain of Custody)
+
+* **Original Share Link:** https://drive.google.com/file/d/1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb/view
+* **Drive File ID:** `1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb`
+* **Archive Filename:** `RAWS aerial skies japan.zip`
+* **File Type / Reported Size:** Compressed archive (`.zip`), `418 MB`
+* **Drive Created / Last Modified:** `Dec 8, 2023` (metadata observed unchanged on `Dec 29, 2026`)
+
+Because externally hosted cloud files can be silently swapped via version history or removed, the `19` `.CR2` files archived here and their cryptographic manifests lock the exact byte state as originally distributed. Verify all `19` files in one command:
+
+```bash
+cd Fake_CR2 && sha256sum -c SHA256SUMS
+```
+
 ## Files in This Directory
 
 - **Cryptographic Hash Ledgers:**
+  - [`SHA256SUMS`](SHA256SUMS) — Standard `sha256sum -c` verification manifest for all 19 `.CR2` files.
   - [`Hashes_Of_Known_CR2_Fakes.csv`](Hashes_Of_Known_CR2_Fakes.csv) — Machine-readable CSV containing multi-algorithm hashes (MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3-224/256/384/512, BLAKE2b, BLAKE2s, CRC32), byte sizes, and UTC timestamps.
   - [`Hashes_of_Known_CR2_Fakes.txt`](Hashes_of_Known_CR2_Fakes.txt) — Plain-text multi-algorithm hash ledger.
 - **Forensic `.CR2` Samples (19 files):**
