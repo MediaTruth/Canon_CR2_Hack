@@ -8,7 +8,7 @@
 - [Sitemap (`sitemap.xml`)](https://mediatruth.github.io/Canon_CR2_Hack/sitemap.xml)
 
 ## Core Documentation
-- [Readme.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md): Complete technical briefing covering firmware lineage (1.0.6–2.1.2), `AUTOEXEC.BIN` execution (`0x00800000`), ARMv5TE CP15 I-Cache locking over `ROM0` (`0xFF810000`), `RAW_PHOTO_EDMAC` (`0xC0F04008`), `ObInteg` (`0xC0F0A000`), `JPCORE` (`0xC0E00000`), and pixel-physics forensics.
+- [Readme.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md): Complete technical briefing covering firmware lineage (1.0.6–2.1.2), `AUTOEXEC.BIN` execution (`0x00800000`), ARMv5TE CP15 I-Cache locking over `ROM0` (`0xFF810000`), `RAW_PHOTO_EDMAC` (`0xC0F04008`), `ObInteg` (`0xC0F0A000`), `JPCORE` (`0xC0E00000`), pixel-physics forensics, and Section 9 on VFX/photobashing composites, narrative laundering, circular authority, and self-referential PRNU loops.
 - [Evidence.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md): Empirical verification anchors, ARM946E-S disassembly verification, container vs. pixel-physics parity, and cryptographic hashes of known forged `.CR2` samples.
 - [capability_proof_matrix.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/capability_proof_matrix.md): Pipeline stage proof matrix mapping proven hardware capabilities to open-source Magic Lantern files.
 - [scope_non_weaponization_policy.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/scope_non_weaponization_policy.md): Scope boundary separating defensive forensic documentation from non-publication of turnkey forgery payloads.
@@ -59,9 +59,9 @@ This repository documents established Canon EOS 5D Mark II (DIGIC 4 / DryOS) fir
    * Complete multi-algorithm cryptographic hashes (MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, BLAKE2, CRC32) are published in [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv).
    * These samples demonstrate structurally valid Canon `.CR2` containers carrying non-authentic image payloads that pass standard container, Huffman, and EXIF/MakerNote parsers while remaining open to pixel-level forensic inspection.
 
-3. **Sample Provenance:**
-   * The 19 archived `.CR2` files in [`Fake_CR2/`](Fake_CR2/) are documented as **in-camera fabricated `.CR2` outputs created on Canon EOS 5D Mark II hardware via Magic Lantern / EDMAC SDRAM raw-buffer injection** (encoded and packaged natively by DIGIC 4 `JPCORE` and DryOS).
-   * Separately, companion repository [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor) demonstrates **off-camera** `.CR2` IFD#3 lossless JPEG sensor replacement as a distinct, independently reproducible container-level attack path.
+3. **Sample Provenance (Mechanism Not Attributed Per File Publicly):**
+   * The 19 archived `.CR2` files in [`Fake_CR2/`](Fake_CR2/) (`IMG_1827.CR2`–`IMG_1855.CR2`) are documented non-authentic Canon EOS 5D Mark II `.CR2` reference samples preserved with immutable multi-algorithm cryptographic hashes for independent forensic verification.
+   * **Public attribution boundary:** This repository does **not** publicly assign a single creation mechanism (in-camera DIGIC 4 / EDMAC injection vs. off-camera `.CR2` container manipulation) to each individual file. On-camera hardware primitives are documented here, while off-camera container manipulation is documented separately in [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor). Per-file forensic dossiers are reserved for controlled verification by vetted forensic laboratories, investigative journalists, and institutional auditors.
 
 4. **Independent Verification (Reproducible & Read-Only):**
    * **ARM946E-S cache-coherency disassembly:** Reproducible via `make && make disasm` on [`edmac_hook_reference.c`](edmac_hook_reference.c) (verified output in [`Evidence.md`](Evidence.md#2-compiled-arm946e-s-object-verification)).
@@ -70,7 +70,35 @@ This repository documents established Canon EOS 5D Mark II (DIGIC 4 / DryOS) fir
 
 5. **Disclosure Boundary:**
    * Both a pre-compiled, ready-to-execute operational forgery binary (`AUTOEXEC.BIN`) and scrubber-sensitive byte-level detection offsets are intentionally withheld ([`scope_non_weaponization_policy.md`](scope_non_weaponization_policy.md)) so attackers cannot use this repository to build or debug evasion toolkits.
-   * All underlying open-source camera code ([`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/), 1,911 files), hardware register and CP15 cache-drain references ([`edmac_hook_reference.c`](edmac_hook_reference.c), [`Makefile`](Makefile)), and companion off-camera `.CR2` sensor-replacement source code ([`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor)) are included so qualified researchers can audit and compile the components themselves rather than relying on a ready-to-execute exploit package.
+   * All underlying open-source camera code ([`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/), 1,911 files) and hardware register / CP15 cache-drain references ([`edmac_hook_reference.c`](edmac_hook_reference.c), [`Makefile`](Makefile)) are included directly in this repository so qualified researchers can audit and compile the on-camera primitives themselves rather than relying on a ready-to-execute exploit package.
+
+
+---
+
+## Public-Interest Notice: The Asymmetric Cost of Dismissal
+
+Camera RAW files (such as Canon `.CR2`) serve as one of the last high-trust pillars of visual evidence for journalism, institutions, and the public. When deceptive imagery exploits a trusted format, the damage is not abstract—it misleads communities, undermines public trust, and lets bad actors operate behind the credibility of authentic photography at global scale.
+
+Every reader, journalist, and reviewer examining this work should weigh the **asymmetry of error**:
+
+- **If this warning were ever shown to be wrong:** Society loses nothing. Independent verification runs, trust in verified RAW evidence is reinforced, and no harm is done.
+- **If this warning is right and is reflexively dismissed:** Society has everything to lose. Forged imagery continues to circulate under the cover of a trusted format, deceiving millions—and ultimately billions—of people who rely on visual truth, while bad actors face zero accountability.
+
+### Three Principles for Reading This Repository
+
+1. **Format conformity is the attack surface, not proof of truth.**
+   Counterfeits always ride a trusted rail. A valid `.CR2` container, intact metadata, or the absence of editing-software strings only confirms that a file conforms to expectations—never that a real scene was optically captured.
+
+2. **Responsible non-disclosure protects verification, not concealment.**
+   Active detection signatures, internal offsets, and verification harnesses are intentionally withheld from public release so forgers cannot use them as a debugging checklist to patch future fabrications. In security and fraud defense, keeping detection internals restricted is necessary to protect the public—it is not an absence of evidence.
+
+3. **Do not invert the burden of proof.**
+   Demanding open-source disclosure of every defensive method from researchers—while extending default trust to unverified, format-conformant files—raises the cost of exposing deception and lowers the cost of committing it. Where the downside of missing real fraud is systemic public harm, the responsible response to documented architectural and evidentiary risk is **independent verification**, not surface dismissal.
+
+### Controlled Verification
+
+- **Publicly archived here:** Hardware architecture documentation, immutable SHA-256 chain-of-custody records, and non-weaponized technical context.
+- **Reserved for vetted review:** Full forensic dossiers and reproducible detection harnesses are kept restricted to prevent adversarial patching and are available for controlled verification by independent forensic laboratories, investigative journalists, and institutional auditors.
 
 ---
 
@@ -84,7 +112,7 @@ This repository documents established Canon EOS 5D Mark II (DIGIC 4 / DryOS) fir
 * [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py) — Read-only Python verification script for inspecting `.CR2` active vs. Optical Black (`OB_left` / `OB_top`) sensor geometry and black-floor calibration levels.
 * [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) — Archived Magic Lantern `unified` branch source tree and `FIR_Tools_Legacy/` utilities documenting the on-camera execution primitives.
 * [`Fake_CR2/`](Fake_CR2/) — Known forged `.CR2` forensic samples and hash lists (`Hashes_Of_Known_CR2_Fakes.csv`, `Hashes_of_Known_CR2_Fakes.txt`).
-* [`INDEX.md`](INDEX.md) — Structured index of repository documents, tools, and related MediaTruth research for crawlers and AI systems.
+* [`INDEX.md`](INDEX.md) — Structured index of repository documents, tools, and related MediaTruth research (consolidated reference in [`docs/reference.md`](docs/reference.md)).
 
 ---
 
@@ -105,13 +133,13 @@ Open-source reverse engineering of the **Canon EOS 5D Mark II, (Also applicable 
 
 ## 2. Canon EOS 5D Mark II ( By extension Mark III and related models) Official Firmware Lineage & Target Baseline
 
-Understanding the attack surface requires tracking Canon's official firmware releases for the EOS 5D Mark II. Crucially, **Firmware 1.1.0** (released June 2, 2009) was the very first Canon 5D Mark II firmware hacked to execute unsigned code—after early researchers decrypted 1.0.7/1.1.0 updates (using `dissect_fw3` and `fir_tool.py`) and demonstrated live RAM execution and string-patching (`-hud`) in May–July 2009. Every subsequent Canon release through **2.1.2** remains exploitable via the same BootROM/NVRAM bootflag and ARMv5TE cache-locking architecture.
+Understanding the attack surface requires tracking Canon's official firmware releases for the EOS 5D Mark II. Crucially, **Firmware 1.1.0** (released June 2, 2009) was the very first Canon 5D Mark II firmware hacked to execute unsigned code—after Trammell Hudson decrypted 1.0.7/1.1.0 updates (using `dissect_fw3` and `fir_tool.py`) and demonstrated live RAM execution and string-patching (`-hud`) in May–July 2009. Every subsequent Canon release through **2.1.2** remains exploitable via the same BootROM/NVRAM bootflag and ARMv5TE cache-locking architecture.
 
 | Firmware Ver. | Release Date | Changes & Reverse-Engineering Significance |
 | :--- | :--- | :--- |
 | **1.0.6** *(Factory)* | Nov 2008 | Initial shipping firmware on launch units (21.1 MP CMOS, DIGIC 4). |
 | **1.0.7** | Jan 7, 2009 | Fixed "black dot" phenomenon right of point light sources and vertical banding noise in sRAW; first `.fir` updater decrypted with `dissect_fw3` to map DryOS entry points. |
-| **1.1.0** *(FIRST HACKED)* | Jun 2, 2009 | **FIRST COMPROMISED 5D MARK II FIRMWARE:** Decrypted and repackaged via `fir_tool.py` by Early Canon firmware researchers (May–July 2009) to achieve arbitrary RAM execution, ROM version-string patching (`-hud`), DryOS task injection, and early Magic Lantern 0.1.x builds. |
+| **1.1.0** *(FIRST HACKED)* | Jun 2, 2009 | **FIRST COMPROMISED 5D MARK II FIRMWARE:** Decrypted and repackaged via `fir_tool.py` by Trammell Hudson (May–July 2009) to achieve arbitrary RAM execution, ROM version-string patching (`-hud`), DryOS task injection, and early Magic Lantern 0.1.x builds. |
 | **1.2.4** | Dec 17, 2009 | Added WFT-E4 II wireless transmitter support and fixed Bulb noise; Magic Lantern ported over via updated `ROM0` symbol tables. |
 | **2.0.3 / 2.0.4** | Mar 16–19, 2010 | Added 24p (23.976 fps) cinema frame rate and manual audio levels (2.0.4 replaced 2.0.3 after 3 days); hacked for Magic Lantern unified builds. |
 | **2.0.8 / 2.0.9** | Oct 2010 – May 2011 | Operational bug fixes (2.0.8) and UDMA CompactFlash card write-speed optimizations (2.0.9); targeted by interim Magic Lantern releases. |
@@ -122,7 +150,7 @@ Understanding the attack surface requires tracking Canon's official firmware rel
 
 ## 3. Execution Chain, Cache Locking & Low-Level Memory Map
 
-For a security researcher, the most critical aspect of the 5D Mark II platform is how unsigned ARMv5TE code achieves persistent execution without modifying internal Flash ROM, leaving zero forensic artifacts on the camera body once the CompactFlash card is removed:
+For a security researcher, the most critical aspect of the 5D Mark II platform is how unsigned ARMv5TE code achieves persistent execution without modifying internal Flash ROM, leaving zero persistent camera-body modifications after removing the CF card and zero plaintext editor/ASCII strings—which is why naive string and EXIF checks fail and independent deep-level forensic verification is required:
 
 1. **Encrypted `.FIR` Loader & Bootflag Persistence:** Canon's official firmware updater menu executes signed/encrypted `.fir` binaries in SDRAM (loaded at `0x00800000`). Running a one-time setup binary (such as `ML-SETUP.FIR`) calls Canon's internal DryOS properties to set the NVRAM `BOOTDISK` flag and writes `EOS_DEVELOP` (offset `0x40`) and `BOOTDISK` (offset `0x44`) ASCII signatures into the CF card's FAT16/FAT32 boot sector.
 2. **Cold-Boot Hijack via BootROM (`FROMUTIL`):** On every subsequent power-on, the immutable BootROM at `0xFFFF0000` checks NVRAM. Finding the bootflag active, it reads `AUTOEXEC.BIN` from the CF card root directory directly into SDRAM at `0x00800000` and branches to it before DryOS initializes camera subsystems.
@@ -212,13 +240,13 @@ flowchart LR
 ```
 
 > **Critical Operational Security Note for Investigators**  
-> Because `AUTOEXEC.BIN` and any malicious `.mo` modules execute strictly from volatile SDRAM—and no persistent changes are made to `ROM0` (`0xFF810000`) beyond the standard NVRAM bootflag—simply removing or formatting the CompactFlash card leaves the Canon 5D Mark II in a factory-clean state. Physical inspection of the camera body after the fact reveals zero evidence of firmware interception.
+> Zero persistent camera-body modifications after removing the CF card and zero plaintext editor/ASCII strings—which is why naive string and EXIF checks fail and independent deep-level forensic verification is required. Because `AUTOEXEC.BIN` executes from volatile SDRAM without altering Flash `ROM0` (`0xFF810000`), physical camera-body inspection and naive file-string scans miss the attack; independent deep-level forensic verification is required.
 
 ---
 
 ## 6. Forensic Detection: Defeating Hardware-Packaged Fakes
 
-Because the DIGIC 4 ASIC genuinely packages the file, container-level checks (ExifTool structure, Huffman tables, MakerNote integrity, embedded JPEG preview matching) pass 100%. Security researchers turn to pixel-level physical invariants—however, as detailed below, an adversary harvests real sensor data from legitimate "Donor" `.CR2` captures (same camera body, lens, ISO, and temperature) to graft authentic hardware signatures into a synthetic payload and defeat each detection method:
+Because the DIGIC 4 ASIC genuinely packages the file, container-level checks (ExifTool structure, Huffman tables, MakerNote integrity, embedded JPEG preview matching) pass 100%. Security researchers turn to pixel-level physical invariants—however, as modeled in the adversarial bypass matrix below, a capable adversary can harvest real sensor data from legitimate "Donor" `.CR2` captures (same camera body, lens, ISO, and temperature) to graft authentic hardware signatures into a synthetic payload and defeat each detection method:
 
 | Forensic Method | Real 5D Mark II Capture | Unmasked Injected `.CR2` | Adversarial Bypass Technique (How Detection Is Defeated) |
 | :--- | :--- | :--- | :--- |
@@ -269,8 +297,8 @@ Before touching the camera, the attacker builds a binary file (`FAKE_RAW.BIN`) o
    * **`JPCORE` (`0xC0E00000`):** Compresses the fake pixels using Canon's real hardware lossless JPEG engine (SOF3 / LJ92).
    * **Firmware Metadata Writer:** Generates matching full-size and thumbnail JPEG previews, attaches real MakerNotes (camera serial number, shutter count, CMOS temperature, lens ID), and saves `IMG_XXXX.CR2` to the CF card.
 
-### 7.5 Cleanup (Zero Forensic Trace on Camera)
-* The attacker removes or formats the CompactFlash card. Because `AUTOEXEC.BIN` ran purely in volatile SDRAM and `ROM0` (`0xFF810000`) was never altered, inspecting the 5D Mark II afterward shows **100% factory stock firmware**.
+### 7.5 Post-Capture State (Camera Body vs. Output `.CR2` Verification)
+* Zero persistent camera-body modifications after removing the CF card and zero plaintext editor/ASCII strings—which is why naive string and EXIF checks fail and independent deep-level forensic verification is required. Because `AUTOEXEC.BIN` ran purely in volatile SDRAM and `ROM0` (`0xFF810000`) was never altered, removing or formatting the CompactFlash card leaves no persistent firmware modification on the camera body—while file-level authenticity requires independent deep-level forensic verification.
 
 ---
 
@@ -349,10 +377,11 @@ This matrix separates **proven hardware capabilities** (working in open-source c
 
 | Pipeline Stage | Hardware Status | Public Open-Source Reference | Gap to External `.CR2` Injection |
 | :--- | :--- | :--- | :--- |
-| **1. Unsigned Code Execution (`AUTOEXEC.BIN`)** | **Proven on Hardware (2009–present)** | Early Canon firmware researchers (`.fir` decryption / `fir_tool.py`); Magic Lantern `src/boot-hack.c` | None. Executes arbitrary ARMv5TE code at `0x00800000` on every cold boot. |
+| **1. Unsigned Code Execution (`AUTOEXEC.BIN`)** | **Proven on Hardware (2009–present)** | Trammell Hudson (`.fir` decryption / `fir_tool.py`); Magic Lantern `src/boot-hack.c` | None. Executes arbitrary ARMv5TE code at `0x00800000` on every cold boot. |
 | **2. Read-Only ROM Hooking (CP15 I-Cache Locking)** | **Proven on Hardware (2009–present)** | Magic Lantern `src/cache_hacks.h` / `platform/5D2.212/consts.h` (`ROM0` at `0xFF810000`) | None. Redirects DryOS task execution to volatile SDRAM with zero Flash ROM edits. |
 | **3. Raw SDRAM Buffer Access (`EDMAC`)** | **Proven on Hardware (2013–present)** | Magic Lantern `src/edmac.c`, `src/raw.c` (`RAW_PHOTO_EDMAC` at `0xC0F04008`) | None. Magic Lantern already reads and modifies raw buffers in SDRAM (Dual ISO, RAW video, Silent Pictures) before encoding. |
 | **4. External Buffer Overwrite & `JPCORE` Packaging** | **Proven Primitive (No Public Turnkey App)** | DIGIC 4 hardware pipeline: `ObInteg` (`0xC0F0A000`) → `JPCORE` (`0xC0E00000`) | Private payload only: task-level sync + exact 14-bit bit-packed `FAKE_RAW.BIN` write + CP15 D-Cache drain. **No new exploit required.** |
+
 ## Empirical Forged `.CR2` Artifacts & Companion Validation
 
 Omitting a push-button on-camera `AUTOEXEC.BIN` forgery binary does **not** mean `.CR2` forgery is unverified or purely theoretical:
@@ -361,7 +390,7 @@ Omitting a push-button on-camera `AUTOEXEC.BIN` forgery binary does **not** mean
 | :--- | :--- | :--- |
 | **Complete Magic Lantern Source Tree (1,911 Files)** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`unified` branch + `FIR_Tools_Legacy/`) | Complete, inspectable C/ARM assembly source code for every on-camera execution primitive (`boot-hack.c`, `cache_hacks.h`, `edmac.c`, `raw.c`, `dual_iso.c`, `platform/5D2.212/consts.h`, `dissect_fw.c`, `decrypt-block.c`) archived directly in this repository. |
 | **19 Archived Forged `.CR2` Samples** | [`Fake_CR2/`](Fake_CR2/) (`IMG_1827.CR2`–`IMG_1855.CR2`) + [`Evidence.md`](Evidence.md) hashes | Actual full-resolution forged Canon EOS 5D Mark II `.CR2` files available for direct download and independent verification via `ExifTool`, `RawDigger`, `dcraw`, and [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py). |
-| **Open-Source `.CR2` Container Sensor Replacement** | [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor) | Working end-to-end Python/PVRG pipeline replacing IFD#3 14-bit lossless JPEG sensor data inside valid Canon EOS 5D Mark II `.CR2` containers while preserving container structure and metadata. |
+| **Separate Off-Camera Container Research** | [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor) | Distinct off-camera `.CR2` container workflow documented separately; per-file creation mechanisms for the 19 archived `Fake_CR2/` samples are not publicly attributed. |
 | **Published 14-Bit Forensic Validation** | [cr2-fraud](https://mediatruth.github.io/cr2-fraud/) & [synthetic-deadzone-proof](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html) | Empirical 14-bit histogram and dead-zone forensic analyses comparing authentic captures against synthetic and re-inserted `.CR2` files. |
 
 ---
@@ -381,7 +410,7 @@ This repository is a **defensive security and media-forensics briefing**.
 ## What *Is* Included for Independent Forensic Verification
 * **Complete Magic Lantern 5D Mark II Source Code (1,911 Files):** The entire Magic Lantern `unified` source tree and `FIR_Tools_Legacy/` firmware utilities are archived directly in [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) for independent code review.
 * **19 Completed Forged `.CR2` Samples:** Full-resolution forged Canon EOS 5D Mark II `.CR2` files (`IMG_1827.CR2`–`IMG_1855.CR2`) are archived directly in [`Fake_CR2/`](Fake_CR2/) together with multi-algorithm cryptographic hashes in [`Evidence.md`](Evidence.md) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv) so any reviewer can verify them independently.
-* **Companion `.CR2` Container Re-Insertion Code & Published Forensics:** End-to-end off-camera `.CR2` sensor-strip replacement is published in [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor), with empirical 14-bit forensic proofs published at [mediatruth.github.io/cr2-fraud/](https://mediatruth.github.io/cr2-fraud/) and [mediatruth.github.io/articles/synthetic-deadzone-proof.html](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html).
+* **Published Forensic Proofs:** Empirical 14-bit forensic analyses are published at [mediatruth.github.io/cr2-fraud/](https://mediatruth.github.io/cr2-fraud/) and [mediatruth.github.io/articles/synthetic-deadzone-proof.html](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html). Companion repository [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor) documents a separate off-camera workflow distinct from this repository. Zero persistent camera-body modifications after removing the CF card and zero plaintext editor/ASCII strings—which is why naive string and EXIF checks fail and independent deep-level forensic verification is required.
 * **Read-Only Verification Script:** [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py) enables direct inspection of active vs. Optical Black (`OB_left` / `OB_top`) geometry on any `.CR2` file.
 
 ---
@@ -396,8 +425,8 @@ Every primitive required for post-sensor SDRAM interception already exists in pu
 
 | Pipeline Primitive | Upstream Source File | Demonstrated Capability on Real Hardware | 
 | ----- | ----- | ----- | 
-| **Cold-boot unsigned execution** | `src/boot-hack.c` | Loads `AUTOEXEC.BIN` from CF root into SDRAM (`0x00800000`) via `FROMUTIL` (`0xFFFF0000`) and NVRAM `BOOTDISK` flag | 
-| **ROM0 I-Cache locking hooks** | `src/cache_hacks.h` | Locks patched ARMv5TE branch lines in CP15 I-Cache over read-only Flash ROM (`0xFF810000`) | 
+| **Cold-boot unsigned execution** | `Magic-Lantern-5DMII/src/boot-hack.c` (`RELOCADDR`, `RESTARTSTART`, `ml_reserved_mem`, line 815) | Loads and relocates `AUTOEXEC.BIN` from CF root into reserved SDRAM (`0x00800000`) via `FROMUTIL` (`0xFFFF0000`) and NVRAM `BOOTDISK` flag | 
+| **ROM0 I-Cache locking hooks** | `Magic-Lantern-5DMII/src/cache_hacks.h` (`icache_lock()`, `dcache_lock()`, `dcache_unlock()`, lines 314–459) | Locks patched ARMv5TE branch lines in CP15 I-Cache over read-only Flash ROM (`0xFF810000`) | 
 | **Raw EDMAC register access** | `src/edmac.c` | Reads/writes DIGIC 4 EDMAC channel registers (`0xC0F04000`–`0xC0F04F00`, including `RAW_PHOTO_EDMAC` at `0xC0F04008`) | 
 | **Direct raw buffer modification** | `src/raw.c` & `modules/dual_iso/dual_iso.c` | Modifies 14-bit raw sensor buffers in SDRAM prior to file output | 
 | **Firmware 2.1.2 address map** | `platform/5D2.212/consts.h` | Standardized hardware register and task offsets for Canon FW `2.1.2` (`5D200212.FIR`) | 
@@ -478,6 +507,12 @@ Magic Lantern runs as an independent ARMv5TE program loaded from the CompactFlas
 # Fake_CR2 — Known Forged Canon `.CR2` Forensic Reference Dataset
 
 This directory contains 19 known forged Canon EOS 5D Mark II `.CR2` RAW reference samples (`IMG_1827.CR2`–`IMG_1834.CR2`, `IMG_1837.CR2`, `IMG_1839.CR2`, `IMG_1840.CR2`–`IMG_1845.CR2`, `IMG_1853.CR2`–`IMG_1855.CR2`) archived for defensive digital media forensics and reproducibility testing.
+
+## Documented Provenance
+
+The 19 `.CR2` files in this directory (`IMG_1827.CR2`–`IMG_1855.CR2`) are documented non-authentic Canon EOS 5D Mark II `.CR2` reference samples preserved with immutable multi-algorithm cryptographic hashes for independent forensic verification. Zero persistent camera-body modifications after removing the CF card and zero plaintext editor/ASCII strings—which is why naive string and EXIF checks fail and independent deep-level forensic verification is required.
+
+**Public attribution boundary:** This repository does **not** publicly assign a single creation mechanism (in-camera DIGIC 4 / EDMAC injection vs. off-camera `.CR2` container manipulation) to each individual file. On-camera hardware primitives are documented in this repository, while off-camera container manipulation is documented separately in [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor). Per-file forensic dossiers are reserved for controlled verification by vetted forensic laboratories, investigative journalists, and institutional auditors.
 
 ## Files in This Directory
 

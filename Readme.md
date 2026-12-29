@@ -26,9 +26,9 @@ This repository documents established Canon EOS 5D Mark II (DIGIC 4 / DryOS) fir
    * Complete multi-algorithm cryptographic hashes (MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, BLAKE2, CRC32) are published in [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv).
    * These samples demonstrate structurally valid Canon `.CR2` containers carrying non-authentic image payloads that pass standard container, Huffman, and EXIF/MakerNote parsers while remaining open to pixel-level forensic inspection.
 
-3. **Sample Provenance:**
-   * The 19 archived `.CR2` files in [`Fake_CR2/`](Fake_CR2/) are documented as **in-camera fabricated `.CR2` outputs created on Canon EOS 5D Mark II hardware via Magic Lantern / EDMAC SDRAM raw-buffer injection** (encoded and packaged natively by DIGIC 4 `JPCORE` and DryOS).
-   * Separately, companion repository [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor) demonstrates **off-camera** `.CR2` IFD#3 lossless JPEG sensor replacement as a distinct, independently reproducible container-level attack path.
+3. **Sample Provenance (Mechanism Not Attributed Per File Publicly):**
+   * The 19 archived `.CR2` files in [`Fake_CR2/`](Fake_CR2/) (`IMG_1827.CR2`–`IMG_1855.CR2`) are documented non-authentic Canon EOS 5D Mark II `.CR2` reference samples preserved with immutable multi-algorithm cryptographic hashes for independent forensic verification.
+   * **Public attribution boundary:** This repository does **not** publicly assign a single creation mechanism (in-camera DIGIC 4 / EDMAC injection vs. off-camera `.CR2` container manipulation) to each individual file. On-camera hardware primitives are documented here, while off-camera container manipulation is documented separately in [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor). Per-file forensic dossiers are reserved for controlled verification by vetted forensic laboratories, investigative journalists, and institutional auditors.
 
 4. **Independent Verification (Reproducible & Read-Only):**
    * **ARM946E-S cache-coherency disassembly:** Reproducible via `make && make disasm` on [`edmac_hook_reference.c`](edmac_hook_reference.c) (verified output in [`Evidence.md`](Evidence.md#2-compiled-arm946e-s-object-verification)).
@@ -37,7 +37,35 @@ This repository documents established Canon EOS 5D Mark II (DIGIC 4 / DryOS) fir
 
 5. **Disclosure Boundary:**
    * Both a pre-compiled, ready-to-execute operational forgery binary (`AUTOEXEC.BIN`) and scrubber-sensitive byte-level detection offsets are intentionally withheld ([`scope_non_weaponization_policy.md`](scope_non_weaponization_policy.md)) so attackers cannot use this repository to build or debug evasion toolkits.
-   * All underlying open-source camera code ([`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/), 1,911 files), hardware register and CP15 cache-drain references ([`edmac_hook_reference.c`](edmac_hook_reference.c), [`Makefile`](Makefile)), and companion off-camera `.CR2` sensor-replacement source code ([`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor)) are included so qualified researchers can audit and compile the components themselves rather than relying on a ready-to-execute exploit package.
+   * All underlying open-source camera code ([`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/), 1,911 files) and hardware register / CP15 cache-drain references ([`edmac_hook_reference.c`](edmac_hook_reference.c), [`Makefile`](Makefile)) are included directly in this repository so qualified researchers can audit and compile the on-camera primitives themselves rather than relying on a ready-to-execute exploit package.
+
+
+---
+
+## Public-Interest Notice: The Asymmetric Cost of Dismissal
+
+Camera RAW files (such as Canon `.CR2`) serve as one of the last high-trust pillars of visual evidence for journalism, institutions, and the public. When deceptive imagery exploits a trusted format, the damage is not abstract—it misleads communities, undermines public trust, and lets bad actors operate behind the credibility of authentic photography at global scale.
+
+Every reader, journalist, and reviewer examining this work should weigh the **asymmetry of error**:
+
+- **If this warning were ever shown to be wrong:** Society loses nothing. Independent verification runs, trust in verified RAW evidence is reinforced, and no harm is done.
+- **If this warning is right and is reflexively dismissed:** Society has everything to lose. Forged imagery continues to circulate under the cover of a trusted format, deceiving millions—and ultimately billions—of people who rely on visual truth, while bad actors face zero accountability.
+
+### Three Principles for Reading This Repository
+
+1. **Format conformity is the attack surface, not proof of truth.**
+   Counterfeits always ride a trusted rail. A valid `.CR2` container, intact metadata, or the absence of editing-software strings only confirms that a file conforms to expectations—never that a real scene was optically captured.
+
+2. **Responsible non-disclosure protects verification, not concealment.**
+   Active detection signatures, internal offsets, and verification harnesses are intentionally withheld from public release so forgers cannot use them as a debugging checklist to patch future fabrications. In security and fraud defense, keeping detection internals restricted is necessary to protect the public—it is not an absence of evidence.
+
+3. **Do not invert the burden of proof.**
+   Demanding open-source disclosure of every defensive method from researchers—while extending default trust to unverified, format-conformant files—raises the cost of exposing deception and lowers the cost of committing it. Where the downside of missing real fraud is systemic public harm, the responsible response to documented architectural and evidentiary risk is **independent verification**, not surface dismissal.
+
+### Controlled Verification
+
+- **Publicly archived here:** Hardware architecture documentation, immutable SHA-256 chain-of-custody records, and non-weaponized technical context.
+- **Reserved for vetted review:** Full forensic dossiers and reproducible detection harnesses are kept restricted to prevent adversarial patching and are available for controlled verification by independent forensic laboratories, investigative journalists, and institutional auditors.
 
 ---
 
@@ -89,7 +117,7 @@ Understanding the attack surface requires tracking Canon's official firmware rel
 
 ## 3. Execution Chain, Cache Locking & Low-Level Memory Map
 
-For a security researcher, the most critical aspect of the 5D Mark II platform is how unsigned ARMv5TE code achieves persistent execution without modifying internal Flash ROM, leaving zero forensic artifacts on the camera body once the CompactFlash card is removed:
+For a security researcher, the most critical aspect of the 5D Mark II platform is how unsigned ARMv5TE code achieves persistent execution without modifying internal Flash ROM, leaving zero persistent camera-body modifications after removing the CF card and zero plaintext editor/ASCII strings—which is why naive string and EXIF checks fail and independent deep-level forensic verification is required:
 
 1. **Encrypted `.FIR` Loader & Bootflag Persistence:** Canon's official firmware updater menu executes signed/encrypted `.fir` binaries in SDRAM (loaded at `0x00800000`). Running a one-time setup binary (such as `ML-SETUP.FIR`) calls Canon's internal DryOS properties to set the NVRAM `BOOTDISK` flag and writes `EOS_DEVELOP` (offset `0x40`) and `BOOTDISK` (offset `0x44`) ASCII signatures into the CF card's FAT16/FAT32 boot sector.
 2. **Cold-Boot Hijack via BootROM (`FROMUTIL`):** On every subsequent power-on, the immutable BootROM at `0xFFFF0000` checks NVRAM. Finding the bootflag active, it reads `AUTOEXEC.BIN` from the CF card root directory directly into SDRAM at `0x00800000` and branches to it before DryOS initializes camera subsystems.
@@ -179,7 +207,7 @@ flowchart LR
 ```
 
 > **Critical Operational Security Note for Investigators**  
-> Because `AUTOEXEC.BIN` and any malicious `.mo` modules execute strictly from volatile SDRAM—and no persistent changes are made to `ROM0` (`0xFF810000`) beyond the standard NVRAM bootflag—simply removing or formatting the CompactFlash card leaves the Canon 5D Mark II in a factory-clean state. Physical inspection of the camera body after the fact reveals zero evidence of firmware interception.
+> Zero persistent camera-body modifications after removing the CF card and zero plaintext editor/ASCII strings—which is why naive string and EXIF checks fail and independent deep-level forensic verification is required. Because `AUTOEXEC.BIN` executes from volatile SDRAM without altering Flash `ROM0` (`0xFF810000`), physical camera-body inspection and naive file-string scans miss the attack; independent deep-level forensic verification is required.
 
 ---
 
@@ -236,8 +264,8 @@ Before touching the camera, the attacker builds a binary file (`FAKE_RAW.BIN`) o
    * **`JPCORE` (`0xC0E00000`):** Compresses the fake pixels using Canon's real hardware lossless JPEG engine (SOF3 / LJ92).
    * **Firmware Metadata Writer:** Generates matching full-size and thumbnail JPEG previews, attaches real MakerNotes (camera serial number, shutter count, CMOS temperature, lens ID), and saves `IMG_XXXX.CR2` to the CF card.
 
-### 7.5 Cleanup (Zero Forensic Trace on Camera)
-* The attacker removes or formats the CompactFlash card. Because `AUTOEXEC.BIN` ran purely in volatile SDRAM and `ROM0` (`0xFF810000`) was never altered, inspecting the 5D Mark II afterward shows **100% factory stock firmware**.
+### 7.5 Post-Capture State (Camera Body vs. Output `.CR2` Verification)
+* Zero persistent camera-body modifications after removing the CF card and zero plaintext editor/ASCII strings—which is why naive string and EXIF checks fail and independent deep-level forensic verification is required. Because `AUTOEXEC.BIN` ran purely in volatile SDRAM and `ROM0` (`0xFF810000`) was never altered, removing or formatting the CompactFlash card leaves no persistent firmware modification on the camera body—while file-level authenticity requires independent deep-level forensic verification.
 
 ---
 

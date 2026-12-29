@@ -4,7 +4,9 @@ This directory contains 19 known forged Canon EOS 5D Mark II `.CR2` RAW referenc
 
 ## Documented Provenance
 
-The 19 `.CR2` files in this directory are documented as **in-camera fabricated Canon EOS 5D Mark II `.CR2` outputs created via Magic Lantern / EDMAC SDRAM raw-buffer injection** (natively encoded by DIGIC 4 `JPCORE` and packaged by DryOS), distinct from off-camera `.CR2` container sensor replacement demonstrated separately in [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor). Because a pre-compiled operational `AUTOEXEC.BIN` binary is intentionally withheld under [`../scope_non_weaponization_policy.md`](../scope_non_weaponization_policy.md), reviewers can independently verify these samples directly using `ExifTool`, `RawDigger`, `dcraw -D -4 -T`, and [`../read_only_cr2_geometry_optical_black_inspector.py`](../read_only_cr2_geometry_optical_black_inspector.py).
+The 19 `.CR2` files in this directory (`IMG_1827.CR2`–`IMG_1855.CR2`) are documented non-authentic Canon EOS 5D Mark II `.CR2` reference samples preserved with immutable multi-algorithm cryptographic hashes for independent forensic verification. Zero persistent camera-body modifications after removing the CF card and zero plaintext editor/ASCII strings—which is why naive string and EXIF checks fail and independent deep-level forensic verification is required.
+
+**Public attribution boundary:** This repository does **not** publicly assign a single creation mechanism (in-camera DIGIC 4 / EDMAC injection vs. off-camera `.CR2` container manipulation) to each individual file. On-camera hardware primitives are documented in this repository, while off-camera container manipulation is documented separately in [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor). Per-file forensic dossiers are reserved for controlled verification by vetted forensic laboratories, investigative journalists, and institutional auditors.
 
 ## Files in This Directory
 

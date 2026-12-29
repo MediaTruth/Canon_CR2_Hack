@@ -51,7 +51,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 ## 5. Cryptographic Hashes of Known Fake `.CR2` Files
 
-* **Total Files:** `19` unique `.CR2` files archived in `Fake_CR2/` (`IMG_1827.CR2` – `IMG_1855.CR2`; `20` ledger entries below include the historical byte-identical duplicate `IMG_1839 copy.CR2` matching `IMG_1839.CR2`)
+* **Total Files:** `19` unique `.CR2` files archived in `Fake_CR2/` (`IMG_1827.CR2` – `IMG_1855.CR2`)
 
 * **Generated (UTC):** `2026-12-24T18:24:35Z`
 
@@ -70,21 +70,20 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 | 7 | `IMG_1833.CR2` | 24,237,332 | `2023-12-10T05:50:04Z` | `356984b2ac4f5510bd593badc9a1bd9e` | `b1179ec2e6bc057e91ae124b71dc614e40e43a56` | `8289f187ea6c84c0d29386967c157f44e3d8131c5d945203f46ab05bcff97a0c` | `65b2a613` | 
 | 8 | `IMG_1834.CR2` | 24,513,042 | `2023-12-10T05:50:06Z` | `ce73defc6d009853b9f4fe37e997df8d` | `be7bfae129c195186d089d981743a631f60431c5` | `c03422206b4b9975c28a1b02850047af8f65c1716e799a8b2fd8bd06f7876a84` | `e6ab4063` | 
 | 9 | `IMG_1837.CR2` | 22,785,283 | `2023-12-10T05:50:06Z` | `6c2106c090505dae916dbcc9d444b4c1` | `34c7ab35d6c55d953484f758e87fd078f1bd2c9c` | `e405cf16210cbbc2ae45d20b105ffbf9e111c05deb3236a848aa70b0a9964e4e` | `f01f6334` | 
-| 10 | `IMG_1839 copy.CR2` | 22,886,536 | `2023-12-10T05:50:06Z` | `e3565dcc7d11d31c20243265d5b58aa7` | `5936d7d2e7a7ea0b143a6e6fa8cf671dc426f291` | `2d398c485946bc71dadfc7ebeb8bba9d8f4dc47f18311806c180deaed447361c` | `070fe7e9` | 
-| 11 | `IMG_1839.CR2` | 22,886,536 | `2023-12-10T05:50:06Z` | `e3565dcc7d11d31c20243265d5b58aa7` | `5936d7d2e7a7ea0b143a6e6fa8cf671dc426f291` | `2d398c485946bc71dadfc7ebeb8bba9d8f4dc47f18311806c180deaed447361c` | `070fe7e9` | 
-| 12 | `IMG_1840.CR2` | 23,262,670 | `2023-12-10T05:50:06Z` | `9136505a7f2cdf417a97acfe7e4cb80b` | `a9f9d86932bf480267f28c73ad3c78e78c10e078` | `b3e7ac7a3539b0d1b8816e6b32ffae46ea7c604b7ba4510fba1e461c664a56c9` | `48ec1897` | 
-| 13 | `IMG_1841.CR2` | 23,293,633 | `2023-12-10T05:50:08Z` | `5523d77e0401bdeb288cc13d89d7f256` | `49344abb198e3abdcabee4009cb52ebea381c727` | `7afa95731eb78fc7622dfa2899de916a76c70723d85a2c30003e09fdc30c63d5` | `c8e22f95` | 
-| 14 | `IMG_1842.CR2` | 23,206,650 | `2023-12-10T05:50:08Z` | `d77eb10dd69dbcaa648c97487fdafa2e` | `6a07bd070d0cd9095adf923d6e5a31faa5100bba` | `ee44be32a7a29c56c494e428bc08e110ebbf88b324dcd57becf77410d8a2c2a8` | `0c79544e` | 
-| 15 | `IMG_1843.CR2` | 23,094,112 | `2023-12-10T05:50:08Z` | `edbfb50e359839bc64b171e50711db5b` | `0a58715872db78af4179ec6a3d79d9daa56d67fc` | `2e962b47d34cdb9bced22f83fd070212c771f8edd09cea749dd54de7c78c1150` | `f22092f0` | 
-| 16 | `IMG_1844.CR2` | 23,237,905 | `2023-12-10T05:50:10Z` | `c022b6fc83dae90c260377b194ddf12d` | `7aea8e05d6121fdd98b92512d37d1955e37ef008` | `dda1b7e11247af8c0db40ffee7f63c9aecfaa850db9f4f42ce99b8d2408b359b` | `d418042a` | 
-| 17 | `IMG_1845.CR2` | 23,042,197 | `2023-12-10T05:50:12Z` | `9061fe6d3637a8e5fb3182a3bed3fbb8` | `52ded6ab4bcfd6a56f658fa5c975895d708dc038` | `2edf9f6af03540d41e88264c69dcbd801d322e7923894a2211d048387206c617` | `c50d1623` | 
-| 18 | `IMG_1853.CR2` | 23,739,964 | `2023-12-10T05:50:12Z` | `9817e31ce10f600261de4dec4cc5fdcc` | `b98dd6ac5aa010f4303d6ca84adcefe3db12509b` | `589931852056357fa7e7197d313eb6c5d7a174fbf087a952041b874dc92d286f` | `ba03d958` | 
-| 19 | `IMG_1854.CR2` | 23,671,898 | `2023-12-10T05:50:14Z` | `548d26ad5e7152706b8a7a56f8de1312` | `2641bf31c90409111d6b2f0c9504e15f1c4052b0` | `008cf02db10f326408bf97474502dc3c0c6ed4fa728021834c54d43e3ed792f4` | `04005353` | 
-| 20 | `IMG_1855.CR2` | 23,604,913 | `2023-12-10T05:50:14Z` | `1f9d15884c746fe6edde34d9f74d6731` | `92090728e63006413157af89f4a5924888c89975` | `36d339dfba19b5d9345ab7822e8437a6fc19118594e7fadefe4fa9ca3894eaf7` | `c313c220` | 
+| 10 | `IMG_1839.CR2` | 22,886,536 | `2023-12-10T05:50:06Z` | `e3565dcc7d11d31c20243265d5b58aa7` | `5936d7d2e7a7ea0b143a6e6fa8cf671dc426f291` | `2d398c485946bc71dadfc7ebeb8bba9d8f4dc47f18311806c180deaed447361c` | `070fe7e9` | 
+| 11 | `IMG_1840.CR2` | 23,262,670 | `2023-12-10T05:50:06Z` | `9136505a7f2cdf417a97acfe7e4cb80b` | `a9f9d86932bf480267f28c73ad3c78e78c10e078` | `b3e7ac7a3539b0d1b8816e6b32ffae46ea7c604b7ba4510fba1e461c664a56c9` | `48ec1897` | 
+| 12 | `IMG_1841.CR2` | 23,293,633 | `2023-12-10T05:50:08Z` | `5523d77e0401bdeb288cc13d89d7f256` | `49344abb198e3abdcabee4009cb52ebea381c727` | `7afa95731eb78fc7622dfa2899de916a76c70723d85a2c30003e09fdc30c63d5` | `c8e22f95` | 
+| 13 | `IMG_1842.CR2` | 23,206,650 | `2023-12-10T05:50:08Z` | `d77eb10dd69dbcaa648c97487fdafa2e` | `6a07bd070d0cd9095adf923d6e5a31faa5100bba` | `ee44be32a7a29c56c494e428bc08e110ebbf88b324dcd57becf77410d8a2c2a8` | `0c79544e` | 
+| 14 | `IMG_1843.CR2` | 23,094,112 | `2023-12-10T05:50:08Z` | `edbfb50e359839bc64b171e50711db5b` | `0a58715872db78af4179ec6a3d79d9daa56d67fc` | `2e962b47d34cdb9bced22f83fd070212c771f8edd09cea749dd54de7c78c1150` | `f22092f0` | 
+| 15 | `IMG_1844.CR2` | 23,237,905 | `2023-12-10T05:50:10Z` | `c022b6fc83dae90c260377b194ddf12d` | `7aea8e05d6121fdd98b92512d37d1955e37ef008` | `dda1b7e11247af8c0db40ffee7f63c9aecfaa850db9f4f42ce99b8d2408b359b` | `d418042a` | 
+| 16 | `IMG_1845.CR2` | 23,042,197 | `2023-12-10T05:50:12Z` | `9061fe6d3637a8e5fb3182a3bed3fbb8` | `52ded6ab4bcfd6a56f658fa5c975895d708dc038` | `2edf9f6af03540d41e88264c69dcbd801d322e7923894a2211d048387206c617` | `c50d1623` | 
+| 17 | `IMG_1853.CR2` | 23,739,964 | `2023-12-10T05:50:12Z` | `9817e31ce10f600261de4dec4cc5fdcc` | `b98dd6ac5aa010f4303d6ca84adcefe3db12509b` | `589931852056357fa7e7197d313eb6c5d7a174fbf087a952041b874dc92d286f` | `ba03d958` | 
+| 18 | `IMG_1854.CR2` | 23,671,898 | `2023-12-10T05:50:14Z` | `548d26ad5e7152706b8a7a56f8de1312` | `2641bf31c90409111d6b2f0c9504e15f1c4052b0` | `008cf02db10f326408bf97474502dc3c0c6ed4fa728021834c54d43e3ed792f4` | `04005353` | 
+| 19 | `IMG_1855.CR2` | 23,604,913 | `2023-12-10T05:50:14Z` | `1f9d15884c746fe6edde34d9f74d6731` | `92090728e63006413157af89f4a5924888c89975` | `36d339dfba19b5d9345ab7822e8437a6fc19118594e7fadefe4fa9ca3894eaf7` | `c313c220` | 
 
 ### Full Multi-Algorithm Hashes (`Hashes_Of_Known_CR2_Fakes.csv`)
 
-#### \[1/20\] `IMG_1827.CR2`
+#### \[1/19\] `IMG_1827.CR2`
 
 * **Size (Bytes):** `23924675`
 
@@ -116,7 +115,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `439930bc`
 
-#### \[2/20\] `IMG_1828.CR2`
+#### \[2/19\] `IMG_1828.CR2`
 
 * **Size (Bytes):** `24513230`
 
@@ -148,7 +147,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `c952e439`
 
-#### \[3/20\] `IMG_1829.CR2`
+#### \[3/19\] `IMG_1829.CR2`
 
 * **Size (Bytes):** `24627179`
 
@@ -180,7 +179,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `1a5befb3`
 
-#### \[4/20\] `IMG_1830.CR2`
+#### \[4/19\] `IMG_1830.CR2`
 
 * **Size (Bytes):** `24060914`
 
@@ -212,7 +211,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `8700fa7f`
 
-#### \[5/20\] `IMG_1831.CR2`
+#### \[5/19\] `IMG_1831.CR2`
 
 * **Size (Bytes):** `24273807`
 
@@ -244,7 +243,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `9a1d0125`
 
-#### \[6/20\] `IMG_1832.CR2`
+#### \[6/19\] `IMG_1832.CR2`
 
 * **Size (Bytes):** `24668919`
 
@@ -276,7 +275,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `6a0ab5f2`
 
-#### \[7/20\] `IMG_1833.CR2`
+#### \[7/19\] `IMG_1833.CR2`
 
 * **Size (Bytes):** `24237332`
 
@@ -308,7 +307,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `65b2a613`
 
-#### \[8/20\] `IMG_1834.CR2`
+#### \[8/19\] `IMG_1834.CR2`
 
 * **Size (Bytes):** `24513042`
 
@@ -340,7 +339,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `e6ab4063`
 
-#### \[9/20\] `IMG_1837.CR2`
+#### \[9/19\] `IMG_1837.CR2`
 
 * **Size (Bytes):** `22785283`
 
@@ -372,7 +371,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `f01f6334`
 
-#### \[10/20\] `IMG_1839 copy.CR2`
+#### \[10/19\] `IMG_1839.CR2`
 
 * **Size (Bytes):** `22886536`
 
@@ -404,39 +403,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `070fe7e9`
 
-#### \[11/20\] `IMG_1839.CR2`
-
-* **Size (Bytes):** `22886536`
-
-* **Modified (UTC):** `2023-12-10T05:50:06Z`
-
-* **MD5:** `e3565dcc7d11d31c20243265d5b58aa7`
-
-* **SHA-1:** `5936d7d2e7a7ea0b143a6e6fa8cf671dc426f291`
-
-* **SHA-224:** `c9cb00c0a6f503bae83e8a7acdcf32760e7a672779389c0687f09384`
-
-* **SHA-256:** `2d398c485946bc71dadfc7ebeb8bba9d8f4dc47f18311806c180deaed447361c`
-
-* **SHA-384:** `3f2389945e698f79ac730a6d2abfdd15fdc66922befcedec9103fb874bcbbac001036b11ad3474a258ca0edb92cdf9a7`
-
-* **SHA-512:** `6fefdaaae019522a92cf150619714d40e4da18ca77dc76272ee3b10a5a35704a82a2414964e14f5e70034aed9551f93349dfce9d414a2e195903cf1ddd59981c`
-
-* **SHA3-224:** `958d0eef6042fdfa03b0a6d23b7b29007cd2e950f2628cd9d7a4d3fe`
-
-* **SHA3-256:** `c20a62d2a79f70613d3db8f82ec8ca4d445ee90db914ac22c31362bc1ee77ccb`
-
-* **SHA3-384:** `d37cb05ddc3090c6a97f03de71f90241ba10aa2e208ac633d97ee3a3d713296fdfa2e6194d6d8de1b31aa7418d8cca1c`
-
-* **SHA3-512:** `8685dcda3355747a86f497ab6a0e6b238c4e53722a51a5f2b6ce97f879a187f28877f948bc92633c807f18222c38237802285f746d93d5c9285c6569e3190fd4`
-
-* **BLAKE2b:** `f924fed9dee68e1117fd05b5db7f076c115d1b0aff574ef721a4ca5850c10741058cdc696225665e3a2a910ad7b3891dea0f4f82be44eacbf847c0e60f31e1e2`
-
-* **BLAKE2s:** `ef6953a57cca29e73f98732d2e7c693f09df54fd73ba13885bee01dd7f2bea74`
-
-* **CRC32:** `070fe7e9`
-
-#### \[12/20\] `IMG_1840.CR2`
+#### \[11/19\] `IMG_1840.CR2`
 
 * **Size (Bytes):** `23262670`
 
@@ -468,7 +435,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `48ec1897`
 
-#### \[13/20\] `IMG_1841.CR2`
+#### \[12/19\] `IMG_1841.CR2`
 
 * **Size (Bytes):** `23293633`
 
@@ -500,7 +467,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `c8e22f95`
 
-#### \[14/20\] `IMG_1842.CR2`
+#### \[13/19\] `IMG_1842.CR2`
 
 * **Size (Bytes):** `23206650`
 
@@ -532,7 +499,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `0c79544e`
 
-#### \[15/20\] `IMG_1843.CR2`
+#### \[14/19\] `IMG_1843.CR2`
 
 * **Size (Bytes):** `23094112`
 
@@ -564,7 +531,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `f22092f0`
 
-#### \[16/20\] `IMG_1844.CR2`
+#### \[15/19\] `IMG_1844.CR2`
 
 * **Size (Bytes):** `23237905`
 
@@ -596,7 +563,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `d418042a`
 
-#### \[17/20\] `IMG_1845.CR2`
+#### \[16/19\] `IMG_1845.CR2`
 
 * **Size (Bytes):** `23042197`
 
@@ -628,7 +595,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `c50d1623`
 
-#### \[18/20\] `IMG_1853.CR2`
+#### \[17/19\] `IMG_1853.CR2`
 
 * **Size (Bytes):** `23739964`
 
@@ -660,7 +627,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `ba03d958`
 
-#### \[19/20\] `IMG_1854.CR2`
+#### \[18/19\] `IMG_1854.CR2`
 
 * **Size (Bytes):** `23671898`
 
@@ -692,7 +659,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **CRC32:** `04005353`
 
-#### \[20/20\] `IMG_1855.CR2`
+#### \[19/19\] `IMG_1855.CR2`
 
 * **Size (Bytes):** `23604913`
 
