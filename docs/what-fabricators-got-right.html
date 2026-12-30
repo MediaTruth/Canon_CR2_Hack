@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MT-ADV-CA-001: What Fabricators Got Right — And Why Surface Conformity Does Not Prove Authenticity | MediaTruth</title>
+  <meta name="description" content="Forensic technical advisory (MT-ADV-CA-001) documenting nine layers sophisticated Canon .CR2 fabrications replicate—container syntax, IFDs, native resolution, reverse-Bayerization, luminosity-correlated noise, clean EXIF, hot pixels/dust spots, Blender/Photoshop photobashed clouds, and self-referenced PRNU—and why passing surface checks does not prove optical authenticity.">
+  <meta name="keywords" content="MT-ADV-CA-001, Canon CR2 forensics, format conformity, PRNU copy attack, Goljan Fridrich Chen, reverse-Bayerization, Magic Lantern, Laurent Clevy, Camera Obscura, SNIC noise, VFX photobashing, RAW image authentication, anti-forensics, MediaTruth">
+  <link rel="canonical" href="https://mediatruth.github.io/Canon_CR2_Hack/what-fabricators-got-right.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MT-ADV-CA-001: What Fabricators Got Right — And Why Surface Conformity Does Not Prove Authenticity">
+  <meta property="og:description" content="Nine surface layers sophisticated .CR2 fabrications replicate, why self-referenced PRNU is circular, why automated forensic dashboards fail against adversarial iteration, and why passed checks cannot outvote broken invariants.">
+  <meta property="og:url" content="https://mediatruth.github.io/Canon_CR2_Hack/what-fabricators-got-right.html">
+  <meta property="og:site_name" content="MediaTruth">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MT-ADV-CA-001: What Fabricators Got Right — Surface Conformity vs. Authenticity | MediaTruth">
+  <meta name="twitter:description" content="Why valid .CR2 containers, clean EXIF, reverse-Bayerized mosaics, luminosity noise, photobashed VFX clouds, and self-referenced PRNU do not prove optical authenticity.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "identifier": "MT-ADV-CA-001",
+    "headline": "What Fabricators Got Right — And Why Surface Conformity Does Not Prove Authenticity",
+    "description": "Forensic technical advisory documenting nine layers sophisticated Canon .CR2 fabrications replicate, why self-referenced PRNU correlation is not proof of authenticity, why automated off-the-shelf forensic tools fail against adversarial iteration, and why passed surface checks cannot outvote broken physical invariants.",
+    "url": "https://mediatruth.github.io/Canon_CR2_Hack/what-fabricators-got-right.html",
+    "mainEntityOfPage": "https://mediatruth.github.io/Canon_CR2_Hack/what-fabricators-got-right.html",
+    "author": {
+      "@type": "Organization",
+      "name": "MediaTruth",
+      "url": "https://mediatruth.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MediaTruth",
+      "url": "https://mediatruth.github.io/"
+    },
+    "keywords": [
+      "MT-ADV-CA-001",
+      "Canon CR2 Forensics",
+      "RAW Image Authentication",
+      "PRNU Copy Attack",
+      "Anti-Forensics",
+      "Reverse-Bayerization",
+      "VFX Photobashing",
+      "Digital Forensics"
+    ]
+  }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #e2e2e2;
+      line-height: 1.65;
+    }
+    header {
+      border-bottom: 1px solid #222;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo { font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; }
+    nav a { color: #9ecbff; margin-left: 1.25rem; text-decoration: none; font-size: 0.95rem; }
+    main { max-width: 1020px; margin: 0 auto; padding: 2.75rem 1.5rem 4rem; }
+    .meta-tag {
+      display: inline-block;
+      background: #1a2433;
+      border: 1px solid #2d4363;
+      color: #9ecbff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 0.9rem;
+    }
+    h1 { font-size: 1.95rem; color: #fff; line-height: 1.25; margin-bottom: 1rem; }
+    h2 { font-size: 1.25rem; color: #fff; margin: 2.1rem 0 0.75rem; border-bottom: 1px solid #222; padding-bottom: 0.35rem; }
+    h3 { font-size: 1.05rem; color: #fff; margin: 1.4rem 0 0.55rem; }
+    p { margin-bottom: 1rem; color: #cccccc; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.88rem; }
+    th, td { border: 1px solid #262626; padding: 0.62rem 0.72rem; text-align: left; vertical-align: top; }
+    th { background: #141414; color: #fff; }
+    ul { padding-left: 1.45rem; margin-bottom: 1.25rem; }
+    li { margin-bottom: 0.55rem; color: #d0d0d0; }
+    code { background: #1a1a1a; padding: 0.14rem 0.34rem; border-radius: 3px; font-size: 0.86em; color: #f0f0f0; }
+    .standard-box {
+      background: #12151a;
+      border-left: 3px solid #6cb6ff;
+      padding: 1.1rem 1.3rem;
+      border-radius: 4px;
+      margin: 1.4rem 0;
+    }
+    .warn-box {
+      background: #1a1412;
+      border-left: 3px solid #f0883e;
+      padding: 1.1rem 1.3rem;
+      border-radius: 4px;
+      margin: 1.4rem 0;
+    }
+    a { color: #6cb6ff; }
+    footer {
+      border-top: 1px solid #222;
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://mediatruth.github.io/" class="logo">MediaTruth</a>
+    <nav>
+      <a href="https://mediatruth.github.io/">Portal</a>
+      <a href="https://mediatruth.github.io/Canon_CR2_Hack/">Canon_CR2_Hack</a>
+      <a href="counter-forensics-disinformation.html">Threat Model</a>
+      <a href="objective-feedback.html">Objective Feedback</a>
+      <a href="https://github.com/MediaTruth/Canon_CR2_Hack">GitHub Repo</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="meta-tag">TECHNICAL ADVISORY &middot; MT-ADV-CA-001</span>
+    <h1>What Fabricators Got Right &mdash; And Why Surface Conformity Does Not Prove Authenticity</h1>
+    <p><strong>Scope:</strong> Technical reference documenting each surface layer sophisticated <code>.CR2</code> fabrications replicate, the standard workflows and tools that produce those results, the technical gaps that remain, and why passing surface checks does not establish authentic optical capture.</p>
+
+    <div class="standard-box">
+      <p style="margin-bottom:0;"><strong>Core Rule:</strong> Replicating the container, IFDs, Bayer mosaic, compositing seams, noise masking, surface EXIF, static defects, plausible backstories, and inter-file PRNU establishes only <strong>disciplined packaging and anti-forensic preparation</strong>&mdash;never that real light from the claimed scene passed through the camera lens.</p>
+    </div>
+
+    <h2>1. Layers Replicated by Fabricators &mdash; Mechanisms, Tools &amp; Remaining Gaps</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%;">Layer That Passes Surface Checks</th>
+          <th style="width:29%;">How &amp; Why It Passes</th>
+          <th style="width:21%;">Tools / Methods That Enable It</th>
+          <th style="width:31%;">Why Passing Does Not Prove Authenticity (and Remaining Gaps)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Valid <code>.CR2</code> Container, Lossless RAW Encoding &amp; Native Tool Compatibility</strong></td>
+          <td>Packaging a prepared raw buffer through a physical camera (or a compliant TIFF/<code>.CR2</code> wrapper) using native lossless-JPEG RAW encoding produces valid headers that open cleanly in <strong>Canon DPP</strong>, <strong>Adobe Lightroom / ACR</strong>, <strong>RawDigger</strong>, <code>dcraw</code>, and <code>LibRaw</code>.</td>
+          <td><strong>Magic Lantern</strong> (in-camera packaging on a real Canon body), <strong>Laurent Cl&eacute;vy's (<code>lclevy</code>) <code>libcraw2</code> / <code>.CR2</code> specification</strong>, lossless-JPEG / <code>.CR2</code> encoders.</td>
+          <td>Parser compatibility verifies container syntax, not physical scene capture&mdash;and does not resolve underlying raw bit-depth or dynamic-range anomalies.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Image Fitted Cleanly Across All IFDs (Matching Previews &amp; Thumbnails)</strong></td>
+          <td>Canon <code>.CR2</code> files embed multiple images (full-resolution JPEG preview, thumbnail, small RGB preview, and RAW data). Feeding the prepared buffer into the camera pipeline&mdash;or regenerating every preview from the same master&mdash;makes every IFD align visually with the RAW payload.</td>
+          <td><strong>Magic Lantern</strong> (native in-camera preview generation), <strong>Canon DPP / raw converters</strong>, <strong>ExifTool</strong>.</td>
+          <td>Visual agreement between preview and RAW only confirms that the preview was rendered from the same manipulated pixel data.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Full Native Sensor Resolution (High-Resolution Output)</strong></td>
+          <td>Exporting genuine full-resolution uncompressed <strong>16-bit TIFF</strong> plates directly via <strong>Canon DPP</strong> (or rendering 3D elements and upscaling/compositing source plates to exact native camera pixel dimensions) produces a full-resolution master matching the target camera's exact sensor dimensions.</td>
+          <td><strong>Canon DPP</strong> (full-resolution 16-bit TIFF RAW export &amp; sizing), <strong>Photoshop</strong>, <strong>Blender</strong> (native-resolution renders).</td>
+          <td>Matching native sensor pixel count only confirms the master canvas was exported or sized to the camera's dimensions&mdash;not that the scene was optically captured at that resolution.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Full-Resolution Bayer CFA Mosaic &amp; No Composite Seam Marks</strong></td>
+          <td>Building and blending the composite globally in an image editor, exporting to an <strong>uncompressed format (such as TIFF)</strong> so no final blocky JPEG grid is baked in, and <strong>reverse-Bayerizing</strong> onto the camera's <code>2 &times; 2</code> color-filter layout eliminates obvious cutout halos, rectangular splice edges, clone stamps, and aligned JPEG grids before lossless <code>.CR2</code> encoding.</td>
+          <td><strong>Photoshop</strong> (compositing, global tone/color blending, uncompressed <strong>TIFF</strong> export), <strong>Python / NumPy / C reverse-Bayerization scripts</strong>, <strong>LibRaw / dcraw</strong>.</td>
+          <td>A valid mosaic inside a 14-bit <code>.CR2</code> container confirms layout, not optical exposure. <strong>Remaining anomalies:</strong> upper-bit-depth / dynamic-range behavior and subtle color-channel (<strong>Red/Green/Blue</strong>) anomalies remain present.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Luminosity-Correlated Noise Added to Mask Processing Traces</strong></td>
+          <td>Adding a full-frame, brightness-proportional noise layer on top of the reverse-Bayerized composite hides faint compositing, grading, and resampling traces while matching tested brightness-to-variance curves.</td>
+          <td><strong>Photoshop</strong> (luminosity masks, <code>Blend If</code>, <code>Multiply</code> donor-grain layers), <strong>calibrated raw-noise simulators (e.g., SNIC)</strong>, custom raw-noise scripts, or optical re-capture.</td>
+          <td>Statistical similarity on tested noise properties rules out crude uniform noise&mdash;not calibrated noise synthesis or re-capture&mdash;and does not erase underlying color-channel, dynamic-range, or Optical Black anomalies.</td>
+        </tr>
+        <tr>
+          <td><strong>6. Standard EXIF, Populated MakerNote Blocks &amp; Zero Editor Strings</strong></td>
+          <td>Letting the camera write native metadata during in-camera packaging&mdash;or cloning and scrubbing genuine donor headers&mdash;produces standard EXIF and populated MakerNote blocks with zero <code>"Adobe"</code>, <code>"Photoshop"</code>, <code>"Lightroom"</code>, or <code>"ExifTool"</code> strings.</td>
+          <td><strong>Magic Lantern</strong> (native in-camera metadata writing), <strong>ExifTool</strong> (cloning and stripping metadata).</td>
+          <td>Metadata is unauthenticated binary data; absence of an editor string only indicates a non-tagging workflow was used. <strong>Remaining anomalies:</strong> internal metadata inconsistencies remain present beneath clean surface EXIF.</td>
+        </tr>
+        <tr>
+          <td><strong>7. Hot Pixels &amp; Sensor Dust Spots</strong></td>
+          <td>Fixed sensor defects (hot pixels) and dust spots sit at fixed <code>(x, y)</code> coordinates on a donor camera body. Hot-pixel maps can be extracted from donor dark frames, and sensor dust <code>(x, y, size)</code> coordinates are documented in Canon's Dust Delete Data structure and can be imported onto any composite before packaging.</td>
+          <td><strong>Donor dark/flat frames</strong>, <strong>Photoshop / Python overlays</strong>, <strong>Laurent Cl&eacute;vy (<code>lclevy</code> / <code>libcraw2</code>)</strong> Canon <code>.CR2</code> Dust Delete Data documentation, <strong>ExifTool</strong>.</td>
+          <td>Static donor hot pixels and dust coordinates are importable overlays&mdash;not proof of live scene capture.</td>
+        </tr>
+        <tr>
+          <td><strong>8. Plausible Filenames, Timestamps &amp; Matching Backstories</strong></td>
+          <td>Filenames (<code>IMG_XXXX.CR2</code>) and camera clocks are freely configurable. Accompanying dates, locations, weather, or eyewitness narratives can be paired from real-world events with fabricated imagery.</td>
+          <td>Standard camera/OS clock &amp; file naming controls, public event/weather sourcing.</td>
+          <td>Narrative plausibility, timestamps, and file naming are decoupled from physical camera capture (and sequence/session gaps can still contradict claimed continuous shooting).</td>
+        </tr>
+        <tr>
+          <td><strong>9. Realistic Cloud Rendering &amp; Photobashed Visual Blending</strong></td>
+          <td>Using <strong>Blender</strong> (volumetric cloud rendering from any arbitrary shape or outline) and <strong>Photoshop</strong> (turning sculpted/rendered clouds into layered cloud overlays placed on top of photobashed sky and landscape plates&mdash;a standard workflow that many photobashing and cloud-making artists routinely use to recreate clouds and scenery for VFX, movies, concept art, and matte painting), virtually any outline can be rendered into visually convincing clouds with seamless atmospheric blending.</td>
+          <td><strong>Blender</strong> (shape/outline-to-volumetric cloud rendering), <strong>Photoshop</strong> (cloud layers, photobashing, global color grading &amp; atmospheric haze blending).</td>
+          <td>Convincing individual clouds do not prove a real 3D physical scene&mdash;and the images fail on scene physics and parallax. <strong>Supporting visual / scene-geometry anomalies (unverified-distance kinematic estimates, separate from primary technical findings):</strong> across <code>IMG_1837</code>&ndash;<code>IMG_1841</code> (<code>174.17 s</code>), Mount Fuji turns <strong><code>18.8&deg;</code></strong> (<code>&plusmn;1&deg;</code>, vs. <code>14.2&deg;</code> at <code>850 km/h</code> cruise), which at the fitted coastline range (<code>166 &rarr; 154 km</code>) requires <strong><code>~1,110&ndash;1,140 km/h</code></strong> (<code>1,108&ndash;1,137 km/h</code>) groundspeed; background cloud parallax behind Fuji requires <strong><code>~3,000&ndash;3,350 km/h</code></strong> (<code>2,984&ndash;3,354 km/h</code>) if <code>20&ndash;30 km</code> behind Fuji, or <strong><code>~1,190&ndash;1,350 km/h</code></strong> (<code>1,185&ndash;1,348 km/h</code>) at blue-light haze midpoint distances (<code>59&ndash;79 km</code>), alongside visual concerns over surrounding base-mound alignment between <code>IMG_1840</code> and <code>IMG_1841</code>. <em>(Because true flight telemetry and cloud distances are unverified, scene kinematics are cited only as supporting visual anomalies rather than standalone proof.)</em></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box">
+      <p style="margin-bottom:0;"><strong>Optical Black Status (Did Not Pass):</strong> Even where basic masked margins and nominal black-level pedestals appear present on a cursory check, <strong>Optical Black was not replicated correctly</strong>&mdash;masked Optical Black border consistency fails verification. Optical Black is excluded from the passed layers above.</p>
+    </div>
+
+    <h2>2. Why PRNU Correlation Is Not Proof of Authenticity</h2>
+    <ul>
+      <li><strong>Self-referenced PRNU creates a closed circular loop:</strong> Extracting a fixed-pattern template from the questioned images themselves and measuring how strongly those same images match it proves only <strong>internal consistency across the questioned set</strong>. Without verified, independently captured authentic photos from physical custody of that exact camera body, there is <strong>no proof</strong> the pattern matches a genuine camera.</li>
+      <li><strong>Pseudo-noise or a copied fixed pattern passes inter-file PRNU checks across diverse imagery:</strong> Multiplying one consistent fixed-pattern map uniformly across a batch of different composites causes every file in the set to inter-correlate cleanly with every other file&mdash;regardless of how different the scenes, lighting, or focal lengths look&mdash;because the exact same 2D pattern was applied to all of them.</li>
+      <li><strong>Why copied PRNU cannot be cleared without independent physical-custody controls:</strong> Published forensic research (<strong>Goljan, Fridrich &amp; Chen</strong>) documents how copied-PRNU attacks work and shows that reliably separating a copied fingerprint from genuine sensor capture requires an independent physical-custody archive of flat fields and authentic photos from the exact same body, with detection accuracy falling as more donor frames are averaged into the copied map.</li>
+      <li><strong>Evidentiary boundary:</strong> Passing an inter-file PRNU check shows only that a shared template or calibrated pseudo-PRNU layer was applied consistently across the questioned set&mdash;<strong>not</strong> that the files pass a real-camera authenticity test.</li>
+    </ul>
+
+    <h2>3. Published Technical Precedents Behind These Techniques</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%;">Component</th>
+          <th style="width:27%;">Public Source</th>
+          <th>What It Shows</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>In-camera memory-swap injection</strong></td>
+          <td><em>Camera Obscura</em> (2021)</td>
+          <td>Built on Magic Lantern, researchers swapped the image held in camera memory so the camera outputs files carrying native metadata and previews. <em>(Abstract covers JPEG features rather than raw <code>.CR2</code> output or PRNU; demonstrates in-camera injection is real without itself proving how noise layers in any specific <code>.CR2</code> set were made.)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Canon <code>.CR2</code> &amp; Dust Delete Data spec</strong></td>
+          <td>Laurent Cl&eacute;vy (<code>lclevy</code>, <code>libcraw2</code>)</td>
+          <td>Publicly documents Canon <code>.CR2</code> container layout, IFD/raw slicing, and embedded Dust Delete Data <code>(x, y, size)</code> sensor-dust coordinates.</td>
+        </tr>
+        <tr>
+          <td><strong>Canon 5D Mark II firmware access</strong></td>
+          <td>Magic Lantern (Trammell Hudson, 2009)</td>
+          <td>Open reverse-engineering of Canon's firmware began specifically on the Canon EOS 5D Mark II.</td>
+        </tr>
+        <tr>
+          <td><strong>Off-camera firmware emulation</strong></td>
+          <td>Magic Lantern QEMU guide</td>
+          <td>Shows Canon firmware components can be studied and partially emulated off-camera.</td>
+        </tr>
+        <tr>
+          <td><strong>Calibrated sensor noise</strong></td>
+          <td>SNIC (with published code)</td>
+          <td>Generates shot noise from camera calibration parameters while dark frames supply remaining noise layers.</td>
+        </tr>
+        <tr>
+          <td><strong>Copied PRNU attacks &amp; detection</strong></td>
+          <td>Goljan, Fridrich &amp; Chen (Binghamton Univ.)</td>
+          <td>Documents how copied-PRNU attacks work and the strict reference requirements needed to detect them.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Why Passed Checks Cannot Outvote Broken Invariants &mdash; And Disclosure Policy</h2>
+    <p>Authentication is <strong>asymmetric</strong>:</p>
+    <ul>
+      <li><strong>Authentic capture</strong> requires every physical, sensor, exposure, and internal hardware invariant to hold simultaneously.</li>
+      <li><strong>Non-authenticity</strong> is proven when independent physical or hardware invariants break&mdash;regardless of how cleanly the container, previews, Bayer grid, noise masking, surface EXIF, dust/hot pixels, backstories, or inter-file PRNU were prepared.</li>
+    </ul>
+    <p>Passing every surface layer in Section 1 does not resolve clear non-passing areas&mdash;such as <strong>Optical Black border inconsistencies</strong>, <strong>color-channel (Red/Green/Blue) and upper-bit-depth / dynamic-range anomalies</strong>, <strong>internal metadata inconsistencies</strong>, and <strong>supporting visual / scene-kinematic anomalies</strong> (<code>~1,110&ndash;1,140 km/h</code> for Fuji's <code>18.8&deg;</code> turn; <code>~3,000&ndash;3,350 km/h</code> background cloud parallax if <code>20&ndash;30 km</code> behind Fuji, or <code>~1,190&ndash;1,350 km/h</code> at blue-light haze distances <code>59&ndash;79 km</code>, subject to unverified flight/cloud distances)&mdash;and does not address the primary forensic findings.</p>
+
+    <h3>Why Automated Forensic Tools Alone Fail Against Adversarial Iteration</h3>
+    <p>Standard off-the-shelf forensic tools suffer from a structural disadvantage: <strong>adversaries run their own output through the same public detectors</strong> (EXIF validators, ELA, JPEG block-grid scans, copy-move checks, PRNU scripts, and basic noise curves) and iterate until every automated dashboard passes. Because those tools inspect narrow local statistics in isolation, they routinely miss macro-level visual, lighting, parallax, and scene-continuity contradictions that human eyes catch immediately&mdash;which is why disciplined human visual inspection and non-standard cross-invariant hardware verification are both required, and why disclosing exact detection markers publicly hands adversaries a checklist to patch.</p>
+
+    <div class="standard-box">
+      <p style="margin-bottom:0;"><strong>Primary Forensic Findings (Restricted Disclosure):</strong> Primary technical findings&mdash;including full byte-level evidence, reproducible verification scripts, and unmodified hardware-control comparisons&mdash;are intentionally withheld from public release to prevent anti-forensic patching. <strong>Full primary findings are available upon verified journalist or law enforcement request.</strong></p>
+    </div>
+
+    <h2>Related Documentation</h2>
+    <ul>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/WHAT_FABRICATORS_GOT_RIGHT.md">Markdown Source (<code>WHAT_FABRICATORS_GOT_RIGHT.md</code>)</a></li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md">Technical Advisory <code>MT-ADV-CR2-001</code> (<code>Readme.md</code>)</a></li>
+      <li><a href="counter-forensics-disinformation.html">Counter-Forensic &amp; Disinformation Threat Model (<code>MT-ADV-CF-001</code>)</a></li>
+      <li><a href="objective-feedback.html">Objective Feedback &amp; Technical Review Standard (<code>MT-STD-OF-001</code>)</a></li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/SECURITY.md">Security Policy &amp; Coordinated Disclosure (<code>SECURITY.md</code>)</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>MediaTruth &mdash; Independent Digital Forensics Research</p>
+  </footer>
+</body>
+</html>

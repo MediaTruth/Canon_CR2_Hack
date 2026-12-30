@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Canon EOS 5D Mark II / III: Firmware Execution, EDMAC Hijacking & Post-Sensor .CR2 Injection (MT-ADV-CR2-001)"
+message: "If you reference this advisory, archived source baseline, or SHA-256 chain-of-custody dataset, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "MediaTruth"
+repository-code: "https://github.com/MediaTruth/Canon_CR2_Hack"
+url: "https://mediatruth.github.io/Canon_CR2_Hack/"
+abstract: "Formal digital forensics and hardware security advisory (MT-ADV-CR2-001) documenting unsigned cold-boot execution (CWE-347), absence of an immutable hardware root of trust (CWE-1326), and missing cryptographic integrity attestation (CWE-353) across Canon DIGIC 4 / DryOS .CR2 imaging pipelines, accompanied by 1,911 archived Magic Lantern source files, a CI-verified ARM946E-S reference build, 19 hash-pinned forged .CR2 samples, a counter-forensic threat model (MT-ADV-CF-001), a surface-conformity analysis (MT-ADV-CA-001), and an objective technical review standard (MT-STD-OF-001)."
+keywords:
+  - "Canon EOS 5D Mark II"
+  - "DIGIC 4"
+  - "Canon CR2"
+  - "RAW Image Forensics"
+  - "Digital Forensics"
+  - "CWE-347"
+  - "CWE-1326"
+  - "CWE-353"
+  - "Counter-Forensics"
+  - "MediaTruth"
+version: "1.1.0"
