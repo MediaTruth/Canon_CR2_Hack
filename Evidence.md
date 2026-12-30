@@ -9,7 +9,7 @@
 
 ## 1. Upstream Magic Lantern Source Anchors (2009–2013)
 
-Every primitive required for post-sensor SDRAM interception already exists in public Magic Lantern code for the Canon EOS 5D Mark II (`5D2.212`, `ROM0` base `0xFF810000`):
+Every primitive required for post-sensor SDRAM interception already exists in public Magic Lantern code across all Canon EOS 5D Mark II firmware versions (`1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through final `2.1.2` / `5D2.212`, `ROM0` base `0xFF810000`):
 
 | Pipeline Primitive | Upstream Source File | Demonstrated Capability on Real Hardware | 
 | ----- | ----- | ----- | 
@@ -37,7 +37,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 ## 3. Target Firmware Baseline
 
-* **Official Firmware Package:** `5D200212.FIR` (Canon EOS 5D Mark II v2.1.2, released Feb 29, 2012 and prior versions)
+* **Official Firmware Packages:** All Canon EOS 5D Mark II firmware versions (`1.0.6`–`2.1.2`), including **v1.1.0** (`5D200110.FIR`, June 2, 2009 — the primary/first hacked firmware) through **v2.1.2** (`5D200212.FIR`, Feb 29, 2012)
 
 * **ROM0 Load Base:** `0xFF810000` (unmodified on disk; all hooks execute in volatile SDRAM)
 

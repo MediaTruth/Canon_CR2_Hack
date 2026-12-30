@@ -8,7 +8,7 @@
 - [Sitemap (`sitemap.xml`)](https://mediatruth.github.io/Canon_CR2_Hack/sitemap.xml)
 
 ## Core Documentation
-- [Readme.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md): Complete technical briefing covering firmware lineage (1.0.6–2.1.2), `AUTOEXEC.BIN` execution (`0x00800000`), ARMv5TE CP15 I-Cache locking over `ROM0` (`0xFF810000`), `RAW_PHOTO_EDMAC` (`0xC0F04008`), `ObInteg` (`0xC0F0A000`), `JPCORE` (`0xC0E00000`), pixel-physics forensics, and Section 9 on VFX/photobashing composites, narrative laundering, circular authority, and self-referential PRNU loops.
+- [Readme.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md): Complete technical briefing covering all Canon EOS 5D Mark II firmware versions (1.0.6–2.1.2, including primary hacked firmware 1.1.0 through 2.1.2), `AUTOEXEC.BIN` execution (`0x00800000`), ARMv5TE CP15 I-Cache locking over `ROM0` (`0xFF810000`), `RAW_PHOTO_EDMAC` (`0xC0F04008`), `ObInteg` (`0xC0F0A000`), `JPCORE` (`0xC0E00000`), pixel-physics forensics, and Section 9 on VFX/photobashing composites, narrative laundering, circular authority, and self-referential PRNU loops.
 - [Evidence.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md): Empirical verification anchors, ARM946E-S disassembly verification, container vs. pixel-physics parity, and cryptographic hashes of known forged `.CR2` samples.
 - [capability_proof_matrix.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/capability_proof_matrix.md): Pipeline stage proof matrix mapping proven hardware capabilities to open-source Magic Lantern files.
 - [COUNTER_FORENSICS_AND_DISINFORMATION.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/COUNTER_FORENSICS_AND_DISINFORMATION.md) ([Web Page](https://mediatruth.github.io/Canon_CR2_Hack/counter-forensics-disinformation.html)): Threat taxonomy of anti-forensic interference, data pollution, AI framing manipulation, circular refutations, and platform suppression, plus a 4-point hash-pinned audit checklist.
@@ -46,7 +46,7 @@
 | **MITRE CWE Classification** | [`CWE-347`](https://cwe.mitre.org/data/definitions/347.html) (Improper Verification of Cryptographic Signature), [`CWE-1326`](https://cwe.mitre.org/data/definitions/1326.html) (Missing Immutable Root of Trust in Hardware), [`CWE-353`](https://cwe.mitre.org/data/definitions/353.html) (Missing Support for Integrity Check) |
 | **CVSS v3.1 Base Vector** | `CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N` — **5.3 (Medium)** *(Physical removable-media vector, Low complexity, High integrity impact, Changed scope affecting downstream `.CR2` verification systems)* |
 | **CVE / CNA Coordination Status** | Unassigned (EOL hardware disclosure; formal vendor/CNA tracking applicable via **Canon Inc. PSIRT (CNA)** / **JPCERT/CC** Root CNA; see [`SECURITY.md`](SECURITY.md)) |
-| **Target Hardware** | Canon EOS 5D Mark II (DIGIC 4 / DryOS, Official Firmware `1.0.6`–`2.1.2`) and related DIGIC architectures |
+| **Target Hardware** | Canon EOS 5D Mark II (DIGIC 4 / DryOS, all official firmware versions `1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through `2.1.2`) and related DIGIC architectures |
 | **Archived Source Baseline** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`1,911` files: complete `unified` source tree + `FIR_Tools_Legacy/`) |
 | **Compiled Reference Build** | [`edmac_hook_reference.c`](edmac_hook_reference.c) + [`.github/workflows/build.yml`](.github/workflows/build.yml) (ARM946E-S `gcc-arm-none-eabi` CI verified) |
 | **Archived Forensic Samples** | [`Fake_CR2/`](Fake_CR2/) (`19` forged `.CR2` files; [`Fake_CR2/SHA256SUMS`](Fake_CR2/SHA256SUMS); archive `RAWS aerial skies japan.zip`, `438,296,984` bytes, `2023-12-08T13:17:48Z`, SHA-256 `988128c8c4546506bfa618035c20afa3863042d3ae6034cf3c9e58a95eacb179`) |
@@ -174,7 +174,7 @@ flowchart TB
     subgraph MemMap ["2. DIGIC 4 Physical Memory & MMIO Architecture"]
         direction TB
         M1["0xFFFF0000 — BootROM (Immutable FROMUTIL)"]
-        M2["0xFF810000 — ROM0 (Canon Firmware 2.1.2 / DryOS — Read-Only)"]
+        M2["0xFF810000 — ROM0 (Canon Firmware 1.0.6–2.1.2 incl. 1.1.0 & 2.1.2 / DryOS — Read-Only)"]
         M3["0xC0F37014 / 0xC0E00000 — RAW_TYPE & JPCORE (Lossless JPEG Engine)"]
         M4["0xC0F0A000 — ObInteg (Optical Black Integrator)"]
         M5["0xC0F04000–0xC0F04F00 — EDMAC Channel Bank (0xC0F04008 = RAW_PHOTO)"]
@@ -194,7 +194,7 @@ The 21.1 MP CMOS sensor outputs ~40 MB of 14-bit raw data per exposure over high
 
 | Physical Address | Hardware Block | Security & Pipeline Function |
 | :--- | :--- | :--- |
-| `0xFFFF0000` / `0xFF810000` | **BootROM & ROM0 (DryOS)** | Immutable bootloader (`FROMUTIL`) and main Canon Firmware 2.1.2 executable image. |
+| `0xFFFF0000` / `0xFF810000` | **BootROM & ROM0 (DryOS)** | Immutable bootloader (`FROMUTIL`) and main Canon Firmware executable image (all versions `1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through `2.1.2`). |
 | `0x00800000` | **SDRAM Payload Base** | Load address for `.fir` updaters and `AUTOEXEC.BIN`; `.mo` modules reside above DryOS BSS. |
 | `0xC0000000` | **FlashIF Control** | Flash ROM write-protect control registers (`+0x000` ROM1, `+0x004` BootROM, `+0x010` Key). |
 | `0xC0400000` | **LVDS Sensor Interface** | High-speed differential receiver ingesting 14-bit pixel packets from CMOS sensor ADCs. |
@@ -269,7 +269,7 @@ An attacker combines a **custom-compiled Magic Lantern `AUTOEXEC.BIN` payload** 
 
 ### 7.1 Target Camera & ROM Baseline
 * **Camera Body:** Canon EOS 5D Mark II (DIGIC 4 ASIC, ARMv5TE / ARM946E-S CPU, 21.1 MP full-frame CMOS sensor).
-* **Official Canon ROM Target:** Canon Firmware **2.1.2** (`5D200212.FIR`, released Feb 2012) — or any earlier release starting from Firmware **1.1.0** (June 2009).
+* **Official Canon ROM Target:** All Canon EOS 5D Mark II firmware versions (**`1.0.6`–`2.1.2`**), including **Firmware `1.1.0`** (`5D200110.FIR`, June 2009 — the primary/first hacked firmware) through **Firmware `2.1.2`** (`5D200212.FIR`, Feb 2012).
 * **`ROM0` Base Address:** `0xFF810000` (read-only internal Flash ROM where Canon's DryOS operating system lives). **Nothing in `0xFF810000` is permanently overwritten.**
 
 ### 7.2 Off-Camera Preparation (Computer / Python Scripts)
@@ -466,7 +466,7 @@ Any technical review or challenge must identify which specific finding below is 
 
 | Finding ID | Documented Finding | Archived Reference & Custody Anchor | Primary Citations |
 | :--- | :--- | :--- | :--- |
-| **F-01** | **Unsigned Cold-Boot Execution (`AUTOEXEC.BIN`)** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`1,911` archived files, official Canon EOS 5D Mark II firmware lineage `1.0.6`–`2.1.2`) | Upstream Magic Lantern project (Trammell Hudson / Magic Lantern developers; URLs archived in [`Magic-Lantern-5DMII/README.md`](Magic-Lantern-5DMII/README.md)) |
+| **F-01** | **Unsigned Cold-Boot Execution (`AUTOEXEC.BIN`)** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`1,911` archived files, all official Canon EOS 5D Mark II firmware versions `1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through `2.1.2`) | Upstream Magic Lantern project (Trammell Hudson / Magic Lantern developers; URLs archived in [`Magic-Lantern-5DMII/README.md`](Magic-Lantern-5DMII/README.md)) |
 | **F-02** | **Runtime Hooking Without Flash Modification** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`unified` source baseline) | Upstream Magic Lantern `unified` branch |
 | **F-03** | **Raw Buffer Access Prior to Native `.CR2` Encoding** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/); [`edmac_hook_reference.c`](edmac_hook_reference.c); [`.github/workflows/build.yml`](.github/workflows/build.yml) | CI-verified reference build ([`Evidence.md`](Evidence.md)); Magic Lantern `unified` branch |
 | **F-04** | **Archived Forged `.CR2` Dataset & Immutable External Chain of Custody** | [`Fake_CR2/`](Fake_CR2/) (`19` `.CR2` files, [`Fake_CR2/SHA256SUMS`](Fake_CR2/SHA256SUMS)); source archive `RAWS aerial skies japan.zip` (`438,296,984` bytes, `2023-12-08T13:17:48Z`, SHA-256 `988128c8c4546506bfa618035c20afa3863042d3ae6034cf3c9e58a95eacb179`) | [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files); empirical 14-bit analyses ([cr2-fraud](https://mediatruth.github.io/cr2-fraud/), [synthetic-deadzone-proof](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html)) |
@@ -558,7 +558,7 @@ Documented architectural vulnerabilities and archived forensic findings in this 
 # Security Policy & Coordinated Disclosure (`MT-ADV-CR2-001`)
 
 ## Scope & Classification
-This repository documents a hardware and firmware chain-of-custody vulnerability class affecting Canon EOS 5D Mark II (DIGIC 4 / DryOS, official firmware `1.0.6`–`2.1.2`) and related DIGIC pipelines:
+This repository documents a hardware and firmware chain-of-custody vulnerability class affecting Canon EOS 5D Mark II (DIGIC 4 / DryOS, all official firmware versions `1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through `2.1.2`) and related DIGIC pipelines:
 
 - **MITRE CWE:** [`CWE-347`](https://cwe.mitre.org/data/definitions/347.html) (Improper Verification of Cryptographic Signature), [`CWE-1326`](https://cwe.mitre.org/data/definitions/1326.html) (Missing Immutable Root of Trust in Hardware), [`CWE-353`](https://cwe.mitre.org/data/definitions/353.html) (Missing Support for Integrity Check)
 - **CVSS v3.1 Base Vector:** `CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N` (**5.3 Medium**)
@@ -575,7 +575,7 @@ This repository documents a hardware and firmware chain-of-custody vulnerability
 
 ---
 
-# Capability Proof Matrix: Canon EOS 5D Mark II (DIGIC 4 / Firmware 2.1.2 & Prior versions), Canon EOS 5D Mark III & Related DIGIC Cameras
+# Capability Proof Matrix: Canon EOS 5D Mark II (DIGIC 4 / All Firmware Versions 1.0.6–2.1.2, Including Primary Hacked 1.1.0 & 2.1.2), Canon EOS 5D Mark III & Related DIGIC Cameras
 
 This matrix separates **proven hardware capabilities** (working in open-source code on real Canon EOS 5D Mark II, III hardware since 2009 from **payload packaging** (which requires no new vulnerability).
 
@@ -630,7 +630,7 @@ This repository is a **defensive security and media-forensics briefing**.
 
 ## 1. Upstream Magic Lantern Source Anchors (2009–2013)
 
-Every primitive required for post-sensor SDRAM interception already exists in public Magic Lantern code for the Canon EOS 5D Mark II (`5D2.212`, `ROM0` base `0xFF810000`):
+Every primitive required for post-sensor SDRAM interception already exists in public Magic Lantern code across all Canon EOS 5D Mark II firmware versions (`1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through final `2.1.2` / `5D2.212`, `ROM0` base `0xFF810000`):
 
 | Pipeline Primitive | Upstream Source File | Demonstrated Capability on Real Hardware | 
 | ----- | ----- | ----- | 
@@ -658,7 +658,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 ## 3. Target Firmware Baseline
 
-* **Official Firmware Package:** `5D200212.FIR` (Canon EOS 5D Mark II v2.1.2, released Feb 29, 2012 and prior versions)
+* **Official Firmware Packages:** All Canon EOS 5D Mark II firmware versions (`1.0.6`–`2.1.2`), including **v1.1.0** (`5D200110.FIR`, June 2, 2009 — the primary/first hacked firmware) through **v2.1.2** (`5D200212.FIR`, Feb 29, 2012)
 
 * **ROM0 Load Base:** `0xFF810000` (unmodified on disk; all hooks execute in volatile SDRAM)
 

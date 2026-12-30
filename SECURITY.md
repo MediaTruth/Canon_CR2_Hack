@@ -1,7 +1,7 @@
 # Security Policy & Coordinated Disclosure (`MT-ADV-CR2-001`)
 
 ## Scope & Classification
-This repository documents a hardware and firmware chain-of-custody vulnerability class affecting Canon EOS 5D Mark II (DIGIC 4 / DryOS, official firmware `1.0.6`–`2.1.2`) and related DIGIC pipelines:
+This repository documents a hardware and firmware chain-of-custody vulnerability class affecting Canon EOS 5D Mark II (DIGIC 4 / DryOS, all official firmware versions `1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through `2.1.2`) and related DIGIC pipelines:
 
 - **MITRE CWE:** [`CWE-347`](https://cwe.mitre.org/data/definitions/347.html) (Improper Verification of Cryptographic Signature), [`CWE-1326`](https://cwe.mitre.org/data/definitions/1326.html) (Missing Immutable Root of Trust in Hardware), [`CWE-353`](https://cwe.mitre.org/data/definitions/353.html) (Missing Support for Integrity Check)
 - **CVSS v3.1 Base Vector:** `CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N` (**5.3 Medium**)

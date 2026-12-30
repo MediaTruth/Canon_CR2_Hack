@@ -8,7 +8,7 @@
 | **MITRE CWE Classification** | [`CWE-347`](https://cwe.mitre.org/data/definitions/347.html) (Improper Verification of Cryptographic Signature), [`CWE-1326`](https://cwe.mitre.org/data/definitions/1326.html) (Missing Immutable Root of Trust in Hardware), [`CWE-353`](https://cwe.mitre.org/data/definitions/353.html) (Missing Support for Integrity Check) |
 | **CVSS v3.1 Base Vector** | `CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N` — **5.3 (Medium)** *(Physical removable-media vector, Low complexity, High integrity impact, Changed scope affecting downstream `.CR2` verification systems)* |
 | **CVE / CNA Coordination Status** | Unassigned (EOL hardware disclosure; formal vendor/CNA tracking applicable via **Canon Inc. PSIRT (CNA)** / **JPCERT/CC** Root CNA; see [`SECURITY.md`](SECURITY.md)) |
-| **Target Hardware** | Canon EOS 5D Mark II (DIGIC 4 / DryOS, Official Firmware `1.0.6`–`2.1.2`) and related DIGIC architectures |
+| **Target Hardware** | Canon EOS 5D Mark II (DIGIC 4 / DryOS, all official firmware versions `1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through `2.1.2`) and related DIGIC architectures |
 | **Archived Source Baseline** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`1,911` files: complete `unified` source tree + `FIR_Tools_Legacy/`) |
 | **Compiled Reference Build** | [`edmac_hook_reference.c`](edmac_hook_reference.c) + [`.github/workflows/build.yml`](.github/workflows/build.yml) (ARM946E-S `gcc-arm-none-eabi` CI verified) |
 | **Archived Forensic Samples** | [`Fake_CR2/`](Fake_CR2/) (`19` forged `.CR2` files; [`Fake_CR2/SHA256SUMS`](Fake_CR2/SHA256SUMS); archive `RAWS aerial skies japan.zip`, `438,296,984` bytes, `2023-12-08T13:17:48Z`, SHA-256 `988128c8c4546506bfa618035c20afa3863042d3ae6034cf3c9e58a95eacb179`) |
@@ -136,7 +136,7 @@ flowchart TB
     subgraph MemMap ["2. DIGIC 4 Physical Memory & MMIO Architecture"]
         direction TB
         M1["0xFFFF0000 — BootROM (Immutable FROMUTIL)"]
-        M2["0xFF810000 — ROM0 (Canon Firmware 2.1.2 / DryOS — Read-Only)"]
+        M2["0xFF810000 — ROM0 (Canon Firmware 1.0.6–2.1.2 incl. 1.1.0 & 2.1.2 / DryOS — Read-Only)"]
         M3["0xC0F37014 / 0xC0E00000 — RAW_TYPE & JPCORE (Lossless JPEG Engine)"]
         M4["0xC0F0A000 — ObInteg (Optical Black Integrator)"]
         M5["0xC0F04000–0xC0F04F00 — EDMAC Channel Bank (0xC0F04008 = RAW_PHOTO)"]
@@ -156,7 +156,7 @@ The 21.1 MP CMOS sensor outputs ~40 MB of 14-bit raw data per exposure over high
 
 | Physical Address | Hardware Block | Security & Pipeline Function |
 | :--- | :--- | :--- |
-| `0xFFFF0000` / `0xFF810000` | **BootROM & ROM0 (DryOS)** | Immutable bootloader (`FROMUTIL`) and main Canon Firmware 2.1.2 executable image. |
+| `0xFFFF0000` / `0xFF810000` | **BootROM & ROM0 (DryOS)** | Immutable bootloader (`FROMUTIL`) and main Canon Firmware executable image (all versions `1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through `2.1.2`). |
 | `0x00800000` | **SDRAM Payload Base** | Load address for `.fir` updaters and `AUTOEXEC.BIN`; `.mo` modules reside above DryOS BSS. |
 | `0xC0000000` | **FlashIF Control** | Flash ROM write-protect control registers (`+0x000` ROM1, `+0x004` BootROM, `+0x010` Key). |
 | `0xC0400000` | **LVDS Sensor Interface** | High-speed differential receiver ingesting 14-bit pixel packets from CMOS sensor ADCs. |
@@ -231,7 +231,7 @@ An attacker combines a **custom-compiled Magic Lantern `AUTOEXEC.BIN` payload** 
 
 ### 7.1 Target Camera & ROM Baseline
 * **Camera Body:** Canon EOS 5D Mark II (DIGIC 4 ASIC, ARMv5TE / ARM946E-S CPU, 21.1 MP full-frame CMOS sensor).
-* **Official Canon ROM Target:** Canon Firmware **2.1.2** (`5D200212.FIR`, released Feb 2012) — or any earlier release starting from Firmware **1.1.0** (June 2009).
+* **Official Canon ROM Target:** All Canon EOS 5D Mark II firmware versions (**`1.0.6`–`2.1.2`**), including **Firmware `1.1.0`** (`5D200110.FIR`, June 2009 — the primary/first hacked firmware) through **Firmware `2.1.2`** (`5D200212.FIR`, Feb 2012).
 * **`ROM0` Base Address:** `0xFF810000` (read-only internal Flash ROM where Canon's DryOS operating system lives). **Nothing in `0xFF810000` is permanently overwritten.**
 
 ### 7.2 Off-Camera Preparation (Computer / Python Scripts)

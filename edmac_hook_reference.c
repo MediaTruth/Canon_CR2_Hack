@@ -2,7 +2,8 @@
  * edmac_hook_reference.c
  *
  * Non-weaponized architectural reference illustrating the existing Magic Lantern
- * execution primitives on the Canon EOS 5D Mark II (Firmware 2.1.2, DIGIC 4).
+ * execution primitives on the Canon EOS 5D Mark II (DIGIC 4, all firmware
+ * versions 1.0.6-2.1.2, including primary hacked firmware 1.1.0 through 2.1.2).
  *
  * Purpose:
  *   Demonstrates the documented ROM0/CP15 cache-locking pattern, the
@@ -21,7 +22,8 @@
 #include <stdint.h>
 
 /* --------------------------------------------------------------------------
- * Canon EOS 5D Mark II (Firmware 2.1.2) Physical Memory & MMIO Constants
+ * Canon EOS 5D Mark II (All Firmware Versions 1.0.6-2.1.2, incl. 1.1.0 & 2.1.2)
+ * Physical Memory & MMIO Constants
  * -------------------------------------------------------------------------- */
 #define BOOTROM_BASE        0xFFFF0000UL  /* Immutable FROMUTIL bootloader */
 #define ROM0_BASE           0xFF810000UL  /* Read-only DryOS Flash ROM */
