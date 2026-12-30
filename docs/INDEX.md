@@ -12,6 +12,7 @@
 - [Evidence.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md): Empirical verification anchors, ARM946E-S disassembly verification, container vs. pixel-physics parity, and cryptographic hashes of known forged `.CR2` samples.
 - [capability_proof_matrix.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/capability_proof_matrix.md): Pipeline stage proof matrix mapping proven hardware capabilities to open-source Magic Lantern files.
 - [COUNTER_FORENSICS_AND_DISINFORMATION.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/COUNTER_FORENSICS_AND_DISINFORMATION.md) ([Web Page](https://mediatruth.github.io/Canon_CR2_Hack/counter-forensics-disinformation.html)): Threat taxonomy of anti-forensic interference, data pollution, AI framing manipulation, circular refutations, and platform suppression, plus a 4-point hash-pinned audit checklist.
+- [OBJECTIVE_FEEDBACK.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/OBJECTIVE_FEEDBACK.md) ([web](https://mediatruth.github.io/Canon_CR2_Hack/objective-feedback.html)): Objective Feedback & Technical Review Standard (`MT-STD-OF-001`) — findings scope (`F-01`–`F-05`), custody anchors, primary citations, and formal submission template.
 - [scope_non_weaponization_policy.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/scope_non_weaponization_policy.md): Scope boundary separating defensive forensic documentation from non-publication of turnkey forgery payloads.
 
 ## Reference Code & Forensic Tools

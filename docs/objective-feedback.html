@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MT-STD-OF-001: Objective Feedback &amp; Technical Review Standard | MediaTruth</title>
+  <meta name="description" content="Formal objective feedback and technical review standard (MT-STD-OF-001) specifying findings F-01 to F-05, archived custody anchors, primary citations, and Canon Inc. engineering or hash-pinned laboratory refutation criteria.">
+  <meta name="keywords" content="MT-STD-OF-001, objective feedback, technical review standard, Canon EOS 5D Mark II, Magic Lantern, CR2 forensics, SHA256SUMS, digital forensics peer review, MediaTruth">
+  <link rel="canonical" href="https://mediatruth.github.io/Canon_CR2_Hack/objective-feedback.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MT-STD-OF-001: Objective Feedback &amp; Technical Review Standard">
+  <meta property="og:description" content="Findings scope (F-01 to F-05), immutable custody anchors, submission template, and objective criteria required to contest or revise Canon_CR2_Hack findings.">
+  <meta property="og:url" content="https://mediatruth.github.io/Canon_CR2_Hack/objective-feedback.html">
+  <meta property="og:site_name" content="MediaTruth">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MT-STD-OF-001: Objective Feedback &amp; Technical Review Standard | MediaTruth">
+  <meta name="twitter:description" content="Reproducible peer-review standard specifying findings F-01 to F-05, SHA-256 anchors, primary citations, and Canon Inc. engineering authentication criteria.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "identifier": "MT-STD-OF-001",
+    "headline": "Objective Feedback & Technical Review Standard",
+    "description": "Formal technical review standard defining objective, reproducible submission criteria for peer review, technical errata, or formal refutation of findings F-01 through F-05 in Canon_CR2_Hack.",
+    "url": "https://mediatruth.github.io/Canon_CR2_Hack/objective-feedback.html",
+    "mainEntityOfPage": "https://mediatruth.github.io/Canon_CR2_Hack/objective-feedback.html",
+    "author": {
+      "@type": "Organization",
+      "name": "MediaTruth",
+      "url": "https://mediatruth.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MediaTruth",
+      "url": "https://mediatruth.github.io/"
+    },
+    "keywords": [
+      "MT-STD-OF-001",
+      "Objective Feedback",
+      "Digital Forensics Peer Review",
+      "Canon EOS 5D Mark II",
+      "Magic Lantern",
+      "Canon CR2 Forensics"
+    ]
+  }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #e2e2e2;
+      line-height: 1.65;
+    }
+    header {
+      border-bottom: 1px solid #222;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo { font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; }
+    nav a { color: #9ecbff; margin-left: 1.25rem; text-decoration: none; font-size: 0.95rem; }
+    main { max-width: 960px; margin: 0 auto; padding: 2.75rem 1.5rem 4rem; }
+    .meta-tag {
+      display: inline-block;
+      background: #1a2433;
+      border: 1px solid #2d4363;
+      color: #9ecbff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 0.9rem;
+    }
+    h1 { font-size: 1.95rem; color: #fff; line-height: 1.25; margin-bottom: 1rem; }
+    h2 { font-size: 1.25rem; color: #fff; margin: 2.1rem 0 0.75rem; border-bottom: 1px solid #222; padding-bottom: 0.35rem; }
+    p { margin-bottom: 1rem; color: #cccccc; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.91rem; }
+    th, td { border: 1px solid #262626; padding: 0.65rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: #141414; color: #fff; }
+    ol, ul { padding-left: 1.45rem; margin-bottom: 1.25rem; }
+    li { margin-bottom: 0.55rem; color: #d0d0d0; }
+    code { background: #1a1a1a; padding: 0.14rem 0.34rem; border-radius: 3px; font-size: 0.87em; color: #f0f0f0; word-break: break-word; }
+    .standard-box {
+      background: #12151a;
+      border-left: 3px solid #6cb6ff;
+      padding: 1.15rem 1.35rem;
+      border-radius: 4px;
+      margin: 1.5rem 0;
+    }
+    a { color: #6cb6ff; }
+    footer {
+      border-top: 1px solid #222;
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://mediatruth.github.io/" class="logo">MediaTruth</a>
+    <nav>
+      <a href="https://mediatruth.github.io/">Portal</a>
+      <a href="https://mediatruth.github.io/Canon_CR2_Hack/">Canon_CR2_Hack</a>
+      <a href="counter-forensics-disinformation.html">Threat Model</a>
+      <a href="https://github.com/MediaTruth/Canon_CR2_Hack">GitHub Repo</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="meta-tag">TECHNICAL REVIEW STANDARD &middot; MT-STD-OF-001</span>
+    <h1>Objective Feedback &amp; Technical Review Standard</h1>
+
+    <table>
+      <tbody>
+        <tr><th style="width:24%;">Document ID</th><td><code>MT-STD-OF-001</code></td></tr>
+        <tr><th>Purpose</th><td>Define objective, reproducible submission criteria for peer review, technical errata, or formal refutation of findings in <code>Canon_CR2_Hack</code> (<code>MT-ADV-CR2-001</code>)</td></tr>
+        <tr><th>Open-Review Policy</th><td>Substantive, verifiable technical feedback is welcomed and logged transparently when it meets the evidentiary standards below.</td></tr>
+        <tr><th>Standing Rule</th><td>Without objective, specific, and reproducible technical refutation, documented findings stand as published.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>1. Documented Findings Scope (F-01 &ndash; F-05)</h2>
+    <p>Any technical review or challenge must identify which specific finding below is contested:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Finding ID</th>
+          <th>Documented Finding</th>
+          <th>Archived Reference &amp; Custody Anchor</th>
+          <th>Primary Citations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>F-01</strong></td>
+          <td><strong>Unsigned Cold-Boot Execution (<code>AUTOEXEC.BIN</code>)</strong></td>
+          <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><code>Magic-Lantern-5DMII/</code></a> (<code>1,911</code> archived files, official Canon EOS 5D Mark II firmware lineage <code>1.0.6</code>&ndash;<code>2.1.2</code>)</td>
+          <td>Upstream Magic Lantern project (Trammell Hudson / Magic Lantern developers; URLs archived in <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Magic-Lantern-5DMII/README.md"><code>Magic-Lantern-5DMII/README.md</code></a>)</td>
+        </tr>
+        <tr>
+          <td><strong>F-02</strong></td>
+          <td><strong>Runtime Hooking Without Flash Modification</strong></td>
+          <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><code>Magic-Lantern-5DMII/</code></a> (<code>unified</code> source baseline)</td>
+          <td>Upstream Magic Lantern <code>unified</code> branch</td>
+        </tr>
+        <tr>
+          <td><strong>F-03</strong></td>
+          <td><strong>Raw Buffer Access Prior to Native <code>.CR2</code> Encoding</strong></td>
+          <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><code>Magic-Lantern-5DMII/</code></a>; <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/edmac_hook_reference.c"><code>edmac_hook_reference.c</code></a>; <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/.github/workflows/build.yml"><code>.github/workflows/build.yml</code></a></td>
+          <td>CI-verified reference build (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md"><code>Evidence.md</code></a>); Magic Lantern <code>unified</code> branch</td>
+        </tr>
+        <tr>
+          <td><strong>F-04</strong></td>
+          <td><strong>Archived Forged <code>.CR2</code> Dataset &amp; Immutable External Chain of Custody</strong></td>
+          <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2"><code>Fake_CR2/</code></a> (<code>19</code> <code>.CR2</code> files, <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Fake_CR2/SHA256SUMS"><code>Fake_CR2/SHA256SUMS</code></a>); source archive <code>RAWS aerial skies japan.zip</code> (<code>438,296,984</code> bytes, <code>2023-12-08T13:17:48Z</code>, SHA-256 <code>988128c8c4546506bfa618035c20afa3863042d3ae6034cf3c9e58a95eacb179</code>)</td>
+          <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files"><code>Evidence.md</code></a>; empirical 14-bit analyses (<a href="https://mediatruth.github.io/cr2-fraud/">cr2-fraud</a>, <a href="https://mediatruth.github.io/articles/synthetic-deadzone-proof.html">synthetic-deadzone-proof</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>F-05</strong></td>
+          <td><strong>Absence of Hardware Chain of Custody &amp; Counter-Forensic Threat Model</strong></td>
+          <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md"><code>Readme.md</code></a>; <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/COUNTER_FORENSICS_AND_DISINFORMATION.md"><code>COUNTER_FORENSICS_AND_DISINFORMATION.md</code></a>; <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/scope_non_weaponization_policy.md"><code>scope_non_weaponization_policy.md</code></a></td>
+          <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md"><code>MT-ADV-CR2-001</code></a>; <a href="counter-forensics-disinformation.html"><code>MT-ADV-CF-001</code></a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Requirements for Qualifying Objective Feedback</h2>
+    <p>To contest, refine, or request revision of any finding (<code>F-01</code>&ndash;<code>F-05</code>), the submitting party must supply <strong>all six</strong> elements below:</p>
+    <ol>
+      <li><strong>Exact Finding Contested:</strong> Name the specific Finding ID (<code>F-01</code>&ndash;<code>F-05</code>) and exact target scope (repository file or exact <code>.CR2</code> filename paired with its <strong>SHA-256 digest</strong> from <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Fake_CR2/SHA256SUMS"><code>Fake_CR2/SHA256SUMS</code></a>).</li>
+      <li><strong>Authenticating Authority:</strong>
+        <ul style="margin-top:0.4rem; margin-bottom:0.2rem;">
+          <li><strong>Hardware &amp; firmware claims (<code>F-01</code>&ndash;<code>F-03</code>, <code>F-05</code>):</strong> Formal technical authentication from <strong>Canon Inc. engineering / product security</strong>, or an independently reproducible demonstration on stock Canon EOS 5D Mark II hardware by a credentialed embedded-security or imaging laboratory&mdash;explicitly specifying <em>which</em> documented finding is invalid and why.</li>
+          <li><strong>Archived <code>.CR2</code> sample claims (<code>F-04</code>):</strong> Accredited digital forensics laboratory, peer-reviewed imaging-forensics researcher, or institutional auditor testing the exact SHA-256-matched files against an independently authenticated stock Canon EOS 5D Mark II baseline.</li>
+        </ul>
+      </li>
+      <li><strong>How the Proof Was Found (Reproducible Method):</strong> Complete deterministic reproduction steps, including exact software tools and version numbers, exact commands, unmodified raw outputs, and verifiable provenance of any stock-camera control set.</li>
+      <li><strong>Exact Technical Values:</strong> Concrete technical values supplied by the reviewer to prove the claimed discrepancy&mdash;including any relevant firmware version, hardware specification, register/address reference, software output, or numerical raw-file measurements.</li>
+      <li><strong>Primary Citations:</strong> Verifiable primary sources (official Canon documentation, upstream firmware/source commits, peer-reviewed literature, or reproducible laboratory datasets). Circular social-media links and automated chatbot summaries do not qualify.</li>
+      <li><strong>Compliance with Verification Protocol (<code>VP-01</code>&ndash;<code>VP-04</code>):</strong> Confirmed SHA-256 parity with <code>Fake_CR2/SHA256SUMS</code>, independent physical custody of any baseline control set, and separation of raw measurements from external narratives (<a href="counter-forensics-disinformation.html"><code>MT-ADV-CF-001</code></a>).</li>
+    </ol>
+
+    <h2>3. Objective Feedback Submission Template</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:32%;">Field</th>
+          <th>Required Entry (Supplied by Reviewer)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Finding ID Contested</strong></td><td><code>F-01</code> / <code>F-02</code> / <code>F-03</code> / <code>F-04</code> / <code>F-05</code></td></tr>
+        <tr><td><strong>Authenticating Authority</strong></td><td>Canon Inc. engineering / Accredited forensic laboratory / Credentialed researcher</td></tr>
+        <tr><td><strong>Target File &amp; Exact SHA-256</strong></td><td>Exact filename + SHA-256 matching <code>Fake_CR2/SHA256SUMS</code> (or exact repo file + commit SHA)</td></tr>
+        <tr><td><strong>Software &amp; Version Numbers</strong></td><td>Exact tools and version numbers used to obtain the proof</td></tr>
+        <tr><td><strong>How the Proof Was Found</strong></td><td>Deterministic steps, commands, and control-set custody</td></tr>
+        <tr><td><strong>Exact Technical Values</strong></td><td>Specific measured values, firmware/hardware specifications, or technical references proving the discrepancy</td></tr>
+        <tr><td><strong>Primary Citations</strong></td><td>Official manufacturer documentation, upstream source references, or peer-reviewed publications</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Non-Qualifying Feedback &amp; Resolution Policy</h2>
+    <div class="standard-box">
+      <p style="margin-bottom:0.65rem;">The following do <strong>not</strong> constitute objective technical refutation and will not alter published findings:</p>
+      <ul>
+        <li>General skepticism or unsupported claims that documented capabilities are "theoretical" without addressing the archived source code (<code>1,911</code> files) and CI-verified build.</li>
+        <li>Prompt-framed automated chatbot summaries or unsigned commentary executed without primary raw-file verification.</li>
+        <li>Analyses performed on files whose SHA-256 digests do not match <code>Fake_CR2/SHA256SUMS</code>, or comparisons against unverified/source-supplied control sets.</li>
+        <li>Demands for public disclosure of operational payloads or restricted detection harnesses (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/scope_non_weaponization_policy.md"><code>scope_non_weaponization_policy.md</code></a>).</li>
+      </ul>
+      <p style="margin-bottom:0;">All qualifying objective submissions that establish a verifiable technical error or provide formal Canon Inc. engineering authentication against a specific claim will be independently verified, logged with exact attribution and root cause, and reflected in a versioned update to <code>MT-ADV-CR2-001</code>.</p>
+    </div>
+
+    <h2>Related Documentation</h2>
+    <ul>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/OBJECTIVE_FEEDBACK.md">Markdown Source (<code>OBJECTIVE_FEEDBACK.md</code>)</a></li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md">Technical Advisory <code>MT-ADV-CR2-001</code> (<code>Readme.md</code>)</a></li>
+      <li><a href="counter-forensics-disinformation.html">Counter-Forensic &amp; Disinformation Threat Model (<code>MT-ADV-CF-001</code>)</a></li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md">Empirical Evidence &amp; Locked Hash Ledgers (<code>Evidence.md</code>)</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>MediaTruth &mdash; Independent Digital Forensics Research</p>
+  </footer>
+</body>
+</html>

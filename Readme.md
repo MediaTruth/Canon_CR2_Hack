@@ -52,11 +52,13 @@ The documented hardware attack surface and archived forensic records in this rep
 
 * **Hardware & Firmware Claims:** Invalidation requires formal technical authentication from **Canon Inc. engineering** (or an independently reproducible demonstration on stock Canon EOS 5D Mark II DIGIC 4 hardware) specifying *precisely which* documented register, execution primitive, or architectural claim is invalid and identifying the hardware mechanism that prevents it.
 * **Archived `.CR2` Samples:** Invalidation requires reproducible laboratory testing performed strictly on the exact SHA-256-matched files in [`Fake_CR2/SHA256SUMS`](Fake_CR2/SHA256SUMS), specifying which individual finding is contested against independently authenticated stock Canon EOS 5D Mark II baselines.
-* **Non-Qualifying Objections:** General dismissal, unsigned commentary, prompt-framed automated summaries, social-media consensus, or analyses executed on substituted/unverified files do not modify or invalidate documented findings. Without objective, specific refutation, the findings stand.
+* **Non-Qualifying Objections:** General dismissal, unsigned commentary, prompt-framed automated summaries, social-media consensus, or analyses executed on substituted/unverified files do not modify or invalidate documented findings. Without objective, specific refutation, the findings stand. Reviewers contesting any documented claim must follow the objective submission standard and verification criteria in [`OBJECTIVE_FEEDBACK.md`](OBJECTIVE_FEEDBACK.md) (`MT-STD-OF-001`).
 
 ---
 
 ## Repository Structure
+
+- [`OBJECTIVE_FEEDBACK.md`](OBJECTIVE_FEEDBACK.md) — Objective Feedback & Technical Review Standard (`MT-STD-OF-001`).
 
 * [`Readme.md`](Readme.md) — Complete technical briefing, memory map, EDMAC mechanics, and forensic analysis.
 * [`Evidence.md`](Evidence.md) — Forensic evidence documentation and analysis.
