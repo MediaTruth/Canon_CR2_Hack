@@ -4,6 +4,14 @@ message: "If you reference this advisory, archived source baseline, or SHA-256 c
 type: dataset
 authors:
   - name: "MediaTruth"
+doi: "10.5281/zenodo.25782893"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25782893"
+    description: "Zenodo Concept DOI (resolves to all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25782894"
+    description: "Zenodo Version v1.1.0 DOI"
 repository-code: "https://github.com/MediaTruth/Canon_CR2_Hack"
 url: "https://mediatruth.github.io/Canon_CR2_Hack/"
 abstract: "Formal digital forensics and hardware security advisory (MT-ADV-CR2-001) documenting unsigned cold-boot execution (CWE-347), absence of an immutable hardware root of trust (CWE-1326), and missing cryptographic integrity attestation (CWE-353) across Canon DIGIC 4 / DryOS .CR2 imaging pipelines, accompanied by 1,911 archived Magic Lantern source files, a CI-verified ARM946E-S reference build, 19 hash-pinned forged .CR2 samples, a counter-forensic threat model (MT-ADV-CF-001), a surface-conformity analysis (MT-ADV-CA-001), and an objective technical review standard (MT-STD-OF-001)."

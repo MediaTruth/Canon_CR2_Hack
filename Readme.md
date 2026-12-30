@@ -3,6 +3,7 @@
 | Advisory Field | Specification |
 | :--- | :--- |
 | **Document ID** | `MT-ADV-CR2-001` |
+| **Archival DOI (Zenodo / CERN)** | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25782893.svg)](https://doi.org/10.5281/zenodo.25782893) ([`10.5281/zenodo.25782893`](https://doi.org/10.5281/zenodo.25782893) all versions; `v1.1.0`: [`10.5281/zenodo.25782894`](https://doi.org/10.5281/zenodo.25782894)) |
 | **Classification** | Proven Hardware Attack Surface & Digital Forensics Technical Advisory |
 | **MITRE CWE Classification** | [`CWE-347`](https://cwe.mitre.org/data/definitions/347.html) (Improper Verification of Cryptographic Signature), [`CWE-1326`](https://cwe.mitre.org/data/definitions/1326.html) (Missing Immutable Root of Trust in Hardware), [`CWE-353`](https://cwe.mitre.org/data/definitions/353.html) (Missing Support for Integrity Check) |
 | **CVSS v3.1 Base Vector** | `CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N` — **5.3 (Medium)** *(Physical removable-media vector, Low complexity, High integrity impact, Changed scope affecting downstream `.CR2` verification systems)* |

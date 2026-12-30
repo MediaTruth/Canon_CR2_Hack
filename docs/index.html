@@ -25,6 +25,7 @@
       {
         "@type": "TechArticle",
         "identifier": "MT-ADV-CR2-001",
+        "sameAs": "https://doi.org/10.5281/zenodo.25782893",
         "headline": "Canon EOS 5D Mark II / III: Firmware Execution, EDMAC Hijacking & Post-Sensor .CR2 Injection",
         "description": "Formal technical advisory establishing the absence of a cryptographic boundary between CMOS LVDS readout, SDRAM, and JPCORE .CR2 encoding on Canon DIGIC 4 / DryOS hardware, backed by 1,911 archived source files and 19 hash-pinned forged .CR2 samples.",
         "url": "https://mediatruth.github.io/Canon_CR2_Hack/",
@@ -36,6 +37,8 @@
         "@type": "Dataset",
         "name": "MediaTruth Archived Forged Canon EOS 5D Mark II CR2 Samples",
         "description": "19 full-resolution forged Canon EOS 5D Mark II .CR2 files (IMG_1827.CR2 through IMG_1855.CR2) locked against RAWS aerial skies japan.zip (438,296,984 bytes, 2023-12-08T13:17:48Z, SHA-256 988128c8c4546506bfa618035c20afa3863042d3ae6034cf3c9e58a95eacb179).",
+        "identifier": "https://doi.org/10.5281/zenodo.25782894",
+        "sameAs": "https://doi.org/10.5281/zenodo.25782893",
         "url": "https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2",
         "creator": {"@type": "Organization", "name": "MediaTruth", "url": "https://mediatruth.github.io/"}
       }
@@ -114,6 +117,7 @@
 
     <table>
       <tbody>
+        <tr><th style="width:28%;">Archival DOI (Zenodo / CERN)</th><td><a href="https://doi.org/10.5281/zenodo.25782893"><code>10.5281/zenodo.25782893</code></a> (all versions) &middot; <code>v1.1.0</code>: <a href="https://doi.org/10.5281/zenodo.25782894"><code>10.5281/zenodo.25782894</code></a></td></tr>
         <tr><th style="width:28%;">Target Architecture</th><td>Canon EOS 5D Mark II (DIGIC 4 / DryOS, Firmware <code>1.0.6</code>&ndash;<code>2.1.2</code>) and related DIGIC pipelines</td></tr>
         <tr><th>MITRE CWE Classification</th><td><a href="https://cwe.mitre.org/data/definitions/347.html"><code>CWE-347</code></a> (Improper Verification of Cryptographic Signature), <a href="https://cwe.mitre.org/data/definitions/1326.html"><code>CWE-1326</code></a> (Missing Immutable Root of Trust in Hardware), <a href="https://cwe.mitre.org/data/definitions/353.html"><code>CWE-353</code></a> (Missing Support for Integrity Check)</td></tr>
         <tr><th>CVSS v3.1 Base Vector</th><td><code>CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N</code> &mdash; <strong>5.3 (Medium)</strong></td></tr>
