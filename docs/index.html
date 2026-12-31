@@ -162,6 +162,81 @@
       </tbody>
     </table>
 
+    <h2>Findings-to-Conclusion Map (Multi-Domain Convergence)</h2>
+    <p>No single isolated metric is relied upon alone. Six independent technical domains are evaluated against unmodified Canon EOS 5D Mark II hardware baselines; each domain rules out authentic live-sensor capture on its own, and together they converge conclusively:</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">Independent Domain</th>
+          <th style="width:34%;">What Is Evaluated</th>
+          <th style="width:42%;">Direct Conclusion Supported</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Hardware &amp; Firmware Architecture</strong></td>
+          <td>Archived Magic Lantern source (<code>1,911</code> files), CI-verified ARM946E-S build, and DIGIC 4 pipeline design (<code>CWE-347</code>, <code>CWE-1326</code>, <code>CWE-353</code>).</td>
+          <td>Proves Canon EOS 5D Mark II hardware (all firmware <code>1.0.6</code>&ndash;<code>2.1.2</code>, incl. <code>1.1.0</code> &amp; <code>2.1.2</code>) enforces <strong>no cryptographic boundary</strong> preventing non-optical raw data from being packaged into structurally valid <code>.CR2</code> files.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Raw Sensor Data &amp; 14-Bit Histograms</strong></td>
+          <td>Full 14-bit raw sensor readout structure, dynamic-range/bit-depth behavior, and histogram continuity under bright daylight/cloud exposure (<code>EV ~15</code>).</td>
+          <td>Rules out normal live CMOS sensor readout; exhibits non-physical raw-domain structure inconsistent with genuine 14-bit photon capture.</td>
+        </tr>
+        <tr>
+          <td><strong>3. RGB Color-Channel Behavior</strong></td>
+          <td>Independent behavior and balance across Red, Green, and Blue Bayer channels relative to stock 5D Mark II controls.</td>
+          <td>Shows channel-level anomalies inconsistent with authentic CFA optical exposure.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Optical Black Regions</strong></td>
+          <td>Masked Optical Black sensor border behavior relative to genuine Canon EOS 5D Mark II sensor readout.</td>
+          <td>Fails authentic hardware readout verification&mdash;ruling out unmodified live sensor capture even where surface container headers appear valid.</td>
+        </tr>
+        <tr>
+          <td><strong>5. EXIF &amp; Internal Metadata</strong></td>
+          <td>Internal metadata structures beneath clean surface EXIF/MakerNote fields.</td>
+          <td>Reveals internal inconsistencies incompatible with an untouched native capture sequence, despite zero desktop-editor strings.</td>
+        </tr>
+        <tr>
+          <td><strong>6. Image &amp; Scene Physics</strong></td>
+          <td>Supporting cross-frame visual geometry and parallax across sequential frames (separate from primary raw-domain findings).</td>
+          <td>Exhibits physical-scene and parallax anomalies inconsistent with claimed continuous real-world aerial capture.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="standard-box">
+      <p style="margin-bottom:0;"><strong>Combined Conclusion:</strong> Passing surface format checks (<code>.CR2</code> container syntax, matching previews, clean surface EXIF, synthetic noise, or self-referenced PRNU&mdash;see <a href="what-fabricators-got-right.html"><code>MT-ADV-CA-001</code></a>) does not overturn converging failures across <strong>raw sensor data, 14-bit histograms, RGB channels, Optical Black, internal EXIF/metadata, and scene physics</strong>. Taken together, these independent domains conclusively establish that the archived <code>.CR2</code> files in <code>Fake_CR2/</code> are <strong>not authentic optical captures</strong>. Full byte-level measurements, internal offsets, and hardware-control harnesses remain restricted to vetted forensic laboratories, journalists, and law enforcement.</p>
+    </div>
+
+    <h2>Separated Working Proofs &amp; Supporting Case Studies</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%;">Category</th>
+          <th style="width:36%;">Reference Links</th>
+          <th>Exact Scope</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>In-Camera Hardware Pipeline (This Repo)</strong></td>
+          <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><code>Magic-Lantern-5DMII/</code></a>, <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/edmac_hook_reference.c"><code>edmac_hook_reference.c</code></a></td>
+          <td>On-camera Canon EOS 5D Mark II DIGIC 4 / DryOS unsigned execution and raw buffer interception primitives.</td>
+        </tr>
+        <tr>
+          <td><strong>Out-of-Camera <code>.CR2</code> Creation (Working Proofs)</strong></td>
+          <td><a href="https://cr2editor.web.app"><code>CR2Editor.web.app</code></a> (<a href="https://github.com/MediaTruth/CR2-Editor"><code>MediaTruth/CR2-Editor</code></a>); <strong>Magic Lantern QEMU Emulator</strong> (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII/contrib/qemu">archived <code>contrib/qemu/</code></a> &amp; <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/tree/branch/qemu/contrib/qemu">upstream QEMU branch</a>)</td>
+          <td>Working off-camera proof of <code>.CR2</code> raw payload creation/editing (<code>CR2Editor.web.app</code>) and off-camera Canon DIGIC/DryOS firmware emulation (<code>QEMU</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Supporting Public Case Studies (Secondary Context)</strong></td>
+          <td><a href="https://medium.com/@Fastlane90/forensic-analysis-multiple-scientific-proofs-of-insertion-fraud-in-jonas-images-ae7d6a068173">Multi-Domain Insertion Fraud Analysis (Medium)</a>; <a href="https://mediatruth.github.io/cr2-fraud/"><code>mediatruth.github.io/cr2-fraud/</code></a>; <a href="https://mediatruth.github.io/articles/synthetic-deadzone-proof.html"><code>synthetic-deadzone-proof.html</code></a></td>
+          <td>Secondary supporting indicators (including large-scale histogram dead zones anomalous under bright <code>EV ~15</code> cloud illumination per CMOS physics)&mdash;not the sole or primary basis of <code>MT-ADV-CR2-001</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
     <h2>Standing of Findings &amp; Formal Revision Criteria</h2>
     <div class="standard-box">
       <p style="margin-bottom:0.6rem;">Documented architectural vulnerabilities and archived forensic records stand as published unless formally invalidated by objective, specific, and reproducible technical proof:</p>
@@ -192,9 +267,10 @@
     <ul>
       <li><a href="https://mediatruth.github.io/">MediaTruth Research Portal</a> (<a href="https://mediatruth.github.io/INDEX.md">portal index</a>)</li>
       <li><a href="https://mediatruth.github.io/articles/circular-provenance-ai-deception.html">Narrative Laundering, Circular Authority &amp; Self-Referential PRNU Loops</a></li>
-      <li><a href="https://mediatruth.github.io/articles/synthetic-deadzone-proof.html">Undeniable Proof of Synthetic Images and DeadZone</a></li>
+      <li><a href="https://medium.com/@Fastlane90/forensic-analysis-multiple-scientific-proofs-of-insertion-fraud-in-jonas-images-ae7d6a068173">Forensic Analysis: Multiple Scientific Proofs of Insertion Fraud (Medium)</a> &mdash; Multi-domain supporting public analysis.</li>
+      <li><a href="https://mediatruth.github.io/articles/synthetic-deadzone-proof.html">Synthetic Images &amp; Dead-Zone Supporting Analysis</a> (secondary context under bright <code>EV ~15</code> CMOS physics)</li>
       <li><a href="https://mediatruth.github.io/cr2-fraud/">Canon CR2 RAW File Manipulation Case Study</a></li>
-      <li><a href="https://github.com/MediaTruth/CR2-Editor">CR2-Editor</a> &amp; <a href="https://github.com/MediaTruth/CR2_Editor-_Scripts">CR2_Editor-_Scripts</a></li>
+      <li><strong>Out-of-Camera Working Proofs:</strong> <a href="https://cr2editor.web.app">CR2Editor.web.app</a> (<a href="https://github.com/MediaTruth/CR2-Editor">CR2-Editor</a> &amp; <a href="https://github.com/MediaTruth/CR2_Editor-_Scripts">CR2_Editor-_Scripts</a>) &middot; <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/tree/branch/qemu/contrib/qemu">Magic Lantern QEMU Emulator</a></li>
       <li><a href="https://github.com/MediaTruth">All MediaTruth Public Repositories</a></li>
     </ul>
   </main>
