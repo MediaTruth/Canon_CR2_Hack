@@ -162,51 +162,58 @@
       </tbody>
     </table>
 
-    <h2>Findings-to-Conclusion Map (Multi-Domain Convergence)</h2>
-    <p>No single isolated metric is relied upon alone. Six independent technical domains are evaluated against unmodified Canon EOS 5D Mark II hardware baselines; each domain rules out authentic live-sensor capture on its own, and together they converge conclusively:</p>
+    <h2>Findings-to-Conclusion Map (Hierarchical Order of Evidentiary Weight)</h2>
+    <p>Evidence is organized strictly from <strong>Tier 1 (primary, decisive hardware/sensor invariants)</strong> to <strong>Tier 2 (internal structural corroboration)</strong> to <strong>Tier 3 (supporting visual physics and proven fabrication mechanisms)</strong>, connecting each tier directly to the final conclusion:</p>
     <table>
       <thead>
         <tr>
-          <th style="width:24%;">Independent Domain</th>
-          <th style="width:34%;">What Is Evaluated</th>
-          <th style="width:42%;">Direct Conclusion Supported</th>
+          <th style="width:18%;">Priority Tier</th>
+          <th style="width:22%;">Independent Domain</th>
+          <th style="width:30%;">What Is Evaluated</th>
+          <th style="width:30%;">Direct Link to Final Conclusion</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>1. Hardware &amp; Firmware Architecture</strong></td>
-          <td>Archived Magic Lantern source (<code>1,911</code> files), CI-verified ARM946E-S build, and DIGIC 4 pipeline design (<code>CWE-347</code>, <code>CWE-1326</code>, <code>CWE-353</code>).</td>
-          <td>Proves Canon EOS 5D Mark II hardware (all firmware <code>1.0.6</code>&ndash;<code>2.1.2</code>, incl. <code>1.1.0</code> &amp; <code>2.1.2</code>) enforces <strong>no cryptographic boundary</strong> preventing non-optical raw data from being packaged into structurally valid <code>.CR2</code> files.</td>
+          <td><strong>Tier 1 &mdash; Primary (Decisive)</strong></td>
+          <td><strong>1. Optical Black Regions</strong></td>
+          <td>Masked Optical Black sensor border readout compared against genuine Canon EOS 5D Mark II hardware baselines.</td>
+          <td>Directly rules out unmodified live sensor readout&mdash;even when container headers and previews appear valid.</td>
         </tr>
         <tr>
+          <td><strong>Tier 1 &mdash; Primary (Decisive)</strong></td>
           <td><strong>2. Raw Sensor Data &amp; 14-Bit Histograms</strong></td>
-          <td>Full 14-bit raw sensor readout structure, dynamic-range/bit-depth behavior, and histogram continuity under bright daylight/cloud exposure (<code>EV ~15</code>).</td>
-          <td>Rules out normal live CMOS sensor readout; exhibits non-physical raw-domain structure inconsistent with genuine 14-bit photon capture.</td>
+          <td>Full 14-bit raw sensor structure, dynamic-range/bit-depth behavior, and histogram continuity under bright daylight/cloud exposure (<code>EV ~15</code>).</td>
+          <td>Directly rules out genuine 14-bit CMOS photon capture; non-physical raw-domain structure cannot be explained by normal optical exposure.</td>
         </tr>
         <tr>
+          <td><strong>Tier 1 &mdash; Primary (Decisive)</strong></td>
           <td><strong>3. RGB Color-Channel Behavior</strong></td>
-          <td>Independent behavior and balance across Red, Green, and Blue Bayer channels relative to stock 5D Mark II controls.</td>
-          <td>Shows channel-level anomalies inconsistent with authentic CFA optical exposure.</td>
+          <td>Independent behavior and balance across Red, Green, and Blue Bayer planes relative to stock 5D Mark II controls.</td>
+          <td>Directly contradicts authentic optical color-filter-array exposure.</td>
         </tr>
         <tr>
-          <td><strong>4. Optical Black Regions</strong></td>
-          <td>Masked Optical Black sensor border behavior relative to genuine Canon EOS 5D Mark II sensor readout.</td>
-          <td>Fails authentic hardware readout verification&mdash;ruling out unmodified live sensor capture even where surface container headers appear valid.</td>
+          <td><strong>Tier 2 &mdash; Internal Corroboration</strong></td>
+          <td><strong>4. EXIF &amp; Internal Metadata</strong></td>
+          <td>Internal metadata structures beneath clean surface EXIF/MakerNote blocks.</td>
+          <td>Reveals internal inconsistencies incompatible with an untouched native capture sequence, invalidating the <em>"clean surface EXIF / zero editor strings"</em> defense.</td>
         </tr>
         <tr>
-          <td><strong>5. EXIF &amp; Internal Metadata</strong></td>
-          <td>Internal metadata structures beneath clean surface EXIF/MakerNote fields.</td>
-          <td>Reveals internal inconsistencies incompatible with an untouched native capture sequence, despite zero desktop-editor strings.</td>
+          <td><strong>Tier 3 &mdash; Supporting Context &amp; Mechanism</strong></td>
+          <td><strong>5. Image &amp; Scene Physics (Supporting)</strong></td>
+          <td>Cross-frame visual geometry and parallax across sequential frames (separate from Tier 1 primary raw-domain findings).</td>
+          <td>Visually corroborates the raw-domain failures with scene-physics and parallax anomalies inconsistent with claimed continuous aerial capture.</td>
         </tr>
         <tr>
-          <td><strong>6. Image &amp; Scene Physics</strong></td>
-          <td>Supporting cross-frame visual geometry and parallax across sequential frames (separate from primary raw-domain findings).</td>
-          <td>Exhibits physical-scene and parallax anomalies inconsistent with claimed continuous real-world aerial capture.</td>
+          <td><strong>Tier 3 &mdash; Supporting Context &amp; Mechanism</strong></td>
+          <td><strong>6. Proven Attack Surface &amp; Working Mechanisms</strong></td>
+          <td>Archived Magic Lantern DIGIC 4 source (<code>1,911</code> files, all firmware <code>1.0.6</code>&ndash;<code>2.1.2</code>, incl. <code>1.1.0</code> &amp; <code>2.1.2</code>; <code>CWE-347</code>, <code>CWE-1326</code>, <code>CWE-353</code>), CI-verified ARM946E-S build, plus working off-camera proofs (<code>CR2Editor.web.app</code> &amp; Magic Lantern QEMU).</td>
+          <td>Eliminates the <em>"valid <code>.CR2</code> files cannot be fabricated"</em> objection by demonstrating working in-camera and off-camera pipelines that emit compliant <code>.CR2</code> containers without optical capture.</td>
         </tr>
       </tbody>
     </table>
     <div class="standard-box">
-      <p style="margin-bottom:0;"><strong>Combined Conclusion:</strong> Passing surface format checks (<code>.CR2</code> container syntax, matching previews, clean surface EXIF, synthetic noise, or self-referenced PRNU&mdash;see <a href="what-fabricators-got-right.html"><code>MT-ADV-CA-001</code></a>) does not overturn converging failures across <strong>raw sensor data, 14-bit histograms, RGB channels, Optical Black, internal EXIF/metadata, and scene physics</strong>. Taken together, these independent domains conclusively establish that the archived <code>.CR2</code> files in <code>Fake_CR2/</code> are <strong>not authentic optical captures</strong>. Full byte-level measurements, internal offsets, and hardware-control harnesses remain restricted to vetted forensic laboratories, journalists, and law enforcement.</p>
+      <p style="margin-bottom:0;"><strong>Final Conclusion (Connected Chain of Proof):</strong> <strong>Tier 1</strong> independently proves that the raw pixel and Optical Black data did not originate from live optical sensor capture; <strong>Tier 2</strong> confirms internal metadata inconsistencies beneath clean surface headers; and <strong>Tier 3</strong> visually corroborates the anomalies while establishing the exact hardware and software mechanisms capable of producing compliant <code>.CR2</code> containers. Passing surface format checks (<code>.CR2</code> syntax, matching previews, clean surface EXIF, synthetic noise, or self-referenced PRNU&mdash;see <a href="what-fabricators-got-right.html"><code>MT-ADV-CA-001</code></a>) cannot overturn converging failures across Tiers 1&ndash;3. Taken together, these findings conclusively establish that the archived <code>.CR2</code> files in <code>Fake_CR2/</code> are <strong>not authentic optical captures</strong>. Full byte-level measurements, internal offsets, and hardware-control harnesses remain restricted to vetted forensic laboratories, journalists, and law enforcement.</p>
     </div>
 
     <h2>Separated Working Proofs &amp; Supporting Case Studies</h2>
