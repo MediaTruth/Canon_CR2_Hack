@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MT-ADV-CA-001: What Fabricators Got Right — And Why Surface Conformity Does Not Prove Authenticity | MediaTruth</title>
   <meta name="description" content="Forensic technical advisory (MT-ADV-CA-001) documenting nine layers sophisticated Canon .CR2 fabrications replicate—container syntax, IFDs, native resolution, reverse-Bayerization, luminosity-correlated noise, clean EXIF, hot pixels/dust spots, Blender/Photoshop photobashed clouds, and self-referenced PRNU—and why passing surface checks does not prove optical authenticity.">
-  <meta name="keywords" content="MT-ADV-CA-001, Canon CR2 forensics, format conformity, PRNU copy attack, Goljan Fridrich Chen, reverse-Bayerization, Magic Lantern, Laurent Clevy, Camera Obscura, SNIC noise, VFX photobashing, RAW image authentication, anti-forensics, MediaTruth">
+  <meta name="keywords" content="MT-ADV-CA-001, Canon CR2 forensics, format conformity, PRNU copy attack, Goljan Fridrich Chen, reverse-Bayerization, Magic Lantern, Laurent Clevy, Camera Obscura, Poisson-Gaussian raw sensor noise, camera noise approximators, VFX photobashing, RAW image authentication, anti-forensics, MediaTruth">
   <link rel="canonical" href="https://mediatruth.github.io/Canon_CR2_Hack/what-fabricators-got-right.html">
 
   <meta property="og:type" content="article">
@@ -175,7 +175,7 @@
         <tr>
           <td><strong>5. Luminosity-Correlated Noise Added to Mask Processing Traces</strong></td>
           <td>Adding a full-frame, brightness-proportional noise layer on top of the reverse-Bayerized composite hides faint compositing, grading, and resampling traces while matching tested brightness-to-variance curves.</td>
-          <td><strong>Photoshop</strong> (luminosity masks, <code>Blend If</code>, <code>Multiply</code> donor-grain layers), <strong>calibrated raw-noise simulators (e.g., SNIC)</strong>, custom raw-noise scripts, or optical re-capture.</td>
+          <td><strong>Photoshop</strong> (luminosity masks, <code>Blend If</code>, <code>Multiply</code> donor-grain layers), <strong>calibrated Poisson&ndash;Gaussian raw sensor noise modeling &amp; synthesis / camera noise approximators</strong> (Foi et al., 2008; SNIC-like tooling), custom raw-noise scripts, or optical re-capture.</td>
           <td>Statistical similarity on tested noise properties rules out crude uniform noise&mdash;not calibrated noise synthesis or re-capture&mdash;and does not erase underlying color-channel, dynamic-range, or Optical Black anomalies.</td>
         </tr>
         <tr>
@@ -248,9 +248,9 @@
           <td>Shows Canon firmware components can be studied and partially emulated off-camera.</td>
         </tr>
         <tr>
-          <td><strong>Calibrated sensor noise</strong></td>
-          <td>SNIC (with published code)</td>
-          <td>Generates shot noise from camera calibration parameters while dark frames supply remaining noise layers.</td>
+          <td><strong>Calibrated Poisson&ndash;Gaussian raw sensor noise modeling &amp; synthesis</strong></td>
+          <td>Foi, Trimeche, Katkovnik &amp; Egiazarian (<em>IEEE TIP</em>, 2008); modern camera noise approximators (SNIC-like tooling, 2025)</td>
+          <td>Establishes practical Poisson&ndash;Gaussian shot-plus-readout raw sensor noise modeling (public since 2008, directly implementable in Python/NumPy, MATLAB, or C with donor dark frames); later SNIC-like camera noise approximators formalize the same calibration-plus-dark-frame pipeline.</td>
         </tr>
         <tr>
           <td><strong>Copied PRNU attacks &amp; detection</strong></td>
