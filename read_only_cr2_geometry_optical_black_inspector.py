@@ -38,6 +38,6 @@ def inspect_cr2(path: str) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("Usage: python inspect_cr2_geometry.py <sample_5d2.CR2>")
+        print("Usage: python read_only_cr2_geometry_optical_black_inspector.py <sample_5d2.CR2>")
         sys.exit(1)
     inspect_cr2(sys.argv[1])

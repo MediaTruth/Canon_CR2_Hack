@@ -53,7 +53,7 @@ cd Fake_CR2 && sha256sum -c SHA256SUMS
 
 - **Cryptographic Hash Ledgers:**
   - [`SHA256SUMS`](SHA256SUMS) — Standard `sha256sum -c` verification manifest for all 19 `.CR2` files.
-  - [`Hashes_Of_Known_CR2_Fakes.csv`](Hashes_Of_Known_CR2_Fakes.csv) — Machine-readable CSV containing multi-algorithm hashes (MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3-224/256/384/512, BLAKE2b, BLAKE2s, CRC32), byte sizes, and UTC timestamps.
+  - [`Hashes_of_Known_CR2_Fakes.csv`](Hashes_of_Known_CR2_Fakes.csv) — Machine-readable CSV containing multi-algorithm hashes (MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3-224/256/384/512, BLAKE2b, BLAKE2s, CRC32), byte sizes, and UTC timestamps.
   - [`Hashes_of_Known_CR2_Fakes.txt`](Hashes_of_Known_CR2_Fakes.txt) — Plain-text multi-algorithm hash ledger.
 - **Forensic `.CR2` Samples (19 files):**
   - `IMG_1827.CR2`, `IMG_1828.CR2`, `IMG_1829.CR2`, `IMG_1830.CR2`, `IMG_1831.CR2`, `IMG_1832.CR2`, `IMG_1833.CR2`, `IMG_1834.CR2`

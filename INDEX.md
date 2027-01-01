@@ -24,7 +24,7 @@
 - [Magic-Lantern-5DMII/](https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII) ([README](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Magic-Lantern-5DMII/README.md)): Archived Magic Lantern `unified` branch source tree (`src/boot-hack.c`, `src/cache_hacks.h`, `src/edmac.c`, `src/raw.c`, `platform/5D2.212/consts.h`) and legacy `.FIR` utilities (`FIR_Tools_Legacy/`).
 
 ## Forensic Reference Samples & Hashes
-- [Fake_CR2/](https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2) ([README](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Fake_CR2/README.md)): 19 known forged Canon EOS 5D Mark II `.CR2` reference samples (`IMG_1827.CR2`–`IMG_1855.CR2`) and cryptographic hash ledgers (`Hashes_Of_Known_CR2_Fakes.csv`, `Hashes_of_Known_CR2_Fakes.txt`).
+- [Fake_CR2/](https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2) ([README](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Fake_CR2/README.md)): 19 known forged Canon EOS 5D Mark II `.CR2` reference samples (`IMG_1827.CR2`–`IMG_1855.CR2`) and cryptographic hash ledgers (`Hashes_of_Known_CR2_Fakes.csv`, `Hashes_of_Known_CR2_Fakes.txt`).
 
 ## Related MediaTruth Research & Repositories
 - [MediaTruth Research Portal](https://mediatruth.github.io/) ([Index](https://mediatruth.github.io/INDEX.md))

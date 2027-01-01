@@ -60,7 +60,7 @@ These instructions ensure physical SDRAM holds the CPU-written buffer bytes befo
 
 * **Generated (UTC):** `2026-12-24T18:24:35Z`
 
-* **Companion Dataset:** `Hashes_Of_Known_CR2_Fakes.csv` (full multi-algorithm table)
+* **Companion Dataset:** `Hashes_of_Known_CR2_Fakes.csv` (full multi-algorithm table)
 
 * **Standard Checksum Manifest:** `Fake_CR2/SHA256SUMS` (`cd Fake_CR2 && sha256sum -c SHA256SUMS`)
 
@@ -124,7 +124,7 @@ Once disputed RAW files face forensic scrutiny, externally controlled cloud link
 | 18 | `IMG_1854.CR2` | 23,671,898 | `2023-12-10T05:50:14Z` | `548d26ad5e7152706b8a7a56f8de1312` | `2641bf31c90409111d6b2f0c9504e15f1c4052b0` | `008cf02db10f326408bf97474502dc3c0c6ed4fa728021834c54d43e3ed792f4` | `04005353` | 
 | 19 | `IMG_1855.CR2` | 23,604,913 | `2023-12-10T05:50:14Z` | `1f9d15884c746fe6edde34d9f74d6731` | `92090728e63006413157af89f4a5924888c89975` | `36d339dfba19b5d9345ab7822e8437a6fc19118594e7fadefe4fa9ca3894eaf7` | `c313c220` | 
 
-### Full Multi-Algorithm Hashes (`Hashes_Of_Known_CR2_Fakes.csv`)
+### Full Multi-Algorithm Hashes (`Hashes_of_Known_CR2_Fakes.csv`)
 
 #### \[1/19\] `IMG_1827.CR2`
 
