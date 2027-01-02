@@ -12,11 +12,30 @@
  *   reads physical SDRAM.
  *
  *
- * Upstream Magic Lantern references (2009-2013):
- *   - src/boot-hack.c        (AUTOEXEC.BIN load at 0x00800000 & DryOS hook)
- *   - src/cache_hacks.h      (CP15 I-Cache locking over read-only ROM0)
- *   - src/edmac.c            (EDMAC channel register read/write helpers)
- *   - platform/5D2.212/consts.h (Canon 5D Mark II Firmware 2.1.2 addresses)
+ * Hardware vs. Firmware Scope Note:
+ *   The DIGIC 4 physical memory map and MMIO register addresses below
+ *   (BootROM, ROM0 base, SDRAM load base, LVDS, EDMAC, ObInteg, JPCORE)
+ *   are fixed silicon hardware addresses shared across Canon EOS 5D Mark II
+ *   firmware versions (1.0.6-2.1.2, including primary hacked firmware 1.1.0
+ *   and final firmware 2.1.2). Firmware-specific DryOS ROM function addresses
+ *   vary by release and are documented in the archived per-version stub and
+ *   constant files below.
+ *
+ * Official upstream Magic Lantern repository:
+ *   https://foss.heptapod.net/magic-lantern/magic-lantern
+ *   (branch/default for legacy 1.0.7/1.1.0/2.0.4/2.0.8 stubs & FIR tools;
+ *    branch/unified for boot-hack.c, cache_hacks.h, edmac.c, 5D2.212)
+ *
+ * Archived mirror in Magic-Lantern-5DMII/ (2009-2013):
+ *   - FIR_Tools_Legacy/stubs-5d2.107.S (Firmware 1.0.7 ROM stubs)
+ *   - FIR_Tools_Legacy/stubs-5d2.110.S (Firmware 1.1.0 ROM stubs — primary hacked FW)
+ *   - FIR_Tools_Legacy/stubs-5d2.204.S (Firmware 2.0.4 ROM stubs)
+ *   - FIR_Tools_Legacy/stubs-5d2.208.S (Firmware 2.0.8 ROM stubs)
+ *   - FIR_Tools_Legacy/bootflags.c, reboot.c, pack-fir.c (Legacy 1.1.0 boot/FIR tools)
+ *   - src/boot-hack.c                  (AUTOEXEC.BIN load at 0x00800000 & DryOS hook)
+ *   - src/cache_hacks.h                (CP15 I-Cache locking over read-only ROM0)
+ *   - src/edmac.c                      (EDMAC channel register read/write helpers)
+ *   - platform/5D2.212/consts.h        (Firmware 2.1.2 constants & addresses)
  */
 
 #include <stdint.h>

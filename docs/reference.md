@@ -14,6 +14,7 @@
 - [COUNTER_FORENSICS_AND_DISINFORMATION.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/COUNTER_FORENSICS_AND_DISINFORMATION.md) ([Web Page](https://mediatruth.github.io/Canon_CR2_Hack/counter-forensics-disinformation.html)): Threat taxonomy of anti-forensic interference, data pollution, AI framing manipulation, circular refutations, and platform suppression, plus a 4-point hash-pinned audit checklist.
 - [OBJECTIVE_FEEDBACK.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/OBJECTIVE_FEEDBACK.md) ([web](https://mediatruth.github.io/Canon_CR2_Hack/objective-feedback.html)): Objective Feedback & Technical Review Standard (`MT-STD-OF-001`) — findings scope (`F-01`–`F-05`), custody anchors, primary citations, and formal submission template.
 - [WHAT_FABRICATORS_GOT_RIGHT.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/WHAT_FABRICATORS_GOT_RIGHT.md) ([web](https://mediatruth.github.io/Canon_CR2_Hack/what-fabricators-got-right.html)): Technical advisory (`MT-ADV-CA-001`) documenting nine surface layers sophisticated `.CR2` fabrications replicate, why self-referenced PRNU and automated forensic dashboards fail against adversarial iteration, and why surface conformity does not prove optical authenticity.
+- [HOW_CR2_INJECTION_WORKS.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/HOW_CR2_INJECTION_WORKS.md) ([web](https://mediatruth.github.io/Canon_CR2_Hack/how-cr2-injection-works.html)): Plain-English visual walkthrough showing step-by-step how a fake `.CR2` photo is built from a video cloud outline and Flickr background plates and saved through a Canon EOS 5D Mark II running Magic Lantern.
 - [SECURITY.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/SECURITY.md): Security policy, MITRE CWE (`CWE-347`, `CWE-1326`, `CWE-353`), CVSS v3.1 (`5.3 Medium`), and coordinated disclosure standard.
 - [CITATION.cff](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/CITATION.cff): Standard Citation File Format metadata (`v1.1.0`) for scholarly citation and Zenodo DOI archiving.
 - [scope_non_weaponization_policy.md](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/scope_non_weaponization_policy.md): Scope boundary separating defensive forensic documentation from non-publication of turnkey forgery payloads.
@@ -21,7 +22,7 @@
 ## Reference Code & Forensic Tools
 - [edmac_hook_reference.c](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/edmac_hook_reference.c): Non-weaponized architectural reference for `RAW_PHOTO_EDMAC` MMIO inspection and ARM946E-S CP15 D-Cache clean/drain before `JPCORE` read.
 - [read_only_cr2_geometry_optical_black_inspector.py](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/read_only_cr2_geometry_optical_black_inspector.py): Read-only Python script inspecting `.CR2` active vs. Optical Black (`OB_left` / `OB_top`) sensor geometry and black-floor calibration.
-- [Magic-Lantern-5DMII/](https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII) ([README](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Magic-Lantern-5DMII/README.md)): Archived Magic Lantern `unified` branch source tree (`src/boot-hack.c`, `src/cache_hacks.h`, `src/edmac.c`, `src/raw.c`, `platform/5D2.212/consts.h`) and legacy `.FIR` utilities (`FIR_Tools_Legacy/`).
+- [Magic-Lantern-5DMII/](https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII) ([README](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Magic-Lantern-5DMII/README.md)): Archived mirror of official upstream [Magic Lantern (`foss.heptapod.net/magic-lantern/magic-lantern`)](https://foss.heptapod.net/magic-lantern/magic-lantern) `unified` branch source tree (`src/boot-hack.c`, `src/cache_hacks.h`, `src/edmac.c`, `src/raw.c`, `FIR_Tools_Legacy/stubs-5d2.110.S` (FW `1.1.0`), `platform/5D2.212/consts.h` (FW `2.1.2`)) and legacy `.FIR` utilities (`FIR_Tools_Legacy/`).
 
 ## Forensic Reference Samples & Hashes
 - [Fake_CR2/](https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2) ([README](https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Fake_CR2/README.md)): 19 known forged Canon EOS 5D Mark II `.CR2` reference samples (`IMG_1827.CR2`–`IMG_1855.CR2`) and cryptographic hash ledgers (`Hashes_of_Known_CR2_Fakes.csv`, `Hashes_of_Known_CR2_Fakes.txt`).
@@ -38,6 +39,8 @@
 
 # Canon EOS 5D Mark II / III: Firmware Execution, EDMAC Hijacking & Post-Sensor `.CR2` Injection
 
+> **New here? Start with the Plain-English Visual Guide (Step by Step with Images):** [**Read the Web Page →**](https://mediatruth.github.io/Canon_CR2_Hack/how-cr2-injection-works.html) · [**Read on GitHub (`HOW_CR2_INJECTION_WORKS.md`)**](HOW_CR2_INJECTION_WORKS.md)
+
 | Advisory Field | Specification |
 | :--- | :--- |
 | **Document ID** | `MT-ADV-CR2-001` |
@@ -47,7 +50,7 @@
 | **CVSS v3.1 Base Vector** | `CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N` — **5.3 (Medium)** *(Physical removable-media vector, Low complexity, High integrity impact, Changed scope affecting downstream `.CR2` verification systems)* |
 | **CVE / CNA Coordination Status** | Unassigned (EOL hardware disclosure; formal vendor/CNA tracking applicable via **Canon Inc. PSIRT (CNA)** / **JPCERT/CC** Root CNA; see [`SECURITY.md`](SECURITY.md)) |
 | **Target Hardware** | Canon EOS 5D Mark II (DIGIC 4 / DryOS, all official firmware versions `1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through `2.1.2`) and related DIGIC architectures |
-| **Archived Source Baseline** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`1,911` files: complete `unified` source tree + `FIR_Tools_Legacy/`) |
+| **Archived Source Baseline** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`1,911` files, archived mirror of official upstream [Magic Lantern on Heptapod](https://foss.heptapod.net/magic-lantern/magic-lantern): `unified` + `default`/`FIR_Tools_Legacy/`) |
 | **Compiled Reference Build** | [`edmac_hook_reference.c`](edmac_hook_reference.c) + [`.github/workflows/build.yml`](.github/workflows/build.yml) (ARM946E-S `gcc-arm-none-eabi` CI verified) |
 | **Archived Forensic Samples** | [`Fake_CR2/`](Fake_CR2/) (`19` forged `.CR2` files; [`Fake_CR2/SHA256SUMS`](Fake_CR2/SHA256SUMS); archive `RAWS aerial skies japan.zip`, `438,296,984` bytes, `2023-12-08T13:17:48Z`, SHA-256 `988128c8c4546506bfa618035c20afa3863042d3ae6034cf3c9e58a95eacb179`) |
 | **Disclosure Boundary** | Operational `AUTOEXEC.BIN` forgery binary and active detection offsets withheld under responsible disclosure ([`scope_non_weaponization_policy.md`](scope_non_weaponization_policy.md)) |
@@ -59,10 +62,10 @@
 This advisory documents an established hardware chain-of-custody vulnerability in Canon DIGIC 4 / DryOS imaging pipelines: **no cryptographic or hardware attestation boundary separates CMOS LVDS sensor readout (`0xC0400000`), physical SDRAM, `ObInteg` (`0xC0F0A000`), and the `JPCORE` lossless JPEG encoder (`0xC0E00000`).** Every execution primitive required to intercept and overwrite raw SDRAM buffers prior to native `.CR2` packaging has operated on physical Canon EOS 5D Mark II hardware in open-source software since 2009–2013.
 
 1. **Established Hardware Primitives (Archived Source Code):**
-   * **Unsigned cold-boot execution (`AUTOEXEC.BIN` at `0x00800000`):** [`Magic-Lantern-5DMII/src/boot-hack.c`](Magic-Lantern-5DMII/src/boot-hack.c) (`RELOCADDR`, `RESTARTSTART`, `ml_reserved_mem`, line 815), [`Magic-Lantern-5DMII/FIR_Tools_Legacy/dissect_fw.c`](Magic-Lantern-5DMII/FIR_Tools_Legacy/dissect_fw.c), [`Magic-Lantern-5DMII/FIR_Tools_Legacy/decrypt-block.c`](Magic-Lantern-5DMII/FIR_Tools_Legacy/decrypt-block.c).
-   * **Read-only Flash ROM hooking (CP15 I-Cache locking over `ROM0` at `0xFF810000`):** [`Magic-Lantern-5DMII/src/cache_hacks.h`](Magic-Lantern-5DMII/src/cache_hacks.h) (`icache_lock()`, `dcache_lock()`, `dcache_unlock()`), [`Magic-Lantern-5DMII/platform/5D2.212/consts.h`](Magic-Lantern-5DMII/platform/5D2.212/consts.h).
-   * **Direct raw SDRAM buffer access (`RAW_PHOTO_EDMAC` at `0xC0F04008`):** [`Magic-Lantern-5DMII/src/edmac.c`](Magic-Lantern-5DMII/src/edmac.c), [`Magic-Lantern-5DMII/src/raw.c`](Magic-Lantern-5DMII/src/raw.c), [`Magic-Lantern-5DMII/modules/dual_iso/dual_iso.c`](Magic-Lantern-5DMII/modules/dual_iso/dual_iso.c), [`edmac_hook_reference.c`](edmac_hook_reference.c).
-   * **Complete archived source tree:** All `1,911` files of the Magic Lantern `unified` branch and `FIR_Tools_Legacy/` utilities are stored directly in [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/).
+   * **Unsigned cold-boot execution (`AUTOEXEC.BIN` at `0x00800000`):** [`Magic-Lantern-5DMII/src/boot-hack.c`](Magic-Lantern-5DMII/src/boot-hack.c) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/boot-hack.c); `RELOCADDR`, `RESTARTSTART`, `ml_reserved_mem`, line 815), [`Magic-Lantern-5DMII/FIR_Tools_Legacy/dissect_fw.c`](Magic-Lantern-5DMII/FIR_Tools_Legacy/dissect_fw.c) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/dissect_fw.c)), [`Magic-Lantern-5DMII/FIR_Tools_Legacy/decrypt-block.c`](Magic-Lantern-5DMII/FIR_Tools_Legacy/decrypt-block.c) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/decrypt-block.c)), [`pack-fir.c`](Magic-Lantern-5DMII/FIR_Tools_Legacy/pack-fir.c) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/pack-fir.c)), and [`fir_tool.py`](https://groups.google.com/g/ml-devel/c/efCBcqAh-uM).
+   * **Read-only Flash ROM hooking (CP15 I-Cache locking over `ROM0` at `0xFF810000`):** [`Magic-Lantern-5DMII/src/cache_hacks.h`](Magic-Lantern-5DMII/src/cache_hacks.h) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/cache_hacks.h); `icache_lock()`, `dcache_lock()`, `dcache_unlock()`), [`Magic-Lantern-5DMII/FIR_Tools_Legacy/stubs-5d2.110.S`](Magic-Lantern-5DMII/FIR_Tools_Legacy/stubs-5d2.110.S) ([upstream FW `1.1.0`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.110.S), plus upstream [`1.0.7`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.107.S)/[`2.0.4`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.204.S)/[`2.0.8`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.208.S) stubs), and [`Magic-Lantern-5DMII/platform/5D2.212/consts.h`](Magic-Lantern-5DMII/platform/5D2.212/consts.h) ([upstream FW `2.1.2`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/platform/5D2.212/consts.h)).
+   * **Direct raw SDRAM buffer access (`RAW_PHOTO_EDMAC` at `0xC0F04008`):** [`Magic-Lantern-5DMII/src/edmac.c`](Magic-Lantern-5DMII/src/edmac.c) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/edmac.c)), [`Magic-Lantern-5DMII/src/raw.c`](Magic-Lantern-5DMII/src/raw.c) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/raw.c)), [`Magic-Lantern-5DMII/modules/dual_iso/dual_iso.c`](Magic-Lantern-5DMII/modules/dual_iso/dual_iso.c) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/modules/dual_iso/dual_iso.c)), [`edmac_hook_reference.c`](edmac_hook_reference.c).
+   * **Complete archived source tree (with independent upstream verification):** All `1,911` files of the Magic Lantern `unified` branch and `FIR_Tools_Legacy/` utilities are archived in [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) and independently verifiable directly at the official upstream [Magic Lantern repository (`foss.heptapod.net/magic-lantern/magic-lantern`)](https://foss.heptapod.net/magic-lantern/magic-lantern).
 2. **Archived Forged `.CR2` Dataset & Immutable Chain of Custody:**
    * `19` full-resolution Canon EOS 5D Mark II `.CR2` files (`IMG_1827.CR2`–`IMG_1834.CR2`, `IMG_1837.CR2`, `IMG_1839.CR2`, `IMG_1840.CR2`–`IMG_1845.CR2`, `IMG_1853.CR2`–`IMG_1855.CR2`; `22.8–24.7 MB` each) are archived in [`Fake_CR2/`](Fake_CR2/) with multi-algorithm hashes in [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files), [`Fake_CR2/Hashes_of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_of_Known_CR2_Fakes.csv), and [`Fake_CR2/SHA256SUMS`](Fake_CR2/SHA256SUMS).
    * **External source lock:** Originally distributed via `https://drive.google.com/file/d/1JT0KOI1yJEtZVzdQtVBHWzyKujFDlBrb/view` (`RAWS aerial skies japan.zip`, `438,296,984` bytes, Drive server `Last-Modified` `2023-12-08T13:17:48Z`, archive SHA-256 `988128c8c4546506bfa618035c20afa3863042d3ae6034cf3c9e58a95eacb179`, verified unchanged `2026-12-29T18:42:46Z`). Preserving this baseline detects silent Drive version swaps, re-zipping, selective omission, or post-hoc alteration claims.
@@ -124,6 +127,8 @@ The documented hardware attack surface and archived forensic records in this rep
 ---
 
 ## Repository Structure
+
+- [`HOW_CR2_INJECTION_WORKS.md`](HOW_CR2_INJECTION_WORKS.md) — Plain-English visual guide.
 
 - [`WHAT_FABRICATORS_GOT_RIGHT.md`](WHAT_FABRICATORS_GOT_RIGHT.md) (`MT-ADV-CA-001`)
 - [`SECURITY.md`](SECURITY.md)
@@ -491,9 +496,9 @@ Any technical review or challenge must identify which specific finding below is 
 
 | Finding ID | Documented Finding | Archived Reference & Custody Anchor | Primary Citations |
 | :--- | :--- | :--- | :--- |
-| **F-01** | **Unsigned Cold-Boot Execution (`AUTOEXEC.BIN`)** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`1,911` archived files, all official Canon EOS 5D Mark II firmware versions `1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through `2.1.2`) | Upstream Magic Lantern project (Trammell Hudson / Magic Lantern developers; URLs archived in [`Magic-Lantern-5DMII/README.md`](Magic-Lantern-5DMII/README.md)) |
-| **F-02** | **Runtime Hooking Without Flash Modification** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`unified` source baseline) | Upstream Magic Lantern `unified` branch |
-| **F-03** | **Raw Buffer Access Prior to Native `.CR2` Encoding** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/); [`edmac_hook_reference.c`](edmac_hook_reference.c); [`.github/workflows/build.yml`](.github/workflows/build.yml) | CI-verified reference build ([`Evidence.md`](Evidence.md)); Magic Lantern `unified` branch |
+| **F-01** | **Unsigned Cold-Boot Execution (`AUTOEXEC.BIN`)** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`1,911` archived files, all official Canon EOS 5D Mark II firmware versions `1.0.6`–`2.1.2`, including primary hacked firmware `1.1.0` through `2.1.2`) | Official upstream [Magic Lantern repository](https://foss.heptapod.net/magic-lantern/magic-lantern) ([`src/boot-hack.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/boot-hack.c), [`stubs-5d2.110.S`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.110.S), [`dissect_fw.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/dissect_fw.c), [`decrypt-block.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/decrypt-block.c), [`pack-fir.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/pack-fir.c), [`fir_tool.py`](https://groups.google.com/g/ml-devel/c/efCBcqAh-uM); Trammell Hudson / Magic Lantern developers) |
+| **F-02** | **Runtime Hooking Without Flash Modification** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`unified` source baseline) | Official upstream Magic Lantern [`src/cache_hacks.h`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/cache_hacks.h), [`stubs-5d2.110.S`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.110.S) & [`platform/5D2.212/consts.h`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/platform/5D2.212/consts.h) |
+| **F-03** | **Raw Buffer Access Prior to Native `.CR2` Encoding** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/); [`edmac_hook_reference.c`](edmac_hook_reference.c); [`.github/workflows/build.yml`](.github/workflows/build.yml) | CI-verified reference build ([`Evidence.md`](Evidence.md)); official upstream Magic Lantern [`src/edmac.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/edmac.c), [`src/raw.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/raw.c), [`dual_iso.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/modules/dual_iso/dual_iso.c) |
 | **F-04** | **Archived Forged `.CR2` Dataset & Immutable External Chain of Custody** | [`Fake_CR2/`](Fake_CR2/) (`19` `.CR2` files, [`Fake_CR2/SHA256SUMS`](Fake_CR2/SHA256SUMS)); source archive `RAWS aerial skies japan.zip` (`438,296,984` bytes, `2023-12-08T13:17:48Z`, SHA-256 `988128c8c4546506bfa618035c20afa3863042d3ae6034cf3c9e58a95eacb179`) | [`Evidence.md`](Evidence.md#5-cryptographic-hashes-of-known-fake-cr2-files); multi-domain convergence ([`MT-ADV-CR2-001`](Readme.md#findings-to-conclusion-map-hierarchical-order-of-evidentiary-weight)); supporting public studies ([Multi-Domain Analysis](https://medium.com/@Fastlane90/forensic-analysis-multiple-scientific-proofs-of-insertion-fraud-in-jonas-images-ae7d6a068173), [cr2-fraud](https://mediatruth.github.io/cr2-fraud/), [synthetic-deadzone-proof](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html)) |
 | **F-05** | **Absence of Hardware Chain of Custody & Counter-Forensic Threat Model** | [`Readme.md`](Readme.md); [`COUNTER_FORENSICS_AND_DISINFORMATION.md`](COUNTER_FORENSICS_AND_DISINFORMATION.md); [`scope_non_weaponization_policy.md`](scope_non_weaponization_policy.md) | [`MT-ADV-CR2-001`](Readme.md); [`MT-ADV-CF-001`](COUNTER_FORENSICS_AND_DISINFORMATION.md) |
 
@@ -606,9 +611,9 @@ This matrix separates **proven hardware capabilities** (working in open-source c
 
 | Pipeline Stage | Hardware Status | Public Open-Source Reference | Gap to External `.CR2` Injection |
 | :--- | :--- | :--- | :--- |
-| **1. Unsigned Code Execution (`AUTOEXEC.BIN`)** | **Proven on Hardware (2009–present)** | Trammell Hudson (`.fir` decryption / `fir_tool.py`); Magic Lantern `src/boot-hack.c` | None. Executes arbitrary ARMv5TE code at `0x00800000` on every cold boot. |
-| **2. Read-Only ROM Hooking (CP15 I-Cache Locking)** | **Proven on Hardware (2009–present)** | Magic Lantern `src/cache_hacks.h` / `platform/5D2.212/consts.h` (`ROM0` at `0xFF810000`) | None. Redirects DryOS task execution to volatile SDRAM with zero Flash ROM edits. |
-| **3. Raw SDRAM Buffer Access (`EDMAC`)** | **Proven on Hardware (2013–present)** | Magic Lantern `src/edmac.c`, `src/raw.c` (`RAW_PHOTO_EDMAC` at `0xC0F04008`) | None. Magic Lantern already reads and modifies raw buffers in SDRAM (Dual ISO, RAW video, Silent Pictures) before encoding. |
+| **1. Unsigned Code Execution (`AUTOEXEC.BIN`)** | **Proven on Hardware (2009–present)** | Trammell Hudson (`.fir` decryption / [`fir_tool.py`](https://groups.google.com/g/ml-devel/c/efCBcqAh-uM)); Magic Lantern [`src/boot-hack.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/boot-hack.c), [`dissect_fw.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/dissect_fw.c), [`decrypt-block.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/decrypt-block.c) | None. Executes arbitrary ARMv5TE code at `0x00800000` on every cold boot. |
+| **2. Read-Only ROM Hooking (CP15 I-Cache Locking)** | **Proven on Hardware (2009–present)** | Magic Lantern [`src/cache_hacks.h`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/cache_hacks.h) / [`stubs-5d2.110.S`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.110.S) (FW `1.1.0`) & [`platform/5D2.212/consts.h`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/platform/5D2.212/consts.h) (FW `2.1.2`) (`ROM0` at `0xFF810000`) | None. Redirects DryOS task execution to volatile SDRAM with zero Flash ROM edits. |
+| **3. Raw SDRAM Buffer Access (`EDMAC`)** | **Proven on Hardware (2013–present)** | Magic Lantern [`src/edmac.c`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/edmac.c), `src/raw.c` (`RAW_PHOTO_EDMAC` at `0xC0F04008`) | None. Magic Lantern already reads and modifies raw buffers in SDRAM (Dual ISO, RAW video, Silent Pictures) before encoding. |
 | **4. External Buffer Overwrite & `JPCORE` Packaging** | **Proven Primitive (No Public Turnkey App)** | DIGIC 4 hardware pipeline: `ObInteg` (`0xC0F0A000`) → `JPCORE` (`0xC0E00000`) | Private payload only: task-level sync + exact 14-bit bit-packed `FAKE_RAW.BIN` write + CP15 D-Cache drain. **No new exploit required.** |
 
 ## Empirical Forged `.CR2` Artifacts & Companion Validation
@@ -617,7 +622,7 @@ Omitting a push-button on-camera `AUTOEXEC.BIN` forgery binary does **not** mean
 
 | Verification Artifact | Location | What It Independently Demonstrates |
 | :--- | :--- | :--- |
-| **Complete Magic Lantern Source Tree (1,911 Files)** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (`unified` branch + `FIR_Tools_Legacy/`) | Complete, inspectable C/ARM assembly source code for every on-camera execution primitive (`boot-hack.c`, `cache_hacks.h`, `edmac.c`, `raw.c`, `dual_iso.c`, `platform/5D2.212/consts.h`, `dissect_fw.c`, `decrypt-block.c`) archived directly in this repository. |
+| **Complete Magic Lantern Source Tree (1,911 Files)** | [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) (mirror of official [upstream Magic Lantern repo](https://foss.heptapod.net/magic-lantern/magic-lantern): `unified` + `default`/`FIR_Tools_Legacy/`) | Complete, inspectable C/ARM assembly source code for every on-camera execution primitive (`boot-hack.c`, `cache_hacks.h`, `edmac.c`, `raw.c`, `dual_iso.c`, `FIR_Tools_Legacy/stubs-5d2.110.S` (FW `1.1.0` & legacy stubs), `platform/5D2.212/consts.h` (FW `2.1.2`), `dissect_fw.c`, `decrypt-block.c`) archived directly in this repository. |
 | **19 Archived Forged `.CR2` Samples** | [`Fake_CR2/`](Fake_CR2/) (`IMG_1827.CR2`–`IMG_1855.CR2`) + [`Evidence.md`](Evidence.md) hashes | Actual full-resolution forged Canon EOS 5D Mark II `.CR2` files available for direct download and independent verification via `ExifTool`, `RawDigger`, `dcraw`, and [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py). |
 | **Separate Off-Camera Container Research** | [`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor) | Distinct off-camera `.CR2` container workflow documented separately; per-file creation mechanisms for the 19 archived `Fake_CR2/` samples are not publicly attributed. |
 | **Multi-Domain Non-Authenticity & Supporting Case Studies** | [`Readme.md`](Readme.md#findings-to-conclusion-map-hierarchical-order-of-evidentiary-weight), [Multi-Domain Analysis (Medium)](https://medium.com/@Fastlane90/forensic-analysis-multiple-scientific-proofs-of-insertion-fraud-in-jonas-images-ae7d6a068173), [`cr2-fraud`](https://mediatruth.github.io/cr2-fraud/), [`synthetic-deadzone-proof`](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html) | Converging anomalies across raw sensor data, 14-bit histograms (incl. bright `EV ~15` large dead zones as secondary context), RGB channels, Optical Black, internal EXIF/metadata, and scene physics; primary byte-level dossiers reserved for vetted audit. |
@@ -639,7 +644,7 @@ This repository is a **defensive security and media-forensics briefing**.
 
 ## What *Is* Included for Independent Forensic Verification
 * **Complete Magic Lantern 5D Mark II Source Code (1,911 Files):** The entire Magic Lantern `unified` source tree and `FIR_Tools_Legacy/` firmware utilities are archived directly in [`Magic-Lantern-5DMII/`](Magic-Lantern-5DMII/) for independent code review.
-* **19 Completed Forged `.CR2` Samples:** Full-resolution forged Canon EOS 5D Mark II `.CR2` files (`IMG_1827.CR2`–`IMG_1855.CR2`) are archived directly in [`Fake_CR2/`](Fake_CR2/) together with multi-algorithm cryptographic hashes in [`Evidence.md`](Evidence.md) and [`Fake_CR2/Hashes_of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_of_Known_CR2_Fakes.csv) so any reviewer can verify them independently.
+* **19 Completed Forged `.CR2` Samples:** Full-resolution forged Canon EOS 5D Mark II `.CR2` files (`IMG_1827.CR2`–`IMG_1855.CR2`) are archived directly in [`Fake_CR2/`](Fake_CR2/) together with multi-algorithm cryptographic hashes in [`Evidence.md`](Evidence.md) and [`Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv`](Fake_CR2/Hashes_Of_Known_CR2_Fakes.csv) so any reviewer can verify them independently.
 * **Multi-Domain Convergence, Working Off-Camera Proofs & Supporting Studies:** Non-authenticity of the archived `.CR2` samples is established by converging anomalies across raw sensor data, 14-bit histograms, RGB channels, Optical Black, internal EXIF/metadata, and scene physics ([`Readme.md`](Readme.md#findings-to-conclusion-map-hierarchical-order-of-evidentiary-weight)); full byte-level harnesses remain restricted to prevent adversarial patching. Supporting public case studies—including [Multi-Domain Insertion Analysis (Medium)](https://medium.com/@Fastlane90/forensic-analysis-multiple-scientific-proofs-of-insertion-fraud-in-jonas-images-ae7d6a068173), [`mediatruth.github.io/cr2-fraud/`](https://mediatruth.github.io/cr2-fraud/), and [`mediatruth.github.io/articles/synthetic-deadzone-proof.html`](https://mediatruth.github.io/articles/synthetic-deadzone-proof.html) (secondary supporting indicator under bright `EV ~15` CMOS physics)—provide public context rather than the sole evidentiary basis. Separate out-of-camera `.CR2` creation is demonstrated via [`CR2Editor.web.app`](https://cr2editor.web.app) ([`MediaTruth/CR2-Editor`](https://github.com/MediaTruth/CR2-Editor)) and the Magic Lantern QEMU emulator ([`contrib/qemu/`](Magic-Lantern-5DMII/contrib/qemu/), [upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/tree/branch/qemu/contrib/qemu)). Zero persistent camera-body modifications after removing the CF card and zero plaintext editor/ASCII strings—which is why naive string and EXIF checks fail and independent deep-level forensic verification is required.
 * **Read-Only Verification Script:** [`read_only_cr2_geometry_optical_black_inspector.py`](read_only_cr2_geometry_optical_black_inspector.py) enables direct inspection of active vs. Optical Black (`OB_left` / `OB_top`) geometry on any `.CR2` file.
 
@@ -662,9 +667,9 @@ Every primitive required for post-sensor SDRAM interception already exists in pu
 | ----- | ----- | ----- | 
 | **Cold-boot unsigned execution** | `Magic-Lantern-5DMII/src/boot-hack.c` (`RELOCADDR`, `RESTARTSTART`, `ml_reserved_mem`, line 815) | Loads and relocates `AUTOEXEC.BIN` from CF root into reserved SDRAM (`0x00800000`) via `FROMUTIL` (`0xFFFF0000`) and NVRAM `BOOTDISK` flag | 
 | **ROM0 I-Cache locking hooks** | `Magic-Lantern-5DMII/src/cache_hacks.h` (`icache_lock()`, `dcache_lock()`, `dcache_unlock()`, lines 314–459) | Locks patched ARMv5TE branch lines in CP15 I-Cache over read-only Flash ROM (`0xFF810000`) | 
-| **Raw EDMAC register access** | `src/edmac.c` | Reads/writes DIGIC 4 EDMAC channel registers (`0xC0F04000`–`0xC0F04F00`, including `RAW_PHOTO_EDMAC` at `0xC0F04008`) | 
+| **Raw EDMAC register access** | [`src/edmac.c`](Magic-Lantern-5DMII/src/edmac.c) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/edmac.c)) | Reads/writes DIGIC 4 EDMAC channel registers (`0xC0F04000`–`0xC0F04F00`, including `RAW_PHOTO_EDMAC` at `0xC0F04008`) | 
 | **Direct raw buffer modification** | `src/raw.c` & `modules/dual_iso/dual_iso.c` | Modifies 14-bit raw sensor buffers in SDRAM prior to file output | 
-| **Firmware 2.1.2 address map** | `platform/5D2.212/consts.h` | Standardized hardware register and task offsets for Canon FW `2.1.2` (`5D200212.FIR`) | 
+| **Firmware 1.0.7–2.1.2 address maps (incl. 1.1.0 & 2.1.2)** | [`FIR_Tools_Legacy/stubs-5d2.110.S`](Magic-Lantern-5DMII/FIR_Tools_Legacy/stubs-5d2.110.S) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.110.S)), [`stubs-5d2.107.S`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.107.S)/[`.204.S`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.204.S)/[`.208.S`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.208.S) & [`platform/5D2.212/consts.h`](Magic-Lantern-5DMII/platform/5D2.212/consts.h) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/platform/5D2.212/consts.h)) | Per-firmware ROM stubs and hardware register/task offsets across Canon FW `1.0.7`, primary hacked FW `1.1.0` (`5D200110.FIR`), `2.0.4`, `2.0.8`, and final FW `2.1.2` (`5D200212.FIR`) | 
 
 ## 2. Compiled ARM946E-S Object Verification
 
@@ -763,10 +768,10 @@ Magic Lantern runs as an independent ARMv5TE program loaded from the CompactFlas
    Legacy `.FIR` reverse-engineering utilities (`dissect_fw.c`, `decrypt-block.c`, `pack-fir.c`, and `fir_tool.py`) enabled unpacking Canon firmware updates and packing valid `.FIR` installers to set the camera's NVRAM `BOOTDISK` flag. Once enabled, [`src/boot-hack.c`](src/boot-hack.c) boots arbitrary unsigned ARMv5TE code (`AUTOEXEC.BIN`) into SDRAM at `0x00800000` on every cold start.
 
 2. **Read-Only ROM Hooking (`CP15` I-Cache Locking)**  
-   Using [`src/cache_hacks.h`](src/cache_hacks.h) and model-specific addresses in [`platform/5D2.212/consts.h`](platform/5D2.212/consts.h), execution over read-only Flash `ROM0` (`0xFF810000`) can be redirected into volatile SDRAM hooks without modifying persistent firmware ROM.
+   Using [`src/cache_hacks.h`](src/cache_hacks.h) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/cache_hacks.h)) and per-firmware addresses in [`FIR_Tools_Legacy/stubs-5d2.110.S`](FIR_Tools_Legacy/stubs-5d2.110.S) ([upstream FW `1.1.0`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.110.S), plus upstream [`1.0.7`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.107.S)/[`2.0.4`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.204.S)/[`2.0.8`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.208.S) stubs) and [`platform/5D2.212/consts.h`](platform/5D2.212/consts.h) ([upstream FW `2.1.2`](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/platform/5D2.212/consts.h)), execution over read-only Flash `ROM0` (`0xFF810000`) can be redirected into volatile SDRAM hooks without modifying persistent firmware ROM.
 
 3. **Raw SDRAM Buffer Interception (`EDMAC`)**  
-   [`src/edmac.c`](src/edmac.c) and [`src/raw.c`](src/raw.c) provide direct read/write access to the raw capture buffers managed by `RAW_PHOTO_EDMAC` (`0xC0F04008`), allowing code running in DryOS task context to inspect or replace the 14-bit raw Bayer frame stored in physical SDRAM after CMOS LVDS (`0xC0400000`) readout.
+   [`src/edmac.c`](src/edmac.c) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/edmac.c)) and [`src/raw.c`](src/raw.c) ([upstream](https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/raw.c)) provide direct read/write access to the raw capture buffers managed by `RAW_PHOTO_EDMAC` (`0xC0F04008`), allowing code running in DryOS task context to inspect or replace the 14-bit raw Bayer frame stored in physical SDRAM after CMOS LVDS (`0xC0400000`) readout.
 
 4. **Native `JPCORE` Packaging into a Structurally Valid `.CR2`**  
    No hardware boundary or cryptographic signature protects SDRAM between `RAW_PHOTO_EDMAC` completion, `ObInteg` (`0xC0F0A000`), and the `JPCORE` lossless JPEG encoder (`0xC0E00000`). When an external 14-bit Bayer payload is written into the raw SDRAM buffer and flushed via an ARM946E-S CP15 D-Cache clean and write-buffer drain, Canon's own `JPCORE` ASIC and DryOS writer package the fabricated image into a `.CR2` container with authentic camera MakerNotes, SOF3 lossless JPEG compression, and matching embedded previews.
@@ -852,3 +857,93 @@ cd Fake_CR2 && sha256sum -c SHA256SUMS
 - [Empirical Evidence & Hash Verification (`../Evidence.md`)](../Evidence.md)
 - [Read-Only CR2 Geometry & Optical Black Inspector (`../read_only_cr2_geometry_optical_black_inspector.py`)](../read_only_cr2_geometry_optical_black_inspector.py)
 - [Scope & Non-Weaponization Policy (`../scope_non_weaponization_policy.md`)](../scope_non_weaponization_policy.md)
+
+---
+
+# How a Fake "Original Camera RAW" Photo Is Built — Step by Step
+
+*Why a Canon `.CR2` file that opens cleanly in Lightroom, carries real camera settings, and matches clouds from a video still does not prove a real photograph was ever taken.*
+
+Most people assume a camera **RAW file** (like Canon's `.CR2`) is tamper-proof. If it lists genuine camera settings, shows matching preview thumbnails, and has no `"Photoshop"` tag anywhere, it feels like open-and-shut proof that light from that scene entered the camera lens.
+
+It isn't. A convincing `.CR2` photo can be built completely backward on a computer—starting from an existing video and public photos online—and then saved through a real Canon camera so the file looks completely authentic on the surface.
+
+![Four-panel visual summary showing Photoshop creation, handoff, custom firmware injection into a Canon camera, and resulting .CR2 file](docs/images/cr2-injection-workflow-overview.jpg)
+*The whole trick in four panels: build the image on a computer, pass it onto a memory card, slip it into a real camera running custom software, and let the camera save a normal-looking `.CR2` file.*
+
+---
+
+## Step 1: Start With the Video & Pull Out the Cloud Shapes
+
+The process does not begin on an airplane—it begins with the video you want the fake photo to "match." You take the cloud shapes directly from the video frame and trace their outlines so the finished photo will line up with the footage later.
+
+![Side-by-side illustration showing cloud outlines traced on the source video frame and snipped onto a transparent Photoshop canvas](docs/images/source-video-cloud-snip.jpg)
+*Left: bright cloud shapes traced directly on the source video frame. Right: the snipped cloud cutouts lifted onto a transparent canvas, ready to be sculpted and blended in Photoshop.*
+
+---
+
+## Step 2: How the Clouds Blend Seamlessly (Real Textures & Luminosity Blending)
+
+In Photoshop, the snipped cloud shapes are filled with **real photographic cloud textures** (or 3D volumetric cloud renders in tools like Blender) and mixed with surrounding real clouds using **feathered layer masks** (soft edges that fade gradually over dozens of pixels) and **split `Blend If` luminosity sliders** (which keep bright cloud centers solid while letting wispy outer edges melt smoothly into the sky). Because every transition fades smoothly by brightness, the sculpted clouds merge seamlessly with the surrounding clouds and sky.
+
+---
+
+## Step 3: Layer Onto Real Flickr Background Photos & Seal the Image With Layered Noise
+
+Next, real aerial photos of Mount Fuji, blue skies, and horizons are gathered from public collections—like [this public Flickr Mount Fuji set](https://www.flickr.com/photos/hyougushi/6909908039/in/faves-78154589@N06/). The blended cloud layer is placed on top using **luminosity-proportional blending** (`Blend If` / luminosity masks), color-matched to the haze with Curves, and finished with subtle sky light wrap.
+
+To bind every layer into a single photographic texture, multiple layers of **luminosity-proportional camera noise** are stacked over the composite—first matching the grain of each cloud layer to the Flickr background (via neutral 50% gray `Overlay` / `Soft Light` grain layers controlled by luminosity masks and lightly softened to mimic sensor grain), followed by a **final unified full-frame noise pass** across the entire uncompressed image. That final noise layer seals every transition into one continuous grain field before the image goes to the camera.
+
+| Flickr Reference Plate 1 | Flickr Reference Plate 2 |
+| :---: | :---: |
+| ![Public Flickr aerial photograph of Mount Fuji over an airplane wing](docs/images/flickr-fuji-plate-1.jpg) | ![Wide aerial photograph of Mount Fuji and surrounding cloud deck from an airplane wing](docs/images/flickr-fuji-plate-2.jpg) |
+
+*Public aerial Mount Fuji photos from the [Flickr reference set](https://www.flickr.com/photos/hyougushi/6909908039/in/faves-78154589@N06/).*
+
+---
+
+## Step 4: Save the Fake Through a Real Canon 5D Mark II Running Magic Lantern
+
+Now comes the step that fools casual inspections. On a **Canon EOS 5D Mark II** (across all official firmware versions, including the primary hacked version `1.1.0` through `2.1.2`), free software called [Magic Lantern](https://foss.heptapod.net/magic-lantern/magic-lantern) ([archived mirror](Magic-Lantern-5DMII/)) can run temporarily straight off a memory card—without permanently changing the camera.
+
+The finished computer images are formatted to match the camera and copied onto the memory card. Each time the shutter button is pressed, the custom software swaps out what the camera just saw with the next staged fake right before the camera saves. Canon's own untouched hardware then packs it into a normal `.CR2` file with real lens settings, timestamps, and preview thumbnails—and zero `"Photoshop"` tag anywhere. One power-on can produce an entire sequence of fake photos, and removing the memory card leaves the camera completely clean.
+
+![Five-step diagram showing Canon 5D Mark II, Magic Lantern, Photoshop composite, memory injection, and .CR2 output](docs/images/cr2-injection-pipeline-diagram.jpg)
+*How the camera turns the computer-made composite into a normal-looking Canon `.CR2` file.*
+
+*Peer-reviewed forensic research—including Baracchi et al., [Camera Obscura: Exploiting in-camera processing for image counter forensics](https://doi.org/10.1016/j.fsidi.2021.301213) (*Forensic Science International: Digital Investigation*, 2021)—independently demonstrated using Magic Lantern to swap edited images inside a Canon camera so native camera hardware saves them with genuine-looking metadata and previews. Even without a physical camera, working computer tools like [`CR2Editor.web.app`](https://cr2editor.web.app) can also pack edited Photoshop images directly into valid Canon `.CR2` files.*
+
+---
+
+## Step 5: The Result — A "Real-Looking" `.CR2` That Never Happened
+
+What comes out looks indistinguishable to the naked eye from a genuine photograph shot out of an airplane window—and opens normally in Lightroom, Photoshop, and Canon software—even though light from that scene never passed through the lens.
+
+![Finished fabricated aerial sky, clouds, and mountain .CR2 photo](docs/images/cr2-sample-aerial-clouds.jpg)
+*The finished look: realistic clouds, Mount Fuji in the haze, and a structurally valid Canon `.CR2` file—assembled without photographing the scene.*
+
+---
+
+## So How Do Experts Still Catch It?
+
+A crisp counterfeit bill can pass a quick glance, yet still fail a real inspection. Real sunlight hitting a real camera sensor leaves subtle physical fingerprints across the file that computer-made pictures struggle to fake all at once:
+
+* **Hidden sensor edges & raw light data:** The invisible borders of the sensor and the raw brightness patterns do not match real daylight hitting a Canon 5D Mark II sensor (see [*Forensic Authentication of RAW Imagery Using Optical Black and CMOS Sensor Noise Analysis*](https://zenodo.org/records/18460983), Zenodo).
+* **Color layers (Red, Green, Blue):** Looking beneath the surface image reveals color-channel behavior that does not match a genuine outdoor capture.
+* **Hidden file details:** Underneath the clean surface camera settings, deeper internal details show mismatches that do not occur in an untouched series of real photos.
+* **Real-world flight & scene physics:** Comparing Mount Fuji and the surrounding clouds across sequential photos reveals perspective and speed mismatches that contradict a real flight.
+
+> **The Takeaway:** A valid Canon `.CR2` file, clean camera settings, and clouds that match a video only prove the file was built and packaged carefully—**never** that the photograph is real.
+
+---
+
+## Explore the Full Evidence & Source Files
+
+* [*Forensic Authentication of RAW Imagery Using Optical Black and CMOS Sensor Noise Analysis* (Zenodo, DOI: `10.5281/zenodo.18460983`)](https://zenodo.org/records/18460983)
+* [Peer-Reviewed Precedent: *Camera Obscura* (Baracchi et al., 2021, *Forensic Science International: Digital Investigation*)](https://doi.org/10.1016/j.fsidi.2021.301213)
+* [MediaTruth Repository Archive (Zenodo DOI: `10.5281/zenodo.25782893`)](https://doi.org/10.5281/zenodo.25782893)
+* [Full Technical Report & Evidence Map (`Readme.md`)](Readme.md)
+* [Why Sophisticated Fakes Pass Surface Checks (`WHAT_FABRICATORS_GOT_RIGHT.md`)](WHAT_FABRICATORS_GOT_RIGHT.md)
+* [Official Upstream Magic Lantern Repository (Heptapod)](https://foss.heptapod.net/magic-lantern/magic-lantern) · [Archived Copy in This Repo (1,911 files)](Magic-Lantern-5DMII/)
+* [Archived Sample `.CR2` Files & Verification Hashes](Fake_CR2/)
+* [Independent Review & Feedback Standard (`OBJECTIVE_FEEDBACK.md`)](OBJECTIVE_FEEDBACK.md)

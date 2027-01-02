@@ -104,6 +104,7 @@
     <nav>
       <a href="https://github.com/MediaTruth/Canon_CR2_Hack">GitHub Repo</a>
       <a href="counter-forensics-disinformation.html">Threat Model</a>
+      <a href="how-cr2-injection-works.html">Visual Guide</a>
       <a href="what-fabricators-got-right.html">Surface Conformity</a>
       <a href="objective-feedback.html">Objective Feedback</a>
       <a href="INDEX.md">Index</a>
@@ -115,6 +116,14 @@
     <span class="meta-tag">TECHNICAL ADVISORY &middot; MT-ADV-CR2-001</span>
     <h1>Canon EOS 5D Mark II / III: Firmware Execution, EDMAC Hijacking &amp; Post-Sensor <code>.CR2</code> Injection</h1>
 
+    <div style="background:#101a28; border:1px solid #2d4d75; border-left:4px solid #6cb6ff; border-radius:6px; padding:1.15rem 1.35rem; margin:1.25rem 0 1.65rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <div style="max-width:620px;">
+        <div style="font-size:0.78rem; font-weight:700; letter-spacing:0.05em; color:#9ecbff; text-transform:uppercase; margin-bottom:0.25rem;">Start Here: Plain-English Visual Guide</div>
+        <div style="color:#e6edf3; font-size:0.98rem;">How a Fake &ldquo;Original Camera RAW&rdquo; Photo Is Built &mdash; Step by Step (with Images, Flickr Plates &amp; Canon 5D Mark II / Magic Lantern Walkthrough)</div>
+      </div>
+      <a href="how-cr2-injection-works.html" style="display:inline-block; background:#1f6feb; color:#fff; font-weight:600; text-decoration:none; padding:0.65rem 1.15rem; border-radius:5px; white-space:nowrap;">Read Visual Guide &rarr;</a>
+    </div>
+
     <table>
       <tbody>
         <tr><th style="width:28%;">Archival DOI (Zenodo / CERN)</th><td><a href="https://doi.org/10.5281/zenodo.25782893"><code>10.5281/zenodo.25782893</code></a> (all versions) &middot; <code>v1.1.0</code>: <a href="https://doi.org/10.5281/zenodo.25782894"><code>10.5281/zenodo.25782894</code></a></td></tr>
@@ -122,7 +131,7 @@
         <tr><th>MITRE CWE Classification</th><td><a href="https://cwe.mitre.org/data/definitions/347.html"><code>CWE-347</code></a> (Improper Verification of Cryptographic Signature), <a href="https://cwe.mitre.org/data/definitions/1326.html"><code>CWE-1326</code></a> (Missing Immutable Root of Trust in Hardware), <a href="https://cwe.mitre.org/data/definitions/353.html"><code>CWE-353</code></a> (Missing Support for Integrity Check)</td></tr>
         <tr><th>CVSS v3.1 Base Vector</th><td><code>CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:N</code> &mdash; <strong>5.3 (Medium)</strong></td></tr>
         <tr><th>CVE / CNA Coordination</th><td>Unassigned (EOL hardware disclosure; vendor/CNA coordination via Canon Inc. PSIRT / JPCERT/CC; see <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/SECURITY.md"><code>SECURITY.md</code></a>)</td></tr>
-        <tr><th>Archived Source Tree</th><td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><code>Magic-Lantern-5DMII/</code></a> (<code>1,911</code> files: complete <code>unified</code> source tree + <code>FIR_Tools_Legacy/</code>)</td></tr>
+        <tr><th>Archived Source Tree</th><td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><code>Magic-Lantern-5DMII/</code></a> (<code>1,911</code> files, archived mirror of official upstream <a href="https://foss.heptapod.net/magic-lantern/magic-lantern">Magic Lantern on Heptapod</a>)</td></tr>
         <tr><th>Compiled Reference</th><td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/edmac_hook_reference.c"><code>edmac_hook_reference.c</code></a> (verified via ARM946E-S <code>gcc-arm-none-eabi</code> GitHub Actions CI)</td></tr>
         <tr><th>Hash-Pinned Dataset</th><td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2"><code>Fake_CR2/</code></a> (<code>19</code> forged <code>.CR2</code> samples; <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Fake_CR2/SHA256SUMS"><code>SHA256SUMS</code></a>; archive SHA-256 <code>988128c8...</code>, <code>438,296,984</code> bytes, <code>2023-12-08T13:17:48Z</code>)</td></tr>
         <tr><th>Disclosure Boundary</th><td>Operational <code>AUTOEXEC.BIN</code> forgery binary and active detection internals withheld under <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/scope_non_weaponization_policy.md">responsible disclosure</a>; per-file creation-path attribution is intentionally withheld from public disclosure (not because in-camera and off-camera paths are forensically indistinguishable, but to prevent adversaries from mapping or patching active detection criteria) and is reserved for vetted forensic laboratories, journalists, and law enforcement.</td></tr>
@@ -142,17 +151,17 @@
         <tr>
           <td><strong>1. Unsigned Execution (<code>AUTOEXEC.BIN</code>)</strong></td>
           <td><code>0xFFFF0000</code> (BootROM) &rarr; <code>0x00800000</code> (SDRAM)</td>
-          <td><code>Magic-Lantern-5DMII/src/boot-hack.c</code> (<code>RELOCADDR</code>, <code>RESTARTSTART</code>, <code>ml_reserved_mem</code>), <code>FIR_Tools_Legacy/</code></td>
+          <td><a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/boot-hack.c"><code>src/boot-hack.c</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/dissect_fw.c"><code>dissect_fw.c</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/decrypt-block.c"><code>decrypt-block.c</code></a> (upstream &amp; archived in <code>Magic-Lantern-5DMII/</code>)</td>
         </tr>
         <tr>
           <td><strong>2. Read-Only ROM Hooking</strong></td>
           <td><code>0xFF810000</code> (<code>ROM0</code>, CP15 I-Cache locking)</td>
-          <td><code>Magic-Lantern-5DMII/src/cache_hacks.h</code> (<code>icache_lock</code>, <code>dcache_lock</code>), <code>platform/5D2.212/consts.h</code></td>
+          <td><a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/cache_hacks.h"><code>src/cache_hacks.h</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.110.S"><code>stubs-5d2.110.S</code></a> (FW <code>1.1.0</code>), <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/platform/5D2.212/consts.h"><code>platform/5D2.212/consts.h</code></a> (FW <code>2.1.2</code>)</td>
         </tr>
         <tr>
           <td><strong>3. Raw SDRAM Buffer Interception</strong></td>
           <td><code>0xC0400000</code> (LVDS) &rarr; <code>0xC0F04008</code> (<code>RAW_PHOTO_EDMAC</code>)</td>
-          <td><code>Magic-Lantern-5DMII/src/edmac.c</code>, <code>src/raw.c</code>, <code>edmac_hook_reference.c</code></td>
+          <td><a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/edmac.c"><code>src/edmac.c</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/raw.c"><code>src/raw.c</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/modules/dual_iso/dual_iso.c"><code>dual_iso.c</code></a>, <code>edmac_hook_reference.c</code></td>
         </tr>
         <tr>
           <td><strong>4. Native <code>JPCORE</code> Packaging</strong></td>
@@ -260,12 +269,13 @@
       <li><a href="counter-forensics-disinformation.html"><strong>Counter-Forensic &amp; Disinformation Threat Model (<code>MT-ADV-CF-001</code>)</strong></a> (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/COUNTER_FORENSICS_AND_DISINFORMATION.md">Markdown</a>) &mdash; Threat matrix <code>CF-01</code>&ndash;<code>CF-05</code> and verification protocol <code>VP-01</code>&ndash;<code>VP-04</code>.</li>
       <li><a href="objective-feedback.html"><strong>Objective Feedback &amp; Technical Review Standard (<code>MT-STD-OF-001</code>)</strong></a> (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/OBJECTIVE_FEEDBACK.md">Markdown</a>) &mdash; Findings scope (<code>F-01</code>&ndash;<code>F-05</code>), custody anchors, primary citations, and submission template.</li>
       <li><a href="what-fabricators-got-right.html"><strong>What Fabricators Got Right &mdash; Surface Conformity vs. Authenticity (<code>MT-ADV-CA-001</code>)</strong></a> (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/WHAT_FABRICATORS_GOT_RIGHT.md">Markdown</a>) &mdash; Nine replicated <code>.CR2</code> layers, circular PRNU analysis, why automated forensic dashboards fail against adversarial iteration, and published precedents.</li>
+      <li><a href="how-cr2-injection-works.html"><strong>How a Fake &ldquo;Original Camera RAW&rdquo; Photo Is Built &mdash; Step by Step</strong></a> (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/HOW_CR2_INJECTION_WORKS.md">Markdown</a>) &mdash; Plain-English visual walkthrough from video cloud extraction and public Flickr plates to Canon EOS 5D Mark II / Magic Lantern <code>.CR2</code> output, with peer-reviewed <em>Camera Obscura</em> (2021) and Zenodo references.</li>
       <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/SECURITY.md"><strong>SECURITY.md</strong></a> &amp; <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/CITATION.cff"><strong>CITATION.cff</strong></a> &mdash; MITRE CWE / CVSS v3.1 security policy and CFF 1.2.0 citation metadata.</li>
       <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md"><strong>Evidence.md</strong></a> &mdash; Empirical source anchors, ARM946E-S disassembly verification, external archive chain-of-custody lock, and full multi-algorithm hashes.</li>
       <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/capability_proof_matrix.md"><strong>capability_proof_matrix.md</strong></a> &mdash; Hardware capability proof matrix.</li>
       <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/edmac_hook_reference.c"><strong>edmac_hook_reference.c</strong></a> &mdash; Non-weaponized C architectural reference for <code>RAW_PHOTO_EDMAC</code> and CP15 D-Cache coherency.</li>
       <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/read_only_cr2_geometry_optical_black_inspector.py"><strong>read_only_cr2_geometry_optical_black_inspector.py</strong></a> &mdash; Read-only Python script for inspecting <code>.CR2</code> active vs. Optical Black sensor geometry.</li>
-      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><strong>Magic-Lantern-5DMII/</strong></a> &mdash; Complete archived Magic Lantern <code>unified</code> source tree and <code>FIR_Tools_Legacy/</code> utilities (<code>1,911</code> files).</li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><strong>Magic-Lantern-5DMII/</strong></a> (<a href="https://foss.heptapod.net/magic-lantern/magic-lantern">official upstream Heptapod repo</a>) &mdash; Complete archived Magic Lantern <code>unified</code> source tree and <code>FIR_Tools_Legacy/</code> utilities (<code>1,911</code> files).</li>
       <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2"><strong>Fake_CR2/</strong></a> &mdash; <code>19</code> forged Canon EOS 5D Mark II <code>.CR2</code> samples, <code>SHA256SUMS</code>, and multi-algorithm hash ledgers.</li>
       <li><a href="INDEX.md"><strong>INDEX.md</strong></a> &amp; <a href="reference.md"><strong>reference.md</strong></a> &mdash; Document index and consolidated technical reference.</li>
     </ul>

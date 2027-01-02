@@ -146,19 +146,19 @@
           <td><strong>F-01</strong></td>
           <td><strong>Unsigned Cold-Boot Execution (<code>AUTOEXEC.BIN</code>)</strong></td>
           <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><code>Magic-Lantern-5DMII/</code></a> (<code>1,911</code> archived files, all official Canon EOS 5D Mark II firmware versions <code>1.0.6</code>&ndash;<code>2.1.2</code>, including primary hacked firmware <code>1.1.0</code> through <code>2.1.2</code>)</td>
-          <td>Upstream Magic Lantern project (Trammell Hudson / Magic Lantern developers; URLs archived in <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Magic-Lantern-5DMII/README.md"><code>Magic-Lantern-5DMII/README.md</code></a>)</td>
+          <td>Official upstream <a href="https://foss.heptapod.net/magic-lantern/magic-lantern">Magic Lantern repository</a> (<a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/boot-hack.c"><code>src/boot-hack.c</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.110.S"><code>stubs-5d2.110.S</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/dissect_fw.c"><code>dissect_fw.c</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/decrypt-block.c"><code>decrypt-block.c</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/pack-fir.c"><code>pack-fir.c</code></a>, <a href="https://groups.google.com/g/ml-devel/c/efCBcqAh-uM"><code>fir_tool.py</code></a>; Trammell Hudson / Magic Lantern developers)</td>
         </tr>
         <tr>
           <td><strong>F-02</strong></td>
           <td><strong>Runtime Hooking Without Flash Modification</strong></td>
           <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><code>Magic-Lantern-5DMII/</code></a> (<code>unified</code> source baseline)</td>
-          <td>Upstream Magic Lantern <code>unified</code> branch</td>
+          <td>Official upstream Magic Lantern <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/cache_hacks.h"><code>src/cache_hacks.h</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/default/stubs-5d2.110.S"><code>stubs-5d2.110.S</code></a> &amp; <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/platform/5D2.212/consts.h"><code>platform/5D2.212/consts.h</code></a></td>
         </tr>
         <tr>
           <td><strong>F-03</strong></td>
           <td><strong>Raw Buffer Access Prior to Native <code>.CR2</code> Encoding</strong></td>
           <td><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII"><code>Magic-Lantern-5DMII/</code></a>; <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/edmac_hook_reference.c"><code>edmac_hook_reference.c</code></a>; <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/.github/workflows/build.yml"><code>.github/workflows/build.yml</code></a></td>
-          <td>CI-verified reference build (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md"><code>Evidence.md</code></a>); Magic Lantern <code>unified</code> branch</td>
+          <td>CI-verified reference build (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md"><code>Evidence.md</code></a>); official upstream Magic Lantern <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/edmac.c"><code>src/edmac.c</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/src/raw.c"><code>src/raw.c</code></a>, <a href="https://foss.heptapod.net/magic-lantern/magic-lantern/-/blob/branch/unified/modules/dual_iso/dual_iso.c"><code>dual_iso.c</code></a></td>
         </tr>
         <tr>
           <td><strong>F-04</strong></td>
